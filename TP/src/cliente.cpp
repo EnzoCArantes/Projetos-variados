@@ -4,6 +4,7 @@ Cliente::Cliente(){
     this->identificador = -1;
     this->num_acoes = -1;
     this->acoes = nullptr;
+    this->prox_cliente = nullptr;
 }
 
 Cliente::Cliente(int ident){
@@ -11,6 +12,7 @@ Cliente::Cliente(int ident){
     this->num_acoes = 1;
     this->acoes = new int;
     this->acoes[0] = -1;
+    this->prox_cliente = nullptr;
 }
 
 Cliente::~Cliente(){
@@ -19,6 +21,18 @@ Cliente::~Cliente(){
 
 int* Cliente::get_acoes() const{
     return this->acoes;
+}
+
+int Cliente::get_identificador() const{
+    return this->identificador;
+}
+
+Cliente* Cliente::get_prox_cliente() const{
+    return this->prox_cliente;
+}
+
+void Cliente::set_prox_cliente(Cliente* prox){
+    this->prox_cliente = prox;
 }
 
 void Cliente::add_acao(int ident){

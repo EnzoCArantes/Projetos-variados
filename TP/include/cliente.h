@@ -13,12 +13,19 @@ public:
 
     int* get_acoes() const;
 
+    int get_identificador() const;
+
+    Cliente* get_prox_cliente() const;
+    void set_prox_cliente(Cliente* prox);
+
     void add_acao(int ident);
     void rem_acao(int ident);
 
 private:
     int identificador, num_acoes;
     int* acoes;
+
+    Cliente* prox_cliente;
 };
 
 
