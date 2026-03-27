@@ -4,6 +4,7 @@ Acao::Acao(){
     this->identificador = -1;
     this->precos_size = nullptr;
     this->precos = nullptr;
+    this->prox_acao = nullptr;
 }
 
 Acao::Acao(int ident, int &w){
@@ -13,6 +14,7 @@ Acao::Acao(int ident, int &w){
     for(int i=0; i<w; i++){
         this->precos[i] = -1;
     }
+    this->prox_acao = nullptr;
 }
 
 Acao::~Acao(){
@@ -44,6 +46,18 @@ void Acao::set_preco(int valor){
     }
     this->precos[(*this->precos_size)-1] = valor;
     //'Arreda' historico, criando espaco para o novo valor e descartando o mais antigo
+}
+
+int Acao::get_identificador() const{
+    return this->identificador;
+}
+
+Acao* Acao::get_prox_acao() const{
+    return this->prox_acao;
+}
+
+void Acao::set_prox_acao(Acao* prox){
+    this->prox_acao = prox;
 }
 
 void Acao::cotacao(int valor){
