@@ -23,6 +23,10 @@ int* Cliente::get_acoes() const{
     return this->acoes;
 }
 
+int Cliente::get_num_acoes()  const{
+    return this->num_acoes;
+}
+
 int Cliente::get_identificador() const{
     return this->identificador;
 }

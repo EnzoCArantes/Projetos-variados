@@ -13,6 +13,8 @@ public:
 
     int* get_acoes() const;
 
+    int get_num_acoes() const;
+
     int get_identificador() const;
 
     Cliente* get_prox_cliente() const;
