@@ -15,6 +15,7 @@ Acao::Acao(int ident, int &w){
         this->precos[i] = -1;
     }
     this->prox_acao = nullptr;
+    this->num_acoes++;
 }
 
 Acao::~Acao(){
@@ -58,6 +59,14 @@ Acao* Acao::get_prox_acao() const{
 
 void Acao::set_prox_acao(Acao* prox){
     this->prox_acao = prox;
+}
+
+int Acao::get_num_acoes() const{
+    return this->num_acoes;
+}
+
+void Acao::set_num_acoes(int numero){
+    this->num_acoes = numero;
 }
 
 void Acao::cotacao(int valor){
