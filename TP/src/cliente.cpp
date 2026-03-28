@@ -45,7 +45,7 @@ void Cliente::add_acao(int ident){
             return;
         }
         else if(i == (this->num_acoes)-1){ //Nao encontrou nenhum espaco vago dentro do inventario de acoes do usuario
-            int* buffer = new int(this->num_acoes + 1);
+            int* buffer = new int[this->num_acoes + 1];
             for(int z=0; z < (this->num_acoes); z++){
                 buffer[z] = this->acoes[z];
             }

@@ -9,7 +9,7 @@ Acao::Acao(){
 
 Acao::Acao(int ident, int &w){
     this->identificador = ident;
-    this->precos = new int(w); //Histórico de precos jamais precisa conter mais que w valores
+    this->precos = new int[w]; //Histórico de precos jamais precisa conter mais que w valores
     this->precos_size = &w; //Tamanho maximo do historico de valores
     for(int i=0; i<w; i++){
         this->precos[i] = -1;

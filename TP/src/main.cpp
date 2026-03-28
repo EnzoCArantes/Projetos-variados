@@ -1,56 +1,20 @@
 #include "acao.h"
 #include "cliente.h"
+#include "consulta.h"
 
 #include <iostream>
-#include <math.h>
 
 
 using namespace std;
 
-float Ri(Acao* acao, int i){
-    return ((acao->get_preco(i))/(acao->get_preco(i-1)))-1;
-}
 
-float RET(Acao* acao, int w){ //Metricas[0]
-    return (acao->get_preco(w-1)/(acao->get_preco(0))-1);
-}
-
-float AVGRET(Acao* acao, int w){ //Metricas[1]
-    float sum = 0;
-    for(int i=1; i<w; i++){
-        sum += Ri(acao, i);
-    }
-    return sum / (w-1);
-}
-
-float STAB(Acao* acao, int w){ //Metricas[2]
-    float sum_r = AVGRET(acao, w);
-
-    float sum_v = 0;
-
-    for(int i=1; i<w; i++){
-        sum_v += pow((Ri(acao, i) - sum_r), 2);
-    }
-
-    float VOLw = sqrt(sum_v/(w-1));
-
-    return 1/(VOLw + 1);
-}
-
-float CONS(Acao* acao, int w){ //Metricas[3]
-    int sum_fun_ind = 0;
-    for(int i=1; i<w; i++){
-        if(Ri(acao, i) > 0){
-            sum_fun_ind++;
-        }
-    }
-    return (float)sum_fun_ind/(w - 1);
-}
 
 int main(){
     string comando;
     Acao* acao_head = nullptr;
     Cliente* cliente_head = nullptr;
+
+    int** valores_consulta;
 
     int w = -1;
 
