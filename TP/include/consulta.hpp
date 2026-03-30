@@ -1,0 +1,30 @@
+#ifndef CONSULTA_H
+#define CONSULTA_H
+
+#include "acao.hpp"
+#include <iostream>
+#include <cmath>
+
+struct item_consulta{
+    float valor_parical, valor_total;
+    Acao* acao;
+};
+
+float Ri(Acao* acao, int i);
+
+float RET(Acao* acao, int w); //Metricas[0]
+
+float AVGRET(Acao* acao, int w); //Metricas[1]
+
+float STAB(Acao* acao, int w); //Metricas[2]
+
+float CONS(Acao* acao, int w); //Metricas[3]
+
+bool set_valores_parciais(item_consulta* itens, int quant_itens, int w, std::string metrica);
+
+item_consulta* merge_sort_itens(item_consulta* itens, int quant_itens);
+
+bool ordenacao_global(item_consulta* itens, int quant_itens, int w, std::string* metricas, int num_metricas, float* pesos);
+
+
+#endif
