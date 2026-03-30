@@ -1,4 +1,5 @@
-#include "cliente.h"
+#include "cliente.hpp"
+#include <iostream>
 
 Cliente::Cliente(){
     this->identificador = -1;
@@ -49,14 +50,20 @@ void Cliente::add_acao(int ident){
             return;
         }
         else if(i == (this->num_acoes)-1){ //Nao encontrou nenhum espaco vago dentro do inventario de acoes do usuario
-            int* buffer = new int[this->num_acoes + 1];
+            int* buffer = new int[(this->num_acoes) + 1];
             for(int z=0; z < (this->num_acoes); z++){
                 buffer[z] = this->acoes[z];
             }
             buffer[this->num_acoes] = ident;
+
+            int* new_buffer = this->acoes;
+
             this->acoes = buffer;
             this->num_acoes++;
-            delete buffer;
+
+            delete new_buffer;
+            
+            return;
         }
     }
 }
