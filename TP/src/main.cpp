@@ -3,6 +3,7 @@
 //#include "consulta.hpp"
 
 #include <iostream>
+#include <fstream>
 #include <iomanip>
 #include <cmath>
 
@@ -87,6 +88,8 @@ bool set_valores_parciais(item_consulta* itens, int quant_itens, int w, std::str
 }
 
 item_consulta* merge_sort_itens(item_consulta* itens, int quant_itens){
+    for(int i=0; i<quant_itens; i++){
+    }
     if(quant_itens == 1){
         return itens;
     }
@@ -94,22 +97,22 @@ item_consulta* merge_sort_itens(item_consulta* itens, int quant_itens){
     int quant_arred = (int)ceil((float)quant_itens/2);
     
     item_consulta* vetor_esquerdo = merge_sort_itens(itens,quant_itens/2);
-    item_consulta* vetor_direito = merge_sort_itens(itens+quant_arred, quant_arred);
+    item_consulta* vetor_direito = merge_sort_itens(itens+quant_itens/2, quant_arred);
 
     item_consulta* vetor_ordenado = new item_consulta[quant_itens];
 
     int ind_e = 0, ind_d = 0, k = 0;
     while(ind_e < quant_itens/2 && ind_d < quant_arred){
-        if(vetor_esquerdo[ind_e].valor_parical < vetor_direito[ind_d].valor_parical){
+        if(vetor_esquerdo[ind_e].valor_parical > vetor_direito[ind_d].valor_parical){
             vetor_ordenado[k] = vetor_esquerdo[ind_e];
             ind_e++;
             k++;
-        }else if(vetor_esquerdo[ind_e].valor_parical > vetor_direito[ind_d].valor_parical){
+        }else if(vetor_esquerdo[ind_e].valor_parical < vetor_direito[ind_d].valor_parical){
             vetor_ordenado[k] = vetor_direito[ind_d];
             ind_d++;
             k++;
         }else{
-            if(vetor_esquerdo[ind_e].acao->get_identificador() > vetor_direito[ind_d].acao->get_identificador()){
+            if(vetor_esquerdo[ind_e].acao->get_identificador() < vetor_direito[ind_d].acao->get_identificador()){
                 vetor_ordenado[k] = vetor_esquerdo[ind_e];
                 ind_e++;
                 k++;
@@ -117,7 +120,7 @@ item_consulta* merge_sort_itens(item_consulta* itens, int quant_itens){
                 ind_d++;
                 k++; 
             }
-            else if(vetor_esquerdo[ind_e].acao->get_identificador() < vetor_direito[ind_d].acao->get_identificador()){
+            else if(vetor_esquerdo[ind_e].acao->get_identificador() > vetor_direito[ind_d].acao->get_identificador()){
                 vetor_ordenado[k] = vetor_direito[ind_d];
                 ind_d++;
                 k++;
@@ -125,8 +128,11 @@ item_consulta* merge_sort_itens(item_consulta* itens, int quant_itens){
                 ind_e++;
                 k++;
             }
-            else{
+            else if(vetor_esquerdo[ind_e].acao->get_identificador() == vetor_direito[ind_d].acao->get_identificador()){
                 cout<<"ELEMENTOS COMPARADOS POSSUEM O MESMO IDENTIFICADOR, DEVERIA SER IMPOSSIVEL"<<endl;
+                cout<<ind_e<<" "<<vetor_esquerdo[ind_e].acao->get_identificador()<<endl;
+                cout<<ind_d<<" "<<vetor_direito[ind_d].acao->get_identificador()<<endl;
+                cout<<quant_itens<<endl;
                 exit(-1);
             }
         }
@@ -188,6 +194,16 @@ int Acao::num_acoes = 0;
 int Acao::precos_size = 0;
 
 int main(){
+
+    string nome_arquivo;
+    cin>>nome_arquivo;
+
+    ifstream arquivo(nome_arquivo);
+    if(!arquivo.is_open()){
+        cout<<"Arquivo fornecido nao encontrado"<<endl;
+        return -1;
+    }
+
     string comando;
     Acao* acao_head = nullptr;
     acao_head->set_num_acoes(0); //PROVAVELMENTE DA ERRO
@@ -203,17 +219,17 @@ int main(){
     bool acoes_inseridas = false;
     bool clientes_inseridos = false;
 
-    cout<<setprecision(3);
+    cout<<setprecision(2)<<fixed;
 
-    while(cin>>comando){
+    while(arquivo>>comando){
         if(!metricas_inseridas){
             if(comando != "M"){
                 cout<<"Outro comando foi dado antes do esperado (Esperava-se M). Comando inserido: "<<comando<<endl;
                 return -1; //Alguma outra instrucao foi dada antes da insercao das metricas
             }
-            cin>>w;
+            arquivo>>w;
             string metr;
-            while(cin>>metr){
+            while(arquivo>>metr){
                 if(metr == "A"){ //Todas as metricas foram inseridas e deve-se inserir as acoes
                     metricas_inseridas = true;
                     comando = metr;
@@ -241,7 +257,7 @@ int main(){
         if(!acoes_inseridas){
             while(comando == "A"){
                 int identificador;
-                cin>>identificador;
+                arquivo>>identificador;
                 if(identificador < 0){
                     cout<<"Identificador inserido invalido (Esperava-se > 0). Identificador inserido: "<<identificador<<endl;
                     return -1; //Valor identificador de acao invalido
@@ -264,7 +280,7 @@ int main(){
                     }
                     buffer->set_prox_acao(new Acao(identificador, w)); 
                 }
-                cin>>comando;
+                arquivo>>comando;
             }  
             acoes_inseridas = true;
             if(comando != "U"){
@@ -275,7 +291,7 @@ int main(){
         if(!clientes_inseridos){
             while(comando == "U"){
                 int identificador;
-                cin>>identificador;
+                arquivo>>identificador;
                 if(identificador < 0){
                     cout<<"Identificador inserido invalido (Esperava-se > 0). Identificador inserido: "<<identificador<<endl;
                     return -1; //Valor identificador de acao invalido
@@ -298,7 +314,7 @@ int main(){
                     }
                     buffer->set_prox_cliente(new Cliente(identificador)); 
                 }
-                cin>>comando;
+                arquivo>>comando;
             }  
             clientes_inseridos = true;
         }
@@ -310,7 +326,7 @@ int main(){
             else if(comando == "P"){
                 int identificador;
                 float preco;
-                cin>>identificador>>preco;
+                arquivo>>identificador>>preco;
                 if(identificador < 0 || preco < 0){
                     return -1; //Valor(es) informado(s) invalido(s)
                 }
@@ -328,7 +344,7 @@ int main(){
             }
             else if(comando == "B"){
                 int ident_cliente, ident_acao;
-                cin>>ident_cliente>>ident_acao;
+                arquivo>>ident_cliente>>ident_acao;
                 if(ident_cliente < 0 || ident_acao < 0){
                     return -1; //Identificador(es) informado(s) invalido(s)
                 }
@@ -351,7 +367,7 @@ int main(){
             }
             else if(comando == "V"){
                 int ident_cliente, ident_acao;
-                cin>>ident_cliente>>ident_acao;
+                arquivo>>ident_cliente>>ident_acao;
                 if(ident_cliente < 0 || ident_acao < 0){
                     return -1; //Identificador(es) informado(s) invalido(s)
                 }
@@ -374,12 +390,12 @@ int main(){
             }
             else if(comando == "Q"){
                 int id_consulta, id_cliente, n, num_metricas;
-                cin>>id_consulta>>id_cliente>>n>>num_metricas;
+                arquivo>>id_consulta>>id_cliente>>n>>num_metricas;
                 string metricas[num_metricas];
                 float pesos[num_metricas];
                 for(int i=0; i<num_metricas; i++){ //Lembrar de fazer verificacao se metricas estao de acordo com previamente informado
-                    cin>>metricas[i];
-                    cin>>pesos[i];
+                    arquivo>>metricas[i];
+                    arquivo>>pesos[i];
                 }
                 item_consulta itens[acao_head->get_num_acoes()];
                 Acao* buffer_acao = acao_head;
@@ -391,34 +407,32 @@ int main(){
                     return -1; //Houve algum erro ao realizar a ordenacao global das acoes
                 }
 
-                Cliente* buffer = cliente_head;
-                while(buffer->get_identificador() != id_cliente && buffer->get_prox_cliente() != nullptr){
-                    buffer = buffer->get_prox_cliente();
+                Cliente* cliente_especificado = cliente_head;
+                while(cliente_especificado->get_identificador() != id_cliente && cliente_especificado->get_prox_cliente() != nullptr){
+                    cliente_especificado = cliente_especificado->get_prox_cliente();
                 }
-                if(buffer == nullptr){
+                if(cliente_especificado == nullptr){
                     return -1; //ID de cliente informado nao corresponde a nenhum cliente cadastrado
                 }
 
-                int indice_itens_cliente[buffer->get_num_acoes()];
-                int size_indice_itens_cliente = 0;
+                int indice_itens_cliente[cliente_especificado->get_num_acoes()];
+                int iterador_indice_itens_cliente = 0;
                 for(int i=0; i<acao_head->get_num_acoes(); i++){
-                    for(int z = 0; z < buffer->get_num_acoes(); z++){
-                        if(itens[i].acao->get_identificador() == buffer->get_acoes()[z]){
-                            indice_itens_cliente[size_indice_itens_cliente] = i;
-                            size_indice_itens_cliente++;
+                    for(int z = 0; z < cliente_especificado->get_size_vet_acoes(); z++){
+                        if(itens[i].acao->get_identificador() == cliente_especificado->get_acoes()[z]){
+                            indice_itens_cliente[iterador_indice_itens_cliente] = i;
+                            iterador_indice_itens_cliente++;
                             break;
                         }
                     }
                 }
 
-                
-
-                if(n > acao_head->get_num_acoes()){
-                    for(int j=0; j<acao_head->get_num_acoes(); j++){
+                if(n > cliente_especificado->get_num_acoes()){
+                    for(int j=0; j<cliente_especificado->get_num_acoes(); j++){
                         cout<<"R "<<id_consulta<<" M "<<j<<" "<<itens[indice_itens_cliente[j]].acao->get_identificador()<<" "<<itens[indice_itens_cliente[j]].valor_parical<<endl;
                     }
-                    for(int j=0; j<acao_head->get_num_acoes(); j++){
-                        cout<<"R "<<id_consulta<<" P "<<j<<" "<<itens[indice_itens_cliente[acao_head->get_num_acoes()-(j+1)]].acao->get_identificador()<<" "<<itens[indice_itens_cliente[acao_head->get_num_acoes()-(j+1)]].valor_parical<<endl;
+                    for(int j=0; j<cliente_especificado->get_num_acoes(); j++){
+                        cout<<"R "<<id_consulta<<" P "<<j<<" "<<itens[indice_itens_cliente[cliente_especificado->get_num_acoes()-(j+1)]].acao->get_identificador()<<" "<<itens[indice_itens_cliente[cliente_especificado->get_num_acoes()-(j+1)]].valor_parical<<endl;
                     }
                 }
                 else{
@@ -426,18 +440,15 @@ int main(){
                         cout<<"R "<<id_consulta<<" M "<<j<<" "<<itens[indice_itens_cliente[j]].acao->get_identificador()<<" "<<itens[indice_itens_cliente[j]].valor_parical<<endl;
                     }
                     for(int j=0; j<n; j++){
-                        cout<<"R "<<id_consulta<<" P "<<j<<" "<<itens[indice_itens_cliente[n-(j+1)]].acao->get_identificador()<<" "<<itens[indice_itens_cliente[n-(j+1)]].valor_parical<<endl;
+                        cout<<"R "<<id_consulta<<" P "<<j<<" "<<itens[indice_itens_cliente[cliente_especificado->get_num_acoes()-(j+1)]].acao->get_identificador()<<" "<<itens[indice_itens_cliente[cliente_especificado->get_num_acoes()-(j+1)]].valor_parical<<endl;
                     }
+                    
                 }
                 
             }
             else{
                 cout<<"Comando invalido. Possiveis comandos: P, B, V, Q."<<endl;
             }
-        }
-
-        if(comando == "Exit"){
-            return 0;
         }
     }
 

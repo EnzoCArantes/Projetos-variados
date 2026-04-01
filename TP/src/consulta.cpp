@@ -1,4 +1,4 @@
-#include "consulta.h"
+#include "consulta.hpp"
 
 
 float Ri(Acao* acao, int i){

@@ -15,6 +15,8 @@ public:
 
     int get_num_acoes() const;
 
+    int get_size_vet_acoes() const;
+
     int get_identificador() const;
 
     Cliente* get_prox_cliente() const;
@@ -24,7 +26,7 @@ public:
     void rem_acao(int ident);
 
 private:
-    int identificador, num_acoes;
+    int identificador, num_acoes, size_vetor_acoes;
     int* acoes;
 
     Cliente* prox_cliente;
