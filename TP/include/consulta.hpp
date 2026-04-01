@@ -6,9 +6,10 @@
 #include <cmath>
 
 struct item_consulta{
-    float valor_parical, valor_total;
-    Acao* acao;
+    float valor_parical = 0, valor_total = 0;
+    Acao* acao = nullptr;
 };
+
 
 float Ri(Acao* acao, int i);
 

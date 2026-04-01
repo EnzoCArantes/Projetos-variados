@@ -1,12 +1,17 @@
 #include "consulta.hpp"
 
+#include <cmath>
+#include <iostream>
 
 float Ri(Acao* acao, int i){
     return ((acao->get_preco(i))/(acao->get_preco(i-1)))-1;
 }
 
 float RET(Acao* acao, int w){ //Metricas[0]
-    return (acao->get_preco(w-1)/(acao->get_preco(0))-1);
+    if(acao->get_preco(0) == 0){
+        return -200;
+    }
+    return ((acao->get_preco(w-1)/acao->get_preco(0))-1);
 }
 
 float AVGRET(Acao* acao, int w){ //Metricas[1]
@@ -46,21 +51,25 @@ bool set_valores_parciais(item_consulta* itens, int quant_itens, int w, std::str
         for(int i=0; i<quant_itens; i++){
             itens[i].valor_parical+=RET(itens[i].acao, w);
         }
+        return true;
     }
     else if(metrica == "AVGRET"){
         for(int i=0; i<quant_itens; i++){
             itens[i].valor_parical+=AVGRET(itens[i].acao, w);
         }
+        return true;
     }
     else if(metrica == "STAB"){
         for(int i=0; i<quant_itens; i++){
             itens[i].valor_parical+=STAB(itens[i].acao, w);
         }
+        return true;
     }
     else if(metrica == "CONS"){
         for(int i=0; i<quant_itens; i++){
             itens[i].valor_parical+=CONS(itens[i].acao, w);
         }
+        return true;
     }
     else{
         return false; //Valor de metrica incompativel com os predefinidos
@@ -68,6 +77,8 @@ bool set_valores_parciais(item_consulta* itens, int quant_itens, int w, std::str
 }
 
 item_consulta* merge_sort_itens(item_consulta* itens, int quant_itens){
+    for(int i=0; i<quant_itens; i++){
+    }
     if(quant_itens == 1){
         return itens;
     }
@@ -75,27 +86,44 @@ item_consulta* merge_sort_itens(item_consulta* itens, int quant_itens){
     int quant_arred = (int)ceil((float)quant_itens/2);
     
     item_consulta* vetor_esquerdo = merge_sort_itens(itens,quant_itens/2);
-    item_consulta* vetor_direito = merge_sort_itens(itens+quant_arred, quant_arred);
+    item_consulta* vetor_direito = merge_sort_itens(itens+quant_itens/2, quant_arred);
 
     item_consulta* vetor_ordenado = new item_consulta[quant_itens];
 
     int ind_e = 0, ind_d = 0, k = 0;
     while(ind_e < quant_itens/2 && ind_d < quant_arred){
-        if(vetor_esquerdo[ind_e].valor_parical < vetor_direito[ind_d].valor_parical){
+        if(vetor_esquerdo[ind_e].valor_parical > vetor_direito[ind_d].valor_parical){
             vetor_ordenado[k] = vetor_esquerdo[ind_e];
             ind_e++;
             k++;
-        }else if(vetor_esquerdo[ind_e].valor_parical > vetor_direito[ind_d].valor_parical){
+        }else if(vetor_esquerdo[ind_e].valor_parical < vetor_direito[ind_d].valor_parical){
             vetor_ordenado[k] = vetor_direito[ind_d];
             ind_d++;
             k++;
         }else{
-            vetor_ordenado[k] = vetor_esquerdo[ind_e];
-            ind_e++;
-            k++;
-            vetor_ordenado[k] = vetor_direito[ind_d];
-            ind_d++;
-            k++;
+            if(vetor_esquerdo[ind_e].acao->get_identificador() < vetor_direito[ind_d].acao->get_identificador()){
+                vetor_ordenado[k] = vetor_esquerdo[ind_e];
+                ind_e++;
+                k++;
+                vetor_ordenado[k] = vetor_direito[ind_d];
+                ind_d++;
+                k++; 
+            }
+            else if(vetor_esquerdo[ind_e].acao->get_identificador() > vetor_direito[ind_d].acao->get_identificador()){
+                vetor_ordenado[k] = vetor_direito[ind_d];
+                ind_d++;
+                k++;
+                vetor_ordenado[k] = vetor_esquerdo[ind_e];
+                ind_e++;
+                k++;
+            }
+            else if(vetor_esquerdo[ind_e].acao->get_identificador() == vetor_direito[ind_d].acao->get_identificador()){
+                std::cout<<"ELEMENTOS COMPARADOS POSSUEM O MESMO IDENTIFICADOR, DEVERIA SER IMPOSSIVEL"<<std::endl;
+                std::cout<<ind_e<<" "<<vetor_esquerdo[ind_e].acao->get_identificador()<<std::endl;
+                std::cout<<ind_d<<" "<<vetor_direito[ind_d].acao->get_identificador()<<std::endl;
+                std::cout<<quant_itens<<std::endl;
+                exit(-1);
+            }
         }
     }
     if(ind_e == quant_itens/2){
@@ -129,7 +157,6 @@ bool ordenacao_global(item_consulta* itens, int quant_itens, int w, std::string*
             return false; //Nao foi possivel realizar algum dos itens
         }
         item_consulta* itens_ordenados_parcial = merge_sort_itens(itens, quant_itens);
-
         for(int i=0; i<quant_itens; i++){
             itens[i] = itens_ordenados_parcial[i];
         }
