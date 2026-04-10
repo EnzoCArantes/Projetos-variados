@@ -49,25 +49,25 @@ float CONS(Acao* acao, int w){ //Metricas[3]
 bool set_valores_parciais(item_consulta* itens, int quant_itens, int w, std::string metrica){
     if(metrica == "RET"){
         for(int i=0; i<quant_itens; i++){
-            itens[i].valor_parical+=RET(itens[i].acao, w);
+            itens[i].valor_parical+=RET(itens[i].acao, itens[i].acao->get_size_historico());
         }
         return true;
     }
     else if(metrica == "AVGRET"){
         for(int i=0; i<quant_itens; i++){
-            itens[i].valor_parical+=AVGRET(itens[i].acao, w);
+            itens[i].valor_parical+=AVGRET(itens[i].acao, itens[i].acao->get_size_historico());
         }
         return true;
     }
     else if(metrica == "STAB"){
         for(int i=0; i<quant_itens; i++){
-            itens[i].valor_parical+=STAB(itens[i].acao, w);
+            itens[i].valor_parical+=STAB(itens[i].acao, itens[i].acao->get_size_historico());
         }
         return true;
     }
     else if(metrica == "CONS"){
         for(int i=0; i<quant_itens; i++){
-            itens[i].valor_parical+=CONS(itens[i].acao, w);
+            itens[i].valor_parical+=CONS(itens[i].acao, itens[i].acao->get_size_historico());
         }
         return true;
     }
@@ -77,8 +77,6 @@ bool set_valores_parciais(item_consulta* itens, int quant_itens, int w, std::str
 }
 
 item_consulta* merge_sort_itens(item_consulta* itens, int quant_itens){
-    for(int i=0; i<quant_itens; i++){
-    }
     if(quant_itens == 1){
         return itens;
     }
@@ -100,7 +98,7 @@ item_consulta* merge_sort_itens(item_consulta* itens, int quant_itens){
             vetor_ordenado[k] = vetor_direito[ind_d];
             ind_d++;
             k++;
-        }else{
+        }else{ //Ambos dos itens possuem a mesma pontuacao
             if(vetor_esquerdo[ind_e].acao->get_identificador() < vetor_direito[ind_d].acao->get_identificador()){
                 vetor_ordenado[k] = vetor_esquerdo[ind_e];
                 ind_e++;
@@ -160,7 +158,9 @@ bool ordenacao_global(item_consulta* itens, int quant_itens, int w, std::string*
         for(int i=0; i<quant_itens; i++){
             itens[i] = itens_ordenados_parcial[i];
         }
-
+        if(quant_itens > 1){
+            delete itens_ordenados_parcial; //Nao retornou o proprio vetor 'itens', mas sim um vetor criado no HEAP
+        }
         for(int i=0; i<quant_itens; i++){
             itens[i].valor_total += (quant_itens-i)*pesos[metr];
             itens[i].valor_parical = 0;
@@ -174,6 +174,10 @@ bool ordenacao_global(item_consulta* itens, int quant_itens, int w, std::string*
 
     for(int i=0; i<quant_itens; i++){
         itens[i] = itens_ordenados_total[i];
+    }
+
+    if(quant_itens > 1){
+        delete itens_ordenados_total; //Nao retornou o proprio vetor 'itens', mas sim um vetor criado no HEAP
     }
     
     return true;
