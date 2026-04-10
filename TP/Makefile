@@ -23,4 +23,4 @@ tp1.out: $(OBJ_DIR)/acao.o $(OBJ_DIR)/cliente.o $(OBJ_DIR)/consulta.o $(OBJ_DIR)
 	$(CC) $(CFLAGS) $(OBJ_DIR)/acao.o $(OBJ_DIR)/cliente.o $(OBJ_DIR)/consulta.o $(OBJ_DIR)/main.o -o $(BIN_DIR)/tp1.out
 
 clean:
-	rm -f tp1.out $(OBJ_DIR)/*.o
+	rm -f $(BIN_DIR)/tp1.out $(OBJ_DIR)/*.o
