@@ -19,13 +19,14 @@ public:
     void set_prox_acao(Acao* prox);
 
     int get_num_acoes() const;
-    void set_num_acoes(int numero);
+
+    int get_size_historico() const;
 
     void cotacao(float valor);
 
 
 private:
-    int identificador;
+    int identificador, size_historico;
     float* precos;
 
     Acao* prox_acao;

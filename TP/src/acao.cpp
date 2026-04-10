@@ -4,6 +4,7 @@
 
 Acao::Acao(){
     this->identificador = -1;
+    this->size_historico = -1;
     precos_size = -1;
     this->precos = nullptr;
     this->prox_acao = nullptr;
@@ -11,6 +12,7 @@ Acao::Acao(){
 
 Acao::Acao(int ident, int w){
     this->identificador = ident;
+    this->size_historico = 0;
     this->precos = new float[w]; //Histórico de precos jamais precisa conter mais que w valores
     precos_size = w; //Tamanho maximo do historico de valores
     for(int i=0; i<w; i++){
@@ -40,6 +42,7 @@ void Acao::set_preco(float valor){
     for(int i=0; i<precos_size; i++){
         if(this->precos[i] == -1){
             this->precos[i] = valor;
+            this->size_historico++;
             return;
         }
     }
@@ -68,8 +71,8 @@ int Acao::get_num_acoes() const{
     return num_acoes;
 }
 
-void Acao::set_num_acoes(int numero){
-    num_acoes = numero;
+int Acao::get_size_historico() const{
+    return this->size_historico;
 }
 
 void Acao::cotacao(float valor){
