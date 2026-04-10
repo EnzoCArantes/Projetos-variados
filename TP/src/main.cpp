@@ -26,14 +26,11 @@ int main(){
 
     string comando;
     Acao* acao_head = nullptr;
-    acao_head->set_num_acoes(0); //PROVAVELMENTE DA ERRO
     Cliente* cliente_head = nullptr;
-
-    //int** valores_consulta;
 
     int w = -1;
 
-    bool metricas[4] {false};
+    bool metricas_possiveis[4] {false};
 
     bool metricas_inseridas = false;
     bool acoes_inseridas = false;
@@ -56,16 +53,16 @@ int main(){
                     break;
                 }else{
                     if(metr == "RET"){
-                        metricas[0] = true;
+                        metricas_possiveis[0] = true;
                     }
                     else if(metr == "AVGRET"){
-                        metricas[1] = true;
+                        metricas_possiveis[1] = true;
                     }
                     else if(metr == "STAB"){
-                        metricas[2] = true;
+                        metricas_possiveis[2] = true;
                     }
                     else if(metr == "CONS"){
-                        metricas[3] = true;
+                        metricas_possiveis[3] = true;
                     }
                     else{
                         cout<<"Outro comando foi dado antes do esperado (Esperava-se uma das metricas definidas). Comando inserido: "<<comando<<endl;
@@ -216,6 +213,22 @@ int main(){
                 for(int i=0; i<num_metricas; i++){ //Lembrar de fazer verificacao se metricas estao de acordo com previamente informado
                     arquivo>>metricas[i];
                     arquivo>>pesos[i];
+                    if(metricas[i] == "RET" && !metricas_possiveis[0]){
+                        cout<<"RET nao e uma metrica possivel segundo as especificacoes passadas em M."<<endl;
+                        return -1;
+                    }
+                    else if(metricas[i] == "AVGRET" && !metricas_possiveis[1]){
+                        cout<<"AVGRET nao e uma metrica possivel segundo as especificacoes passadas em M."<<endl;
+                        return -1;
+                    }
+                    else if(metricas[i] == "STAB" && !metricas_possiveis[2]){
+                        cout<<"STAB nao e uma metrica possivel segundo as especificacoes passadas em M."<<endl;
+                        return -1;
+                    }
+                    else if(metricas[i] == "CONS" && !metricas_possiveis[3]){
+                        cout<<"CONS nao e uma metrica possivel segundo as especificacoes passadas em M."<<endl;
+                        return -1;
+                    }
                 }
                 item_consulta itens[acao_head->get_num_acoes()];
                 Acao* buffer_acao = acao_head;
