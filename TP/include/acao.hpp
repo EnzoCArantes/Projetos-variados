@@ -1,7 +1,8 @@
 #ifndef ACAO_H
 #define ACAO_H
 
-class Acao{
+class Acao
+{
 public:
     static int precos_size;
     static int num_acoes;
@@ -15,8 +16,8 @@ public:
 
     int get_identificador() const;
 
-    Acao* get_prox_acao() const;
-    void set_prox_acao(Acao* prox);
+    Acao *get_prox_acao() const;
+    void set_prox_acao(Acao *prox);
 
     int get_num_acoes() const;
 
@@ -24,12 +25,11 @@ public:
 
     void cotacao(float valor);
 
-
 private:
     int identificador, size_historico;
-    float* precos;
+    float *precos;
 
-    Acao* prox_acao;
+    Acao *prox_acao;
 };
 
 #endif
