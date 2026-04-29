@@ -27,8 +27,8 @@ public:
 
     int get_size_historico() const;
 
-    item_consulta* get_item_consulta(int indice) const;
-    void set_item_consulta(item_consulta* item, int indice);
+    item_consulta *get_item_consulta(int indice) const;
+    void set_item_consulta(item_consulta *item, int indice);
 
     void cotacao(float valor);
 

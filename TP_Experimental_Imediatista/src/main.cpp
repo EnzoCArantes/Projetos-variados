@@ -5,6 +5,7 @@
 #include <iostream>
 #include <fstream>
 #include <iomanip>
+#include <chrono>
 
 using namespace std;
 
@@ -13,6 +14,14 @@ int Acao::precos_size = 0;
 
 int main()
 {
+    //ifstream arquivo("/home/enzo/Desktop/in_teste.txt");
+    ifstream arquivo("/home/enzo/Desktop/stress_test.txt");
+    ofstream saida("/home/enzo/Desktop/output.txt");
+    if(!arquivo.is_open()){
+        cout<<"Arquivo nao pode ser aberto"<<endl;
+        return -1;
+    }
+
 
     string comando;
     Acao *acao_head = nullptr, *acao_tail = nullptr;
@@ -28,20 +37,22 @@ int main()
 
     item_consulta **metricas_ordenadas;
 
-    cout << setprecision(2) << fixed;
+    saida << setprecision(2) << fixed;
 
-    while (cin >> comando)
+    auto start = std::chrono::steady_clock::now();
+
+    while (arquivo >> comando)
     {
         if (!metricas_inseridas)
         {
             if (comando != "M")
             {
-                cout << "Outro comando foi dado antes do esperado (Esperava-se M). Comando inserido: " << comando << endl;
+                saida << "Outro comando foi dado antes do esperado (Esperava-se M). Comando inserido: " << comando << endl;
                 return -1; // Alguma outra instrucao foi dada antes da insercao das metricas
             }
-            cin >> w;
+            arquivo >> w;
             string metr;
-            while (cin >> metr)
+            while (arquivo >> metr)
             {
                 if (metr == "A")
                 { // Todas as metricas foram inseridas e deve-se inserir as acoes
@@ -69,7 +80,7 @@ int main()
                     }
                     else
                     {
-                        cout << "Outro comando foi dado antes do esperado (Esperava-se uma das metricas definidas). Comando inserido: " << metr << endl;
+                        saida << "Outro comando foi dado antes do esperado (Esperava-se uma das metricas definidas). Comando inserido: " << metr << endl;
                         return -1; // Entrada não esperada para metr
                     }
                 }
@@ -80,11 +91,11 @@ int main()
             while (comando == "A")
             {
                 int identificador;
-                cin >> identificador;
+                arquivo >> identificador;
                 if (identificador < 0)
                 {
-                    cout << "Identificador inserido invalido (Esperava-se > 0). Identificador inserido: " << identificador << endl;
-                    return -1; // Valor identificador de acao invalido
+                    saida << "Identificador inserido invalido (Esperava-se > 0). Identificador inserido: " << identificador << endl;
+                    continue;
                 }
 
                 if (acao_head == nullptr)
@@ -97,7 +108,7 @@ int main()
                     acao_tail->set_prox_acao(new Acao(identificador, w));
                     acao_tail = acao_tail->get_prox_acao();
                 }
-                cin >> comando;
+                arquivo >> comando;
             }
             acoes_inseridas = true;
             metricas_ordenadas = new item_consulta* [4];
@@ -118,7 +129,7 @@ int main()
 
             if (comando != "U")
             {
-                cout << "Outro comando foi dado antes do esperado (Esperava-se U). Comando inserido: " << comando << endl;
+                saida << "Outro comando foi dado antes do esperado (Esperava-se U). Comando inserido: " << comando << endl;
                 return -1; // Alguma outra instrucao foi dada apos a insercao das acoes
             }
         }
@@ -127,11 +138,11 @@ int main()
             while (comando == "U")
             {
                 int identificador;
-                cin >> identificador;
+                arquivo >> identificador;
                 if (identificador < 0)
                 {
-                    cout << "Identificador inserido invalido (Esperava-se > 0). Identificador inserido: " << identificador << endl;
-                    return -1; // Valor identificador de acao invalido
+                    saida << "Identificador inserido invalido (Esperava-se > 0). Identificador inserido: " << identificador << endl;
+                    continue;
                 }
 
                 if (cliente_head == nullptr)
@@ -144,7 +155,7 @@ int main()
                     cliente_tail->set_prox_cliente(new Cliente(identificador));
                     cliente_tail = cliente_tail->get_prox_cliente();
                 }
-                cin >> comando;
+                arquivo >> comando;
             }
             clientes_inseridos = true;
         }
@@ -152,17 +163,18 @@ int main()
         {
             if (comando == "M" || comando == "A" || comando == "U")
             {
-                cout << "Outro comando foi dado após o esperado (Esperava-se P, B, V ou Q). Comando inserido: " << comando << endl;
-                return -1; // Entrada de comando invalido; Metricas, Acoes e Clientes todos ja inseridos
+                saida << "Outro comando foi dado após o esperado (Esperava-se P, B, V ou Q). Comando inserido: " << comando << endl;
+                continue;
             }
             else if (comando == "P")
             {
                 int identificador;
                 float preco;
-                cin >> identificador >> preco;
+                arquivo >> identificador >> preco;
                 if (identificador < 0 || preco < 0)
                 {
-                    return -1; // Valor(es) informado(s) invalido(s)
+                    saida<<"Valor(es) informado(s) invalido(s)."<<endl;
+                    continue;
                 }
                 Acao *buffer = acao_head;
                 float pre_RET, pre_AVG, pre_STAB, pre_CONS;
@@ -172,8 +184,8 @@ int main()
                 }
                 if (buffer == nullptr)
                 {
-                    cout << "Identificador inserido nao corresponde a nenhuma acao cadastrada. Identificador inserido: " << identificador << endl;
-                    return -1; // Identificador informado nao corresponde a nenhuma acao do catalogo
+                    saida << "Identificador inserido nao corresponde a nenhuma acao cadastrada. Identificador inserido: " << identificador << endl;
+                    continue;
                 }
                 else
                 {
@@ -189,9 +201,7 @@ int main()
                     if (pre_RET != pos_RET)
                     {
                         buffer->get_item_consulta(0)->valor_parical = pos_RET;
-                        if(!ordenacao_metrica(metricas_ordenadas[0], buffer->get_num_acoes(), 0)){
-                            return -1;
-                        }
+                        ordenacao_metrica(metricas_ordenadas[0], buffer->get_num_acoes(), 0);
                     }
                 }
                 if (metricas_possiveis[1])
@@ -225,10 +235,11 @@ int main()
             else if (comando == "B")
             {
                 int ident_cliente, ident_acao;
-                cin >> ident_cliente >> ident_acao;
+                arquivo >> ident_cliente >> ident_acao;
                 if (ident_cliente < 0 || ident_acao < 0)
                 {
-                    return -1; // Identificador(es) informado(s) invalido(s)
+                    saida<<"Valor(es) informado(s) invalido(s)."<<endl;
+                    continue;
                 }
                 Cliente *cliente = cliente_head;
                 Acao *acao = acao_head;
@@ -238,7 +249,8 @@ int main()
                 }
                 if (cliente == nullptr)
                 {
-                    return -1; // Identificador informado nao corresponde a nenhum cliente do sistema
+                    saida << "Identificador inserido nao corresponde a nenhuma cliente cadastrado. Identificador inserido: " << ident_cliente << endl;
+                    continue;
                 }
                 while (acao->get_identificador() != ident_acao && acao->get_prox_acao() != nullptr)
                 {
@@ -246,7 +258,8 @@ int main()
                 }
                 if (acao == nullptr)
                 {
-                    return -1; // Identificador informado nao corresponde a nenhuma acao do catalogo
+                    saida << "Identificador inserido nao corresponde a nenhuma acao cadastrada. Identificador inserido: " << ident_acao << endl;
+                    continue;
                 }
 
                 cliente->add_acao(acao->get_identificador());
@@ -254,10 +267,11 @@ int main()
             else if (comando == "V")
             {
                 int ident_cliente, ident_acao;
-                cin >> ident_cliente >> ident_acao;
+                arquivo >> ident_cliente >> ident_acao;
                 if (ident_cliente < 0 || ident_acao < 0)
                 {
-                    return -1; // Identificador(es) informado(s) invalido(s)
+                    saida<<"Valor(es) informado(s) invalido(s)."<<endl;
+                    continue;
                 }
                 Cliente *cliente = cliente_head;
                 Acao *acao = acao_head;
@@ -267,7 +281,8 @@ int main()
                 }
                 if (cliente == nullptr)
                 {
-                    return -1; // Identificador informado nao corresponde a nenhum cliente do sistema
+                    saida << "Identificador inserido nao corresponde a nenhuma cliente cadastrado. Identificador inserido: " << ident_cliente << endl;
+                    continue;
                 }
                 while (acao->get_identificador() != ident_acao && acao->get_prox_acao() != nullptr)
                 {
@@ -275,7 +290,8 @@ int main()
                 }
                 if (acao == nullptr)
                 {
-                    return -1; // Identificador informado nao corresponde a nenhuma acao do catalogo
+                    saida << "Identificador inserido nao corresponde a nenhuma acao cadastrada. Identificador inserido: " << ident_acao << endl;
+                    continue;
                 }
 
                 cliente->rem_acao(acao->get_identificador());
@@ -283,32 +299,36 @@ int main()
             else if (comando == "Q")
             {
                 int id_consulta, id_cliente, n, num_metricas;
-                cin >> id_consulta >> id_cliente >> n >> num_metricas;
+                arquivo >> id_consulta >> id_cliente >> n >> num_metricas;
                 string metricas[num_metricas];
                 float pesos[num_metricas];
                 for (int i = 0; i < num_metricas; i++)
                 { // Lembrar de fazer verificacao se metricas estao de acordo com previamente informado
-                    cin >> metricas[i];
-                    cin >> pesos[i];
+                    arquivo >> metricas[i];
+                    arquivo >> pesos[i];
                     if (metricas[i] == "RET" && !metricas_possiveis[0])
                     {
-                        cout << "RET nao e uma metrica possivel segundo as especificacoes passadas em M." << endl;
-                        return -1;
+                        saida << "RET nao e uma metrica possivel segundo as especificacoes passadas em M." << endl;
+                        num_metricas--;
+                        i--;
                     }
                     else if (metricas[i] == "AVGRET" && !metricas_possiveis[1])
                     {
-                        cout << "AVGRET nao e uma metrica possivel segundo as especificacoes passadas em M." << endl;
-                        return -1;
+                        saida << "AVGRET nao e uma metrica possivel segundo as especificacoes passadas em M." << endl;
+                        num_metricas--;
+                        i--;
                     }
                     else if (metricas[i] == "STAB" && !metricas_possiveis[2])
                     {
-                        cout << "STAB nao e uma metrica possivel segundo as especificacoes passadas em M." << endl;
-                        return -1;
+                        saida << "STAB nao e uma metrica possivel segundo as especificacoes passadas em M." << endl;
+                        num_metricas--;
+                        i--;
                     }
                     else if (metricas[i] == "CONS" && !metricas_possiveis[3])
                     {
-                        cout << "CONS nao e uma metrica possivel segundo as especificacoes passadas em M." << endl;
-                        return -1;
+                        saida << "CONS nao e uma metrica possivel segundo as especificacoes passadas em M." << endl;
+                        num_metricas--;
+                        i--;
                     }
                 }
                 int num_acoes = acao_head->get_num_acoes();
@@ -347,7 +367,8 @@ int main()
                 }
                 if (cliente_especificado == nullptr)
                 {
-                    return -1; // ID de cliente informado nao corresponde a nenhum cliente cadastrado
+                    saida << "Identificador inserido nao corresponde a nenhuma cliente cadastrado. Identificador inserido: " << id_cliente << endl;
+                    continue;
                 }
                 if (cliente_especificado->get_num_acoes() == 0)
                 {
@@ -372,7 +393,7 @@ int main()
                 {
                     for (int j = 0; j < cliente_especificado->get_num_acoes(); j++)
                     {
-                        cout << "R " << id_consulta << " M " << j << " " << itens[indice_itens_cliente[j]].acao->get_identificador() << " " << itens[indice_itens_cliente[j]].valor_parical << endl;
+                        saida << "R " << id_consulta << " M " << j << " " << itens[indice_itens_cliente[j]].acao->get_identificador() << " " << itens[indice_itens_cliente[j]].valor_parical << endl;
                     }
 
                     for (int z = 0; z < num_acoes; z++)
@@ -399,14 +420,14 @@ int main()
 
                     for (int j = 0; j < cliente_especificado->get_num_acoes(); j++)
                     {
-                        cout << "R " << id_consulta << " P " << j << " " << itens[indice_itens_cliente[j]].acao->get_identificador() << " " << (itens[indice_itens_cliente[j]].valor_parical) * -1 << endl;
+                        saida << "R " << id_consulta << " P " << j << " " << itens[indice_itens_cliente[j]].acao->get_identificador() << " " << (itens[indice_itens_cliente[j]].valor_parical) * -1 << endl;
                     }
                 }
                 else
                 {
                     for (int j = 0; j < n; j++)
                     {
-                        cout << "R " << id_consulta << " M " << j << " " << itens[indice_itens_cliente[j]].acao->get_identificador() << " " << itens[indice_itens_cliente[j]].valor_parical << endl;
+                        saida << "R " << id_consulta << " M " << j << " " << itens[indice_itens_cliente[j]].acao->get_identificador() << " " << itens[indice_itens_cliente[j]].valor_parical << endl;
                     }
 
                     for (int z = 0; z < num_acoes; z++)
@@ -433,12 +454,18 @@ int main()
 
                     for (int j = 0; j < n; j++)
                     {
-                        cout << "R " << id_consulta << " P " << j << " " << itens[indice_itens_cliente[j]].acao->get_identificador() << " " << (itens[indice_itens_cliente[j]].valor_parical) * -1 << endl;
+                        saida << "R " << id_consulta << " P " << j << " " << itens[indice_itens_cliente[j]].acao->get_identificador() << " " << (itens[indice_itens_cliente[j]].valor_parical) * -1 << endl;
                     }
                 }
             }
         }
     }
+
+    auto end = std::chrono::steady_clock::now();
+
+    auto diff = std::chrono::duration_cast<std::chrono::milliseconds>(end-start);
+
+    cout<<"Runtime: "<<diff.count()<<" ms"<<endl;
 
     // DESALOCACAO DE MEMORIA DO HEAP
 

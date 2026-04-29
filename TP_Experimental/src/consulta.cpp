@@ -37,6 +37,9 @@ float AVGRET(Acao *acao, int w)
 
 float STAB(Acao *acao, int w)
 { // Metricas[2]
+    if(w <= 1){
+        return 0;
+    }
     float sum_r = AVGRET(acao, w);
 
     float sum_v = 0;
@@ -48,11 +51,14 @@ float STAB(Acao *acao, int w)
 
     float VOLw = sqrt(sum_v / (w - 1));
 
-    return 1 / (VOLw + 1);
+    return (1 / (VOLw + 1));
 }
 
 float CONS(Acao *acao, int w)
 { // Metricas[3]
+    if(w <= 1){
+        return 0;
+    }
     float sum_fun_ind = 0;
     for (int i = 1; i < w; i++)
     {

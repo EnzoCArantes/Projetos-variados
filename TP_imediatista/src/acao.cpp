@@ -8,7 +8,8 @@ Acao::Acao()
     precos_size = -1;
     this->precos = nullptr;
     this->prox_acao = nullptr;
-    for(int i=0; i<4; i++){
+    for (int i = 0; i < 4; i++)
+    {
         this->it_cons_associado[i] = nullptr;
     }
 }
@@ -24,7 +25,8 @@ Acao::Acao(int ident, int w)
         this->precos[i] = -1;
     }
     this->prox_acao = nullptr;
-    for(int i=0; i<4; i++){
+    for (int i = 0; i < 4; i++)
+    {
         this->it_cons_associado[i] = nullptr;
     }
     num_acoes++;
@@ -96,12 +98,15 @@ int Acao::get_size_historico() const
     return this->size_historico;
 }
 
-item_consulta* Acao::get_item_consulta(int indice) const{
+item_consulta *Acao::get_item_consulta(int indice) const
+{
     return this->it_cons_associado[indice];
 }
 
-void Acao::set_item_consulta(item_consulta *item, int indice){
-    if(indice >= 4 || indice < 0){
+void Acao::set_item_consulta(item_consulta *item, int indice)
+{
+    if (indice >= 4 || indice < 0)
+    {
         return;
     }
     this->it_cons_associado[indice] = item;

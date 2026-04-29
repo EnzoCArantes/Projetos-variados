@@ -84,7 +84,7 @@ void Cliente::add_acao(int ident)
             this->size_vetor_acoes++;
             this->num_acoes++;
 
-            delete new_buffer;
+            delete[] new_buffer;
 
             return;
         }

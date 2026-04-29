@@ -46,7 +46,7 @@ float AVGRET(Acao *acao, int w)
 
 float STAB(Acao *acao, int w)
 { // Metricas[2]
-    if (w == 0)
+    if (w <= 1)
     {
         return 0;
     }
@@ -66,7 +66,7 @@ float STAB(Acao *acao, int w)
 
 float CONS(Acao *acao, int w)
 { // Metricas[3]
-    if (w == 0)
+    if (w <= 1)
     {
         return 0;
     }
@@ -195,12 +195,12 @@ item_consulta *merge_sort_itens(item_consulta *itens, int quant_itens)
 
     if (quant_itens == 3)
     {
-        delete vetor_direito; // Apenas o lado direito do vetor foi criado a partir de um new
+        delete[] vetor_direito; // Apenas o lado direito do vetor foi criado a partir de um new
     }
     else if (quant_itens > 3)
     {
-        delete vetor_direito;
-        delete vetor_esquerdo;
+        delete[] vetor_direito;
+        delete[] vetor_esquerdo;
     }
 
     return vetor_ordenado;
@@ -263,7 +263,7 @@ bool ordenacao_global(item_consulta *itens, int quant_itens, int w, std::string 
         }
         if (quant_itens > 1)
         {
-            delete itens_ordenados_parcial; // Nao retornou o proprio vetor 'itens', mas sim um vetor criado no HEAP
+            delete[] itens_ordenados_parcial; // Nao retornou o proprio vetor 'itens', mas sim um vetor criado no HEAP
         }
         for (int i = 0; i < quant_itens; i++)
         {
@@ -285,7 +285,7 @@ bool ordenacao_global(item_consulta *itens, int quant_itens, int w, std::string 
 
     if (quant_itens > 1)
     {
-        delete itens_ordenados_total; // Nao retornou o proprio vetor 'itens', mas sim um vetor criado no HEAP
+        delete[] itens_ordenados_total; // Nao retornou o proprio vetor 'itens', mas sim um vetor criado no HEAP
     }
 
     return true;
