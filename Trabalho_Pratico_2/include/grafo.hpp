@@ -3,23 +3,17 @@
 
 #include "entidade.hpp"
 
-struct No{
-    int identificador;
-    char especializacao;
-    bool relacao;
-};
-
 struct No_encadeado{
-    int identificador;
-    char especializacao;
-    No_encadeado* prox;
+    int identificador = -1;
+    char especializacao = '!';
+    No_encadeado* prox = nullptr;
 };
 
 struct Raiz_no{
-    int identificador;
-    char especializacao;
-    No_encadeado* cabeca;
-    Raiz_no* prox;
+    int identificador = -1;
+    char especializacao = '!';
+    No_encadeado* cabeca = nullptr;
+    Raiz_no* prox = nullptr;
 };
 /* 
 
@@ -43,8 +37,9 @@ nullptr
 class Grafo{
 private:
     char representacao;
-    No** matriz_adjacencia;
-    Raiz_no* lista_adjacencia;
+    bool** matriz_adjacencia;
+    Raiz_no* lista_adjacencia_head; 
+    Raiz_no* lista_adjacencia_tail;
     
 
 public:
