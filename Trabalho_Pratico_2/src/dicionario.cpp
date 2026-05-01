@@ -1,0 +1,130 @@
+#include "dicionario.hpp"
+
+Dicionario::Dicionario(){
+    this->tamanho_vetor_usuarios = 1;
+    this->ocupacao_vetor_usuarios = 0;
+    this->usuarios = new dados_usuario;
+
+    this->tamanho_vetor_temas = 1;
+    this->ocupacao_vetor_temas = 0;
+    this->temas = new dados_tema;
+}
+
+Dicionario::~Dicionario(){
+    delete this->usuarios;
+    delete this->temas;
+}
+
+void Dicionario::add_usuario(Usuario* new_usuario, Raiz_no* new_no = nullptr){
+    if(new_usuario = nullptr){
+        std::cout<<"TENTATIVA DE ADICIONAR USUARIO SEM PONTEIRO NO DICIONARIO"<<std::endl;
+        return;
+    }
+
+    if(this->ocupacao_vetor_usuarios == this->tamanho_vetor_usuarios){
+        dados_usuario* buffer = new dados_usuario[this->tamanho_vetor_usuarios * 2];
+        for(int i=0; i<this->tamanho_vetor_usuarios; i++){
+            buffer[i] = usuarios[i];
+        }
+        buffer[this->ocupacao_vetor_usuarios].usuario = new_usuario;
+        buffer[this->ocupacao_vetor_usuarios].no = new_no;
+
+        delete usuarios;
+        usuarios = buffer;
+
+        this->tamanho_vetor_usuarios *= 2;
+        this->ocupacao_vetor_usuarios ++;
+    }
+    else{
+        usuarios[this->ocupacao_vetor_usuarios].usuario = new_usuario;
+        usuarios[this->ocupacao_vetor_usuarios].no = new_no;
+
+        this->ocupacao_vetor_usuarios ++;
+    }
+}
+
+void Dicionario::add_tema(Tema* new_tema, Raiz_no* new_no = nullptr){
+    if(new_tema == nullptr){
+        std::cout<<"TENTATIVA DE ADICIONAR TEMA SEM PONTEIRO NO DICIONARIO"<<std::endl;
+        return;
+    }
+
+    if(this->ocupacao_vetor_temas == this->tamanho_vetor_temas){
+        dados_tema* buffer = new dados_tema[this->tamanho_vetor_temas * 2];
+        for(int i=0; i<this->tamanho_vetor_temas; i++){
+            buffer[i] = temas[i];
+        }
+        buffer[this->ocupacao_vetor_temas].tema = new_tema;
+        buffer[this->ocupacao_vetor_temas].no = new_no;
+
+        delete temas;
+        temas = buffer;
+
+        this->tamanho_vetor_temas *= 2;
+        this->ocupacao_vetor_temas ++;
+    }
+    else{
+        temas[this->ocupacao_vetor_temas].tema = new_tema;
+        temas[this->ocupacao_vetor_temas].no = new_no;
+
+        this->ocupacao_vetor_temas ++;
+    }
+}
+
+Raiz_no* Dicionario::get_no_usuario(int indice) const{
+    if(indice < 0){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - get_no_usuario"<<std::endl;
+        return nullptr;
+    }
+    else if(indice > this->ocupacao_vetor_usuarios){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE > ocupacao_vetor_usuarios) - get_no_usuario"<<std::endl;
+        return nullptr;
+    }
+    else{
+        return this->usuarios[indice].no;
+    }
+}
+
+Raiz_no* Dicionario::get_no_tema(int indice) const{
+    if(indice < 0){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - get_no_tema"<<std::endl;
+        return nullptr;
+    }
+    else if(indice > this->ocupacao_vetor_temas){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE > ocupacao_vetor_temas) - get_no_tema"<<std::endl;
+        return nullptr;
+    }
+    else{
+        return this->temas[indice].no;
+    }
+}
+
+void Dicionario::set_no_usuario(int indice, Raiz_no* new_no){
+    if(indice < 0){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - set_no_usuario"<<std::endl;
+        return; 
+    }
+    else if(indice > this->ocupacao_vetor_usuarios){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE > ocupacao_vetor_usuarios) - set_no_usuario"<<std::endl;
+        return;
+    }
+    else{
+        this->usuarios[indice].no = new_no;
+        return;
+    }
+}
+
+void Dicionario::set_no_tema(int indice, Raiz_no* new_no){
+    if(indice < 0){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - set_no_tema"<<std::endl;
+        return;
+    }
+    else if(indice > this->ocupacao_vetor_temas){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE > ocupacao_vetor_temas) - set_no_tema"<<std::endl;
+        return;
+    }
+    else{
+        this->temas[indice].no = new_no;
+        return;
+    }
+}

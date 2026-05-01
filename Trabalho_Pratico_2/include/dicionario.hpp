@@ -6,12 +6,12 @@
 #include "grafo.hpp"
 
 struct dados_usuario{
-    Usuario* usuario;
-    Raiz_no* no;
+    Usuario* usuario = nullptr;
+    Raiz_no* no = nullptr;
 };
 struct dados_tema{
-    Tema* tema;
-    Raiz_no* no;
+    Tema* tema = nullptr;
+    Raiz_no* no = nullptr;
 };
 
 class Dicionario{
@@ -19,13 +19,15 @@ private:
     dados_usuario* usuarios;
     dados_tema* temas;
 
+    int tamanho_vetor_usuarios, ocupacao_vetor_usuarios;
+    int tamanho_vetor_temas, ocupacao_vetor_temas;
 
 public:
     Dicionario();
     ~Dicionario();
 
-    void add_usuario(Usuario* new_user);
-    void add_tema(Tema* new_tema);
+    void add_usuario(Usuario* new_usuario, Raiz_no* new_no);
+    void add_tema(Tema* new_tema, Raiz_no* new_no);
 
     Raiz_no* get_no_usuario(int indice) const;
     Raiz_no* get_no_tema(int indice) const;
