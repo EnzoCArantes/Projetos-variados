@@ -12,7 +12,9 @@ public:
     static int num_usuarios;
 
     Usuario();
-    Usuario(int ident, int idade, std::string nome);
+    Usuario(int ident, std::string nome, int idade);
+
+    virtual void print_dados() const override;
 
 
     int get_idade() const;
