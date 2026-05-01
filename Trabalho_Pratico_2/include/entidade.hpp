@@ -8,12 +8,15 @@ private:
     int identificador;
     std::string nome;
 
+public:
     Entidade();
     Entidade(int identificador, std::string nome);
-public:
+
     int get_identificador() const;
 
     std::string get_nome() const;
+
+    virtual void print_dados() const = 0;
 };
 
 
