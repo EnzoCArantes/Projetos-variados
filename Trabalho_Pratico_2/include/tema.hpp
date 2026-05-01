@@ -15,6 +15,8 @@ public:
     Tema();
     Tema(int ident, std::string nome, char tipo);
 
+    virtual void print_dados() const override;
+
     char get_tipo() const;
 };
 
