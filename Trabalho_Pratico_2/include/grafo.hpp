@@ -2,6 +2,7 @@
 #define GRAFO_H
 
 #include "entidade.hpp"
+#include "dicionario.hpp"
 
 struct No_encadeado{
     int identificador = -1;
@@ -36,14 +37,20 @@ nullptr
 
 class Grafo{
 private:
-    char representacao;
+    Dicionario* dicionario;
+
+    char representacao, especializacao;
+
     bool** matriz_adjacencia;
-    Raiz_no* lista_adjacencia_head; 
+    int altura_matriz, largura_matriz, ocupacao_altura_matriz, ocupacao_largura_matriz;
+
+    Raiz_no* lista_adjacencia_head;
+    Raiz_no* lista_adjacencia_usuario_end;
     Raiz_no* lista_adjacencia_tail;
     
 
 public:
-    Grafo();
+    Grafo(char representacao, char especializacao, Dicionario* dicionario);
     ~Grafo();
 
     void mudar_representacao(char nova_representacao);
