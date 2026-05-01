@@ -34,6 +34,9 @@ public:
 
     void set_no_usuario(int indice, Raiz_no* new_no);
     void set_no_tema(int indice, Raiz_no* new_no);
+
+    int get_num_usuarios() const;
+    int get_num_temas() const;
 };
 
 

@@ -128,3 +128,11 @@ void Dicionario::set_no_tema(int indice, Raiz_no* new_no){
         return;
     }
 }
+
+int Dicionario::get_num_usuarios() const{
+    return this->ocupacao_vetor_usuarios;
+}
+
+int Dicionario::get_num_temas() const{
+    return this->ocupacao_vetor_temas;
+}
