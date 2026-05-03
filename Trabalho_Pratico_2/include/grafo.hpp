@@ -7,7 +7,7 @@
 struct No_encadeado{
     int identificador = -1;
     char especializacao = '!';
-    No_encadeado* prox = nullptr;
+    No_encadeado* prox = nullptr,* prev = nullptr;
 };
 
 struct Raiz_no{
@@ -35,6 +35,23 @@ nullptr
 
 */
 
+void limpar_lista(Raiz_no* raiz_head){
+    while(raiz_head != nullptr){
+            No_encadeado* buffer = raiz_head->cabeca;
+            while(buffer->prox != nullptr){
+                buffer = buffer->prox;
+            }//BUFFER AGORA E O ULTIMO NO DA LISTA
+            while(buffer != nullptr){
+                No_encadeado* novo_buffer = buffer->prev;
+                delete buffer;
+                buffer = novo_buffer;
+            }
+            Raiz_no* raiz_buffer = raiz_head->prox;
+            delete raiz_head;
+            raiz_head = raiz_buffer;
+        }
+}
+
 class Grafo{
 private:
     Dicionario* dicionario;
@@ -42,7 +59,7 @@ private:
     char representacao, especializacao;
 
     bool** matriz_adjacencia;
-    int altura_matriz, largura_matriz, ocupacao_altura_matriz, ocupacao_largura_matriz;
+    int tamanho_matriz, ocupacao_matriz;
 
     Raiz_no* lista_adjacencia_head;
     Raiz_no* lista_adjacencia_usuario_end;
@@ -57,7 +74,7 @@ public:
 
     void add_entidade(int identificador, char especializacao);
 
-    void set_relacao(int ident_1, int ident_2, bool relacao);
+    void set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bool relacao);
 
     int* IDs_interessados_em(int identificador) const;
     int* IDs_seguidos_por(int identificador) const;
