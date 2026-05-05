@@ -71,13 +71,41 @@ void Dicionario::add_tema(Tema* new_tema, Raiz_no* new_no = nullptr){
     }
 }
 
+Usuario* Dicionario::get_usuario(int indice) const{
+    if(indice < 0){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - get_usuario"<<std::endl;
+        return nullptr;
+    }
+    else if(indice >= ocupacao_vetor_usuarios){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE >= ocupacao_vetor_usuarios) - get_usuario"<<std::endl;
+        return nullptr;
+    }
+    else{
+        return usuarios[indice].usuario;
+    }
+}
+
+Tema* Dicionario::get_tema(int indice) const{
+    if(indice < 0){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - get_tema"<<std::endl;
+        return nullptr;
+    }
+    else if(indice >= ocupacao_vetor_temas){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE >= ocupacao_vetor_temas) - get_tema"<<std::endl;
+        return nullptr;
+    }
+    else{
+        return temas[indice].tema;
+    }
+}
+
 Raiz_no* Dicionario::get_no_usuario(int indice) const{
     if(indice < 0){
         std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - get_no_usuario"<<std::endl;
         return nullptr;
     }
-    else if(indice > this->ocupacao_vetor_usuarios){
-        std::cout<<"INDICE PASSADO INVALIDO (INDICE > ocupacao_vetor_usuarios) - get_no_usuario"<<std::endl;
+    else if(indice >= this->ocupacao_vetor_usuarios){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE >= ocupacao_vetor_usuarios) - get_no_usuario"<<std::endl;
         return nullptr;
     }
     else{

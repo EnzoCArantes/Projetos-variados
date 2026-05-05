@@ -29,6 +29,9 @@ public:
     void add_usuario(Usuario* new_usuario, Raiz_no* new_no);
     void add_tema(Tema* new_tema, Raiz_no* new_no);
 
+    Usuario* get_usuario(int indice) const;
+    Tema* get_tema(int indice) const;
+
     Raiz_no* get_no_usuario(int indice) const;
     Raiz_no* get_no_tema(int indice) const;
 
