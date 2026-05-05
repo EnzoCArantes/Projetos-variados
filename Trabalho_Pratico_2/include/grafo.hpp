@@ -46,7 +46,7 @@ class Grafo{
 private:
     Dicionario* dicionario;
 
-    char representacao, especializacao;
+    char representacao;
 
     bool** matriz_adjacencia;
     int tamanho_matriz, ocupacao_matriz;
@@ -57,12 +57,13 @@ private:
     
 
 public:
-    Grafo(char representacao, char especializacao, Dicionario* dicionario);
+    Grafo();
+    Grafo(char representacao, Dicionario* dicionario);
     ~Grafo();
 
     void mudar_representacao(char nova_representacao);
 
-    void add_entidade(int identificador, char especializacao);
+    Raiz_no* add_entidade(int identificador, char especializacao);
 
     void set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bool relacao);
 

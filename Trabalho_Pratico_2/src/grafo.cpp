@@ -7,18 +7,19 @@ void limpar_lista(Raiz_no *raiz_head)
         No_encadeado *buffer = raiz_head->cabeca;
         while (buffer != nullptr)
         {
-            No_encadeado* novo_buffer = buffer;
+            No_encadeado *novo_buffer = buffer;
             buffer = buffer->prox;
             delete novo_buffer;
         }
-        
+
         Raiz_no *raiz_buffer = raiz_head->prox;
         delete raiz_head;
         raiz_head = raiz_buffer;
     }
 }
 
-Grafo::Grafo(char representacao, char especializacao, Dicionario *dicionario) : representacao(representacao), especializacao(especializacao), dicionario(dicionario)
+Grafo::Grafo() : representacao('!'), dicionario(nullptr), tamanho_matriz(-1), ocupacao_matriz(-1), matriz_adjacencia(nullptr), lista_adjacencia_head(nullptr), lista_adjacencia_usuario_end(nullptr), lista_adjacencia_tail(nullptr) {}
+Grafo::Grafo(char representacao, Dicionario *dicionario) : representacao(representacao), dicionario(dicionario)
 {
     this->tamanho_matriz = 1;
     this->ocupacao_matriz = 0;
@@ -97,6 +98,13 @@ void Grafo::mudar_representacao(char nova_representacao)
         }
         this->lista_adjacencia_tail = nullptr;
         this->lista_adjacencia_usuario_end = nullptr;
+
+        for(int i=0; i<dicionario->get_num_usuarios(); i++){
+            dicionario->set_no_usuario(i, nullptr);
+        }
+        for(int i=0; i<dicionario->get_num_temas(); i++){
+            dicionario->set_no_tema(i, nullptr);
+        }
     }
     else if (nova_representacao == 'L')
     {
@@ -106,7 +114,7 @@ void Grafo::mudar_representacao(char nova_representacao)
         bool passaram_todos_usuarios = false;
         Raiz_no *ultimo_usuario;
 
-        Raiz_no *iterador_raiz;
+        Raiz_no *iterador_raiz = nullptr;
         No_encadeado *iterador_no;
 
         for (int i = 0; i < num_entidades; i++)
@@ -138,11 +146,13 @@ void Grafo::mudar_representacao(char nova_representacao)
                             buffer->identificador = i;
                             buffer->especializacao = 'U';
                             ultimo_usuario = buffer;
+                            dicionario->set_no_usuario(i, buffer);
                         }
                         else
                         {
                             buffer->identificador = (i - this->dicionario->get_num_usuarios());
                             buffer->especializacao = 'T';
+                            dicionario->set_no_tema(i-dicionario->get_num_usuarios(), buffer);
                             if (!passaram_todos_usuarios)
                             {
                                 this->lista_adjacencia_usuario_end = ultimo_usuario;
@@ -173,6 +183,7 @@ void Grafo::mudar_representacao(char nova_representacao)
             }
             delete this->matriz_adjacencia[i];
         }
+        this->lista_adjacencia_tail = iterador_raiz;
         delete matriz_adjacencia;
     }
     else
@@ -181,149 +192,91 @@ void Grafo::mudar_representacao(char nova_representacao)
     }
 }
 
-void Grafo::add_entidade(int identificador, char especializacao)
+Raiz_no* Grafo::add_entidade(int identificador, char especializacao)
 {
     if (identificador < 0)
     {
         std::cout << "INDICE PASSADO INVALIDO (INDICE < 0) - add_entidade" << std::endl;
-        return;
+        return nullptr;
     }
-    if (this->especializacao == 'T')
-    { // MATRIZ DE TEMAS
-        if (this->representacao == 'M')
-        {
-            if (this->ocupacao_matriz == 0)
-            {
-                this->matriz_adjacencia = new bool *[1];
-                this->matriz_adjacencia[0] = new bool[1]{false};
-            }
-            if (this->ocupacao_matriz == this->tamanho_matriz)
-            {
-                bool **buffer = new bool *[this->tamanho_matriz * 2];
-                for (int i = 0; i < this->tamanho_matriz * 2; i++)
-                {
-                    buffer[i] = new bool[this->tamanho_matriz * 2]{false};
-                    for (int z = 0; (z < this->tamanho_matriz) && (i < this->tamanho_matriz); z++)
-                    {
-                        buffer[i][z] = this->matriz_adjacencia[i][z];
-                    }
-                    if (i < this->tamanho_matriz)
-                    {
-                        delete this->matriz_adjacencia[i];
-                    }
-                }
-                delete this->matriz_adjacencia;
-                this->matriz_adjacencia = buffer;
-                this->tamanho_matriz *= 2;
-            } // REDIMENSAO FEITA, CASO NECESSARIO
-            if (especializacao == 'U')
-            {
-                bool *buffer = this->matriz_adjacencia[this->dicionario->get_num_temas() + this->dicionario->get_num_usuarios()]; // PROXIMO VETOR DE BOOLS LIVRE
-                for (int i = (this->dicionario->get_num_temas() + this->dicionario->get_num_usuarios()); i > this->dicionario->get_num_usuarios(); i--)
-                {
-                    matriz_adjacencia[i] = matriz_adjacencia[i - 1]; // SHIFT DE VETORES
-                }
-                matriz_adjacencia[this->dicionario->get_num_usuarios()] = buffer;
-            } // NOTA: SÓ FUNCIONA CASO DICIONARIO->GET_NUM_USUARIOS SEJA INCREMENTADO APÓS A INSERÇÃO NA MATRIZ
-            this->ocupacao_matriz++;
-        }
-        else if (this->representacao == 'L')
-        {
-            if (this->lista_adjacencia_head == nullptr)
-            {
-                this->lista_adjacencia_head = new Raiz_no;
-                this->lista_adjacencia_head->identificador = identificador;
-                this->lista_adjacencia_head->especializacao = especializacao;
-                this->lista_adjacencia_tail = this->lista_adjacencia_head;
-                if (especializacao == 'U')
-                {
-                    this->lista_adjacencia_usuario_end = this->lista_adjacencia_head;
-                } // PRIMEIRA ENTIDADE DA LISTA INSERIDA
-                return;
-            }
-            if (this->lista_adjacencia_usuario_end == nullptr)
-            {
-                if (especializacao == 'U')
-                {
-                    Raiz_no *buffer = new Raiz_no;
-                    buffer->identificador = identificador;
-                    buffer->especializacao = especializacao;
-                    buffer->prox = this->lista_adjacencia_head;
-                    this->lista_adjacencia_head = buffer;
-                    this->lista_adjacencia_usuario_end = buffer; // PRIMEIRO USUARIO INSERIDO, USUARIO_END APONTA CORRETAMENTE
-                }
-                else if (especializacao == 'T')
-                {
-                    this->lista_adjacencia_tail->prox = new Raiz_no;
-                    this->lista_adjacencia_tail = this->lista_adjacencia_tail->prox;
-                    this->lista_adjacencia_tail->identificador = identificador;
-                    this->lista_adjacencia_tail->especializacao = especializacao;
-                }
-                return;
-            }
-            if (especializacao == 'U')
-            {
-                Raiz_no *buffer = new Raiz_no;
-                buffer->prox = this->lista_adjacencia_usuario_end->prox;
-                this->lista_adjacencia_usuario_end->prox = buffer;
-                this->lista_adjacencia_usuario_end = buffer;
-                buffer->especializacao = especializacao;
-                buffer->identificador = identificador;
-            }
-            else if (especializacao == 'T')
-            {
-                this->lista_adjacencia_tail->prox = new Raiz_no;
-                this->lista_adjacencia_tail = this->lista_adjacencia_tail->prox;
-                this->lista_adjacencia_tail->identificador = identificador;
-                this->lista_adjacencia_tail->especializacao = especializacao;
-            }
-        }
+    if (especializacao != 'U' && especializacao != 'T')
+    {
+        std::cout << "ERRO: ENTRADA INVALIDA: " << especializacao << " NAO ACEITO COMO PARAMETRO DE FUNCAO - add_entidade" << std::endl;
+        return nullptr;
     }
-    else if (this->especializacao == 'S')
-    { // MATRIZ SOCIAL
-        if (this->representacao == 'M')
+    if (representacao == 'M')
+    {
+        if (ocupacao_matriz == 0)
         {
-            if (this->ocupacao_matriz == 0)
+            matriz_adjacencia = new bool *;
+            matriz_adjacencia[0] = new bool{false};
+            ocupacao_matriz++;
+        }
+        else
+        {
+            if (ocupacao_matriz == tamanho_matriz)
             {
-                this->matriz_adjacencia = new bool *[1];
-                this->matriz_adjacencia[0] = new bool[1]{false};
-            }
-            if (this->ocupacao_matriz == this->tamanho_matriz)
-            {
-                bool **buffer = new bool *[this->tamanho_matriz * 2];
-                for (int i = 0; i < this->tamanho_matriz * 2; i++)
+                bool **buffer = new bool *[tamanho_matriz * 2];
+                for (int i = 0; i < tamanho_matriz * 2; i++)
                 {
-                    buffer[i] = new bool[this->tamanho_matriz * 2]{false};
-                    for (int z = 0; (z < this->tamanho_matriz) && (i < this->tamanho_matriz); z++)
+                    buffer[i] = new bool[tamanho_matriz * 2]{false};
+                    for (int z = 0; (z < tamanho_matriz) && (i < tamanho_matriz); i++)
                     {
-                        buffer[i][z] = this->matriz_adjacencia[i][z];
+                        buffer[i][z] = matriz_adjacencia[i][z];
                     }
-                    if (i < this->tamanho_matriz)
+                    if (i < tamanho_matriz)
                     {
-                        delete this->matriz_adjacencia[i];
+                        delete matriz_adjacencia[i];
                     }
                 }
-                delete this->matriz_adjacencia;
-                this->matriz_adjacencia = buffer;
-                this->tamanho_matriz *= 2;
+                delete matriz_adjacencia;
+                matriz_adjacencia = buffer;
+                tamanho_matriz *= 2;
             } // REDIMENSAO FEITA, CASO NECESSARIO
-            this->ocupacao_matriz++;
+            ocupacao_matriz++;
         }
-        else if (this->representacao = 'L')
+        if (especializacao == 'U')
         {
-            if (this->lista_adjacencia_head == nullptr)
+            bool *prox_vetor_disponivel = matriz_adjacencia[ocupacao_matriz];
+            for (int i = ocupacao_matriz; i > dicionario->get_num_usuarios(); i--)
             {
-                this->lista_adjacencia_head = new Raiz_no;
-                this->lista_adjacencia_head->identificador = identificador;
-                this->lista_adjacencia_head->especializacao = especializacao;
-                this->lista_adjacencia_tail = this->lista_adjacencia_head;
-                return; // PRIMEIRA ENTIDADE DA LISTA INSERIDA
+                matriz_adjacencia[i] = matriz_adjacencia[i - 1];
+            } // ARREDA PARA BAIXO
+
+            matriz_adjacencia[dicionario->get_num_usuarios()] = prox_vetor_disponivel;
+
+            for (int z = ocupacao_matriz; z > dicionario->get_num_usuarios(); z--)
+            {
+                for (int i = 0; i < ocupacao_matriz; i++)
+                {
+                    matriz_adjacencia[i][z] = matriz_adjacencia[i][z - 1];
+                }
             }
-            this->lista_adjacencia_tail->prox = new Raiz_no;
-            this->lista_adjacencia_tail = this->lista_adjacencia_tail->prox;
-            this->lista_adjacencia_tail->identificador = identificador;
-            this->lista_adjacencia_tail->especializacao = especializacao;
+            for (int i = 0; i < ocupacao_matriz; i++)
+            {
+                matriz_adjacencia[i][dicionario->get_num_usuarios()] = false;
+            } // ARREDA PARA A DIREITA
+
+        } // GARANTE QUE USUARIOS ESTAO SEMPRE ANTES DOS TEMAS
+        return nullptr;
+    }
+    else
+    {
+        Raiz_no *nova_raiz = new Raiz_no;
+        nova_raiz->identificador = identificador;
+        nova_raiz->especializacao = especializacao;
+        if (especializacao == 'U')
+        {
+            nova_raiz->prox = lista_adjacencia_usuario_end->prox;
+            lista_adjacencia_usuario_end->prox = nova_raiz;
+            lista_adjacencia_usuario_end = nova_raiz;
         }
+        else
+        {
+            lista_adjacencia_tail->prox = nova_raiz;
+            lista_adjacencia_tail = nova_raiz;
+        }
+        return nova_raiz;
     }
 }
 
