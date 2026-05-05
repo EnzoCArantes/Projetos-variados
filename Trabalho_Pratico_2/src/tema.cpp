@@ -2,8 +2,8 @@
 
 Tema::Tema():Entidade(-1, "TEMA_INVALIDO"), tipo('!'){}
 
-Tema::Tema(int identificador, std::string nome, char tipo):Entidade(identificador, nome), tipo(tipo){
-    this->num_temas++;
+Tema::Tema(std::string nome, char tipo):Entidade(num_temas+1, nome), tipo(tipo){
+    num_temas++;
 }
 
 void Tema::print_dados() const{

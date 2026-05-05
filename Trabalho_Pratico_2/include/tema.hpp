@@ -13,7 +13,7 @@ public:
     static int num_temas;
     
     Tema();
-    Tema(int ident, std::string nome, char tipo);
+    Tema(std::string nome, char tipo);
 
     virtual void print_dados() const override;
 
