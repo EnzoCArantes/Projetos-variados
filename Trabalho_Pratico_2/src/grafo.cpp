@@ -18,7 +18,7 @@ void limpar_lista(Raiz_no *raiz_head)
     }
 }
 
-Grafo::Grafo() : representacao('!'), dicionario(nullptr), tamanho_matriz(-1), ocupacao_matriz(-1), matriz_adjacencia(nullptr), lista_adjacencia_head(nullptr), lista_adjacencia_usuario_end(nullptr), lista_adjacencia_tail(nullptr) {}
+Grafo::Grafo() : representacao('!'), dicionario(nullptr), tamanho_matriz(-1), ocupacao_matriz(-1), matriz_adjacencia(nullptr), lista_adjacencia_head(nullptr), lista_adjacencia_usuario_end(nullptr), lista_adjacencia_tail(nullptr), num_usuarios(-1), num_temas(-1) {}
 Grafo::Grafo(char representacao, Dicionario *dicionario) : representacao(representacao), dicionario(dicionario)
 {
     this->tamanho_matriz = 1;
@@ -29,6 +29,9 @@ Grafo::Grafo(char representacao, Dicionario *dicionario) : representacao(represe
     this->lista_adjacencia_head = nullptr;
     this->lista_adjacencia_usuario_end = nullptr;
     this->lista_adjacencia_tail = nullptr;
+
+    this->num_usuarios = 0;
+    this->num_temas = 0;
 }
 Grafo::~Grafo()
 {
@@ -55,7 +58,7 @@ void Grafo::mudar_representacao(char nova_representacao)
     }
     if (nova_representacao == 'M')
     {
-        int num_entidades = this->dicionario->get_num_usuarios() + this->dicionario->get_num_temas();
+        int num_entidades = num_usuarios + num_temas;
         this->matriz_adjacencia = new bool *[num_entidades];
         for (int i = 0; i < num_entidades; i++)
         {
@@ -73,17 +76,27 @@ void Grafo::mudar_representacao(char nova_representacao)
             }
             while (buffer->prox != nullptr)
             {
-                if (this->lista_adjacencia_head->identificador > num_entidades)
+                int identificador_raiz = lista_adjacencia_head->identificador;
+                if(lista_adjacencia_head->especializacao == 'T'){
+                    identificador_raiz += num_usuarios;
+                }
+                int identificador_lista = buffer->identificador;
+                if(buffer->especializacao == 'T'){
+                    identificador_lista += num_usuarios;
+                }
+
+
+                if (identificador_raiz > num_entidades)
                 {
-                    std::cout << "ERRO: IDENTIFICADOR " << this->lista_adjacencia_head->identificador << " DE ENTIDADE EXCEDE NUMERO DE ENTIDADES DO DICIONARIO (" << num_entidades << ") - mudar_representacao" << std::endl;
+                    std::cout << "ERRO: IDENTIFICADOR " << identificador_raiz << " DE ENTIDADE EXCEDE NUMERO DE ENTIDADES DO DICIONARIO (" << num_entidades << ") - mudar_representacao" << std::endl;
                     return;
                 }
-                if (buffer->identificador > num_entidades)
+                if (identificador_lista > num_entidades)
                 {
-                    std::cout << "ERRO: IDENTIFICADOR " << buffer->identificador << " DE ENTIDADE EXCEDE NUMERO DE ENTIDADES DO DICIONARIO (" << num_entidades << ") - mudar_representacao" << std::endl;
+                    std::cout << "ERRO: IDENTIFICADOR " << identificador_lista << " DE ENTIDADE EXCEDE NUMERO DE ENTIDADES DO DICIONARIO (" << num_entidades << ") - mudar_representacao" << std::endl;
                     return;
                 }
-                matriz_adjacencia[this->lista_adjacencia_head->identificador][buffer->identificador] = true;
+                matriz_adjacencia[identificador_raiz][identificador_lista] = true;
                 buffer = buffer->prox;
             } // BUFFER AGORA E O ULTIMO NO DA LISTA
             while (buffer != nullptr)
@@ -105,10 +118,12 @@ void Grafo::mudar_representacao(char nova_representacao)
         for(int i=0; i<dicionario->get_num_temas(); i++){
             dicionario->set_no_tema(i, nullptr);
         }
+        ocupacao_matriz = num_entidades;
+        tamanho_matriz = num_entidades;
     }
     else if (nova_representacao == 'L')
     {
-        int num_entidades = this->dicionario->get_num_usuarios() + this->dicionario->get_num_temas();
+        int num_entidades = num_usuarios + num_temas;
         bool encontrou_qualquer_relacao = false; // REFERENTE A MATRIZ INTEIRA
 
         bool passaram_todos_usuarios = false;
@@ -125,14 +140,14 @@ void Grafo::mudar_representacao(char nova_representacao)
                 if (matriz_adjacencia[i][z])
                 {
                     No_encadeado *buffer_no = new No_encadeado;
-                    if (i < this->dicionario->get_num_usuarios())
+                    if (i < num_usuarios)
                     {
                         buffer_no->identificador = i;
                         buffer_no->especializacao = 'U';
                     }
                     else
                     {
-                        buffer_no->identificador = (i - this->dicionario->get_num_usuarios());
+                        buffer_no->identificador = (i - num_usuarios);
                         buffer_no->especializacao = 'T';
                     }
 
@@ -141,7 +156,7 @@ void Grafo::mudar_representacao(char nova_representacao)
                         iterador_no = buffer_no;
 
                         Raiz_no *buffer = new Raiz_no;
-                        if (i < this->dicionario->get_num_usuarios())
+                        if (i < num_usuarios)
                         {
                             buffer->identificador = i;
                             buffer->especializacao = 'U';
@@ -150,7 +165,7 @@ void Grafo::mudar_representacao(char nova_representacao)
                         }
                         else
                         {
-                            buffer->identificador = (i - this->dicionario->get_num_usuarios());
+                            buffer->identificador = (i - num_usuarios);
                             buffer->especializacao = 'T';
                             dicionario->set_no_tema(i-dicionario->get_num_usuarios(), buffer);
                             if (!passaram_todos_usuarios)
@@ -211,6 +226,12 @@ Raiz_no* Grafo::add_entidade(int identificador, char especializacao)
             matriz_adjacencia = new bool *;
             matriz_adjacencia[0] = new bool{false};
             ocupacao_matriz++;
+            if(especializacao == 'U'){
+                num_usuarios++;
+            }
+            else{
+                num_temas++;
+            }
         }
         else
         {
@@ -257,7 +278,11 @@ Raiz_no* Grafo::add_entidade(int identificador, char especializacao)
                 matriz_adjacencia[i][dicionario->get_num_usuarios()] = false;
             } // ARREDA PARA A DIREITA
 
+            num_usuarios++;
         } // GARANTE QUE USUARIOS ESTAO SEMPRE ANTES DOS TEMAS
+        else{
+            num_temas++;
+        }
         return nullptr;
     }
     else
@@ -267,12 +292,14 @@ Raiz_no* Grafo::add_entidade(int identificador, char especializacao)
         nova_raiz->especializacao = especializacao;
         if (especializacao == 'U')
         {
+            num_usuarios++;
             nova_raiz->prox = lista_adjacencia_usuario_end->prox;
             lista_adjacencia_usuario_end->prox = nova_raiz;
             lista_adjacencia_usuario_end = nova_raiz;
         }
         else
         {
+            num_temas++;
             lista_adjacencia_tail->prox = nova_raiz;
             lista_adjacencia_tail = nova_raiz;
         }
@@ -284,17 +311,17 @@ void Grafo::set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bo
 {
     if (espec_1 == 'U')
     {
-        if (ident_1 >= this->dicionario->get_num_usuarios())
+        if (ident_1 >= num_usuarios)
         {
-            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_1 << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO DICIONARIO (" << this->dicionario->get_num_usuarios() << ") - set_relacao" << std::endl;
+            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_1 << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO GRAFO (" << num_usuarios << ") - set_relacao" << std::endl;
             return;
         }
     }
     else if (espec_1 == 'T')
     {
-        if (ident_1 >= this->dicionario->get_num_temas())
+        if (ident_1 >= num_temas)
         {
-            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_1 << " MAIOR/IGUAL AO NUMERO DE TEMAS NO DICIONARIO (" << this->dicionario->get_num_temas() << ") - set_relacao" << std::endl;
+            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_1 << " MAIOR/IGUAL AO NUMERO DE TEMAS NO GRAFO (" << num_temas << ") - set_relacao" << std::endl;
             return;
         }
     }
@@ -306,17 +333,17 @@ void Grafo::set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bo
 
     if (espec_2 == 'U')
     {
-        if (ident_2 >= this->dicionario->get_num_usuarios())
+        if (ident_2 >= num_usuarios)
         {
-            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_2 << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO DICIONARIO (" << this->dicionario->get_num_usuarios() << ") - set_relacao" << std::endl;
+            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_2 << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO GRAFO (" << num_usuarios << ") - set_relacao" << std::endl;
             return;
         }
     }
     else if (espec_2 == 'T')
     {
-        if (ident_2 >= this->dicionario->get_num_usuarios())
+        if (ident_2 >= num_temas)
         {
-            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_2 << " MAIOR/IGUAL AO NUMERO DE TEMAS NO DICIONARIO (" << this->dicionario->get_num_temas() << ") - set_relacao" << std::endl;
+            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_2 << " MAIOR/IGUAL AO NUMERO DE TEMAS NO GRAFO (" << num_temas << ") - set_relacao" << std::endl;
             return;
         }
     }
@@ -336,11 +363,11 @@ void Grafo::set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bo
     {
         if (espec_1 == 'T')
         {
-            ident_1 += this->dicionario->get_num_usuarios();
+            ident_1 += num_usuarios;
         }
         if (espec_2 == 'T')
         {
-            ident_2 += this->dicionario->get_num_usuarios();
+            ident_2 += num_usuarios;
         }
 
         if (this->matriz_adjacencia[ident_1][ident_2] == relacao)
@@ -430,9 +457,9 @@ void Grafo::set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bo
 
 int *Grafo::IDs_seguidores_de(int identificador) const
 {
-    if (identificador >= this->dicionario->get_num_usuarios())
+    if (identificador >= num_usuarios)
     {
-        std::cout << "ERRO: ENTRADA INVALIDA: " << identificador << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO DICIONARIO (" << this->dicionario->get_num_usuarios() << ") - IDs_seguidores_de" << std::endl;
+        std::cout << "ERRO: ENTRADA INVALIDA: " << identificador << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO GRAFO (" << num_usuarios << ") - IDs_seguidores_de" << std::endl;
         return nullptr;
     }
     if (this->representacao == 'M')
@@ -509,9 +536,9 @@ int *Grafo::IDs_seguidores_de(int identificador) const
 
 int *Grafo::IDs_seguidos_por(int identificador) const
 {
-    if (identificador >= this->dicionario->get_num_usuarios())
+    if (identificador >= num_usuarios)
     {
-        std::cout << "ERRO: ENTRADA INVALIDA: " << identificador << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO DICIONARIO (" << this->dicionario->get_num_usuarios() << ") - IDs_seguidos_por" << std::endl;
+        std::cout << "ERRO: ENTRADA INVALIDA: " << identificador << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO GRAFO (" << num_usuarios << ") - IDs_seguidos_por" << std::endl;
         return nullptr;
     }
     if (this->representacao == 'M')
@@ -574,17 +601,17 @@ int Grafo::interesse_de_em(int ident_1, char espec_1, int ident_2, char espec_2)
 {
     if (espec_1 == 'U')
     {
-        if (ident_1 >= this->dicionario->get_num_usuarios())
+        if (ident_1 >= num_usuarios)
         {
-            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_1 << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO DICIONARIO (" << this->dicionario->get_num_usuarios() << ") - interesse_de_em" << std::endl;
+            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_1 << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO GRAFO (" << num_usuarios << ") - interesse_de_em" << std::endl;
             return -2;
         }
     }
     else if (espec_1 == 'T')
     {
-        if (ident_1 >= this->dicionario->get_num_temas())
+        if (ident_1 >= num_temas)
         {
-            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_1 << " MAIOR/IGUAL AO NUMERO DE TEMAS NO DICIONARIO (" << this->dicionario->get_num_temas() << ") - interesse_de_em" << std::endl;
+            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_1 << " MAIOR/IGUAL AO NUMERO DE TEMAS NO GRAFO (" << num_temas << ") - interesse_de_em" << std::endl;
             return -2;
         }
     }
@@ -596,17 +623,17 @@ int Grafo::interesse_de_em(int ident_1, char espec_1, int ident_2, char espec_2)
 
     if (espec_2 == 'U')
     {
-        if (ident_2 >= this->dicionario->get_num_usuarios())
+        if (ident_2 >= num_usuarios)
         {
-            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_2 << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO DICIONARIO (" << this->dicionario->get_num_usuarios() << ") - interesse_de_em" << std::endl;
+            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_2 << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO GRAFO (" << num_usuarios << ") - interesse_de_em" << std::endl;
             return -2;
         }
     }
     else if (espec_2 == 'T')
     {
-        if (ident_2 >= this->dicionario->get_num_temas())
+        if (ident_2 >= num_temas)
         {
-            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_2 << " MAIOR/IGUAL AO NUMERO DE TEMAS NO DICIONARIO (" << this->dicionario->get_num_temas() << ") - interesse_de_em" << std::endl;
+            std::cout << "ERRO: ENTRADA INVALIDA: " << ident_2 << " MAIOR/IGUAL AO NUMERO DE TEMAS NO GRAFO (" << num_temas << ") - interesse_de_em" << std::endl;
             return -2;
         }
     }
@@ -624,11 +651,11 @@ int Grafo::interesse_de_em(int ident_1, char espec_1, int ident_2, char espec_2)
     {
         if (espec_1 == 'T')
         {
-            ident_1 += this->dicionario->get_num_usuarios();
+            ident_1 += num_usuarios;
         }
         if (espec_2 == 'T')
         {
-            ident_2 += this->dicionario->get_num_usuarios();
+            ident_2 += num_usuarios;
         }
         if (this->matriz_adjacencia[ident_1][ident_2])
         {
@@ -667,14 +694,14 @@ int Grafo::interesse_de_em(int ident_1, char espec_1, int ident_2, char espec_2)
 
 int Grafo::relacao_seguimento_de(int ident_1, int ident_2) const
 {
-    if (ident_1 >= this->dicionario->get_num_usuarios())
+    if (ident_1 >= num_usuarios)
     {
-        std::cout << "ERRO: ENTRADA INVALIDA: " << ident_1 << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO DICIONARIO (" << this->dicionario->get_num_usuarios() << ") - relacao_seguimento_de" << std::endl;
+        std::cout << "ERRO: ENTRADA INVALIDA: " << ident_1 << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO GRAFO (" << num_usuarios << ") - relacao_seguimento_de" << std::endl;
         return -2;
     }
-    if (ident_2 >= this->dicionario->get_num_usuarios())
+    if (ident_2 >= num_usuarios)
     {
-        std::cout << "ERRO: ENTRADA INVALIDA: " << ident_2 << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO DICIONARIO (" << this->dicionario->get_num_usuarios() << ") - relacao_seguimento_de" << std::endl;
+        std::cout << "ERRO: ENTRADA INVALIDA: " << ident_2 << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO GRAFO (" << num_usuarios << ") - relacao_seguimento_de" << std::endl;
         return -2;
     }
 
@@ -692,9 +719,9 @@ int Grafo::relacao_seguimento_de(int ident_1, int ident_2) const
 
 int *Grafo::IDs_amigos_de(int ident) const
 {
-    if (ident >= this->dicionario->get_num_usuarios())
+    if (ident >= num_usuarios)
     {
-        std::cout << "ERRO: ENTRADA INVALIDA: " << ident << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO DICIONARIO (" << this->dicionario->get_num_usuarios() << ") - IDs_amigos_de" << std::endl;
+        std::cout << "ERRO: ENTRADA INVALIDA: " << ident << " MAIOR/IGUAL AO NUMERO DE USUARIOS NO GRAFO (" << num_usuarios << ") - IDs_amigos_de" << std::endl;
         return nullptr;
     }
 
@@ -702,7 +729,7 @@ int *Grafo::IDs_amigos_de(int ident) const
     No_inteiro *iterador = new No_inteiro;
     iterador->valor = -1;
 
-    for (int i = 0; i < this->dicionario->get_num_usuarios(); i++)
+    for (int i = 0; i < num_usuarios; i++)
     {
         if (relacao_seguimento_de(ident, i) == 3)
         {
@@ -726,9 +753,9 @@ int *Grafo::IDs_amigos_de(int ident) const
 
 int Grafo::num_interessados_em(int ident) const
 {
-    if (ident >= this->dicionario->get_num_temas())
+    if (ident >= num_temas)
     {
-        std::cout << "ERRO: ENTRADA INVALIDA: " << ident << " MAIOR/IGUAL AO NUMERO DE TEMAS NO DICIONARIO (" << this->dicionario->get_num_temas() << ") - num_interessados_em" << std::endl;
+        std::cout << "ERRO: ENTRADA INVALIDA: " << ident << " MAIOR/IGUAL AO NUMERO DE TEMAS NO GRAFO (" << num_temas << ") - num_interessados_em" << std::endl;
         return;
     }
     int retorno = 0;
@@ -736,7 +763,7 @@ int Grafo::num_interessados_em(int ident) const
     {
         for (int i = 0; i < this->ocupacao_matriz; i++)
         {
-            if (this->matriz_adjacencia[i][ident + this->dicionario->get_num_usuarios()])
+            if (this->matriz_adjacencia[i][ident + num_usuarios])
             {
                 retorno++;
             }

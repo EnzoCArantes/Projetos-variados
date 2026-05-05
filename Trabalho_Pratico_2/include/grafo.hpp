@@ -55,7 +55,7 @@ private:
     Raiz_no* lista_adjacencia_usuario_end;
     Raiz_no* lista_adjacencia_tail;
     
-
+    int num_usuarios, num_temas;
 public:
     Grafo();
     Grafo(char representacao, Dicionario* dicionario);
