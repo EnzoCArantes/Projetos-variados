@@ -259,14 +259,14 @@ Raiz_no* Grafo::add_entidade(int identificador, char especializacao)
         if (especializacao == 'U')
         {
             bool *prox_vetor_disponivel = matriz_adjacencia[ocupacao_matriz];
-            for (int i = ocupacao_matriz; i > dicionario->get_num_usuarios(); i--)
+            for (int i = ocupacao_matriz; i > num_usuarios; i--)
             {
                 matriz_adjacencia[i] = matriz_adjacencia[i - 1];
             } // ARREDA PARA BAIXO
 
-            matriz_adjacencia[dicionario->get_num_usuarios()] = prox_vetor_disponivel;
+            matriz_adjacencia[num_usuarios] = prox_vetor_disponivel;
 
-            for (int z = ocupacao_matriz; z > dicionario->get_num_usuarios(); z--)
+            for (int z = ocupacao_matriz; z > num_usuarios; z--)
             {
                 for (int i = 0; i < ocupacao_matriz; i++)
                 {
@@ -275,7 +275,7 @@ Raiz_no* Grafo::add_entidade(int identificador, char especializacao)
             }
             for (int i = 0; i < ocupacao_matriz; i++)
             {
-                matriz_adjacencia[i][dicionario->get_num_usuarios()] = false;
+                matriz_adjacencia[i][num_usuarios] = false;
             } // ARREDA PARA A DIREITA
 
             num_usuarios++;
