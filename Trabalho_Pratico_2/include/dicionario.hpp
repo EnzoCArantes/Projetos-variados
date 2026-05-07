@@ -8,10 +8,12 @@
 struct dados_usuario{
     Usuario* usuario = nullptr;
     Raiz_no* no = nullptr;
+    int indice_matriz = -1;
 };
 struct dados_tema{
     Tema* tema = nullptr;
     Raiz_no* no = nullptr;
+    int indice_matriz = -1;
 };
 
 class Dicionario{
@@ -26,8 +28,8 @@ public:
     Dicionario();
     ~Dicionario();
 
-    void add_usuario(Usuario* new_usuario, Raiz_no* new_no);
-    void add_tema(Tema* new_tema, Raiz_no* new_no);
+    void add_usuario(Usuario* new_usuario, tupla_retorno dados);
+    void add_tema(Tema* new_tema, tupla_retorno dados);
 
     Usuario* get_usuario(int indice) const;
     Tema* get_tema(int indice) const;
