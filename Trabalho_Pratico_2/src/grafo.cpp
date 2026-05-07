@@ -498,18 +498,23 @@ int *Grafo::IDs_seguidores_de(int identificador) const
     }
     if (this->representacao == 'M')
     {
+        identificador = dicionario->get_indice_usuario(identificador);
+        if(identificador < 0){
+            std::cout<<"ERRO: NAO FOI POSSIVEL IDENTIFICAR O INDICE DO USUARIO ("<<identificador<<") - IDs_seguidores_de"<<std::endl;
+            return nullptr;
+        }
         int num_IDs = 0;
         No_inteiro *iterador = new No_inteiro;
         iterador->valor = -1;
         // Inicialmente representa o fim da lista, marcado pelo valor -1.
         for (int i = 0; i < this->ocupacao_matriz; i++)
         {
-            if (this->matriz_adjacencia[i][identificador])
+            if (this->matriz_adjacencia[i][identificador].relacao)
             {
                 No_inteiro *buffer = new No_inteiro;
                 buffer->prox = iterador;
                 iterador = buffer;
-                iterador->valor = i;
+                iterador->valor = matriz_adjacencia[i][identificador].identificador_linha;
                 num_IDs++;
             }
             int retorno[num_IDs + 1];
@@ -577,16 +582,21 @@ int *Grafo::IDs_seguidos_por(int identificador) const
     }
     if (this->representacao == 'M')
     {
+        identificador = dicionario->get_indice_usuario(identificador);
+        if(identificador < 0){
+            std::cout<<"ERRO: NAO FOI POSSIVEL IDENTIFICAR O INDICE DO USUARIO ("<<identificador<<") - IDs_seguidos_por"<<std::endl;
+            return nullptr;
+        }
         int num_IDs = 0;
         No_inteiro *iterador = new No_inteiro;
         iterador->valor = -1;
         // Inicialmente representa o fim da lista, marcado pelo valor -1.
         for (int i = 0; i < this->ocupacao_matriz; i++)
         {
-            if (this->matriz_adjacencia[identificador][i])
+            if (this->matriz_adjacencia[identificador][i].relacao)
             {
                 No_inteiro *buffer = new No_inteiro;
-                buffer->valor = i;
+                buffer->valor = matriz_adjacencia[identificador][i].identificador_coluna;
                 buffer->prox = iterador;
                 iterador = buffer;
                 num_IDs++;
@@ -683,15 +693,23 @@ int Grafo::interesse_de_em(int ident_1, char espec_1, int ident_2, char espec_2)
     */
     if (this->representacao == 'M')
     {
-        if (espec_1 == 'T')
+        if (espec_1 == 'U')
         {
-            ident_1 += num_usuarios;
+            ident_1 = dicionario->get_indice_usuario(ident_1);
         }
-        if (espec_2 == 'T')
+        else
         {
-            ident_2 += num_usuarios;
+            ident_1 = dicionario->get_indice_tema(ident_1);
         }
-        if (this->matriz_adjacencia[ident_1][ident_2])
+        if (espec_2 == 'U')
+        {
+            ident_2 = dicionario->get_indice_usuario(ident_2);
+        }
+        else
+        {
+            ident_2 = dicionario->get_indice_tema(ident_2);
+        }
+        if (this->matriz_adjacencia[ident_1][ident_2].relacao)
         {
             return 1;
         }
@@ -770,7 +788,7 @@ int *Grafo::IDs_amigos_de(int ident) const
             No_inteiro *buffer = new No_inteiro;
             buffer->prox = iterador;
             iterador = buffer;
-            iterador->valor = i;
+            iterador->valor = dicionario->get_indice_usuario(i);
             num_IDs++;
         }
     }
@@ -793,11 +811,12 @@ int Grafo::num_interessados_em(int ident) const
         return;
     }
     int retorno = 0;
+    ident = dicionario->get_indice_tema(ident);
     if (this->representacao == 'M')
     {
         for (int i = 0; i < this->ocupacao_matriz; i++)
         {
-            if (this->matriz_adjacencia[i][ident + num_usuarios])
+            if (this->matriz_adjacencia[i][ident].relacao)
             {
                 retorno++;
             }
@@ -806,15 +825,9 @@ int Grafo::num_interessados_em(int ident) const
     }
     else
     {
-        Raiz_no *iterador_raiz = this->dicionario->get_no_usuario(0);
-        if (iterador_raiz == nullptr)
+        for (int i = 0; i < num_usuarios; i++)
         {
-            std::cout << "AVISO: NENHUM USUARIO FOI INSERIDO NO SISTEMA, NUMERO DE SEGUIDORES DE " << ident << " TRIVIAL = 0 - num_interessados_em" << std::endl;
-            return 0;
-        }
-        for (int i = 0; i < this->ocupacao_matriz; i++)
-        {
-            if (interesse_de_em(i, 'U', ident, 'T') == 1)
+            if (interesse_de_em(dicionario->get_indice_usuario(i), 'U', ident, 'T') == 1)
             {
                 retorno++;
             }
