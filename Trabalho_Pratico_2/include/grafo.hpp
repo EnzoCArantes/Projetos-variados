@@ -4,6 +4,19 @@
 #include "entidade.hpp"
 #include "dicionario.hpp"
 
+struct tupla_retorno{
+    int indice_matriz = -1;
+    Raiz_no* raiz_no = nullptr;
+};
+
+struct No_matriz{
+    int identificador_linha = -1;
+    char espec_linha = '!';
+    int identificador_coluna = -1;
+    char espec_coluna = '!';
+    bool relacao = false;
+};
+
 struct No_inteiro{
     int valor = 0;
     No_inteiro* prox = nullptr;
@@ -48,7 +61,7 @@ private:
 
     char representacao;
 
-    bool** matriz_adjacencia;
+    No_matriz** matriz_adjacencia;
     int tamanho_matriz, ocupacao_matriz;
 
     Raiz_no* lista_adjacencia_head;
@@ -63,7 +76,7 @@ public:
 
     void mudar_representacao(char nova_representacao);
 
-    Raiz_no* add_entidade(int identificador, char especializacao);
+    tupla_retorno* add_entidade(int identificador, char especializacao);
 
     void set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bool relacao);
 

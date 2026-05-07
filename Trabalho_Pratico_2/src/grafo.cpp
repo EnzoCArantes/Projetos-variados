@@ -59,147 +59,158 @@ void Grafo::mudar_representacao(char nova_representacao)
     if (nova_representacao == 'M')
     {
         int num_entidades = num_usuarios + num_temas;
-        this->matriz_adjacencia = new bool *[num_entidades];
-        for (int i = 0; i < num_entidades; i++)
-        {
-            matriz_adjacencia[i] = new bool[num_entidades]{false};
+        matriz_adjacencia = new No_matriz*[num_entidades];
+        for(int i=0; i<num_entidades; i++){
+            matriz_adjacencia[i] = new No_matriz[num_entidades];
         }
-        while (this->lista_adjacencia_head != nullptr)
-        {
-            No_encadeado *buffer = this->lista_adjacencia_head->cabeca;
-            if (buffer == nullptr)
-            {
-                Raiz_no *raiz_buffer = this->lista_adjacencia_head->prox;
-                delete this->lista_adjacencia_head;
-                this->lista_adjacencia_head = raiz_buffer;
-                continue;
+        for(int i=0; i<num_entidades; i++){
+            for(int z=0; z<num_entidades; z++){
+                if(i < num_usuarios){
+                    matriz_adjacencia[i][z].espec_linha = 'U';
+                    matriz_adjacencia[i][z].identificador_linha = i;
+                    dicionario->set_indice_usuario(i, i);
+                    dicionario->set_no_usuario(i, nullptr);
+                    if(z < num_usuarios){
+                        matriz_adjacencia[i][z].espec_coluna = 'U';
+                        matriz_adjacencia[i][z].identificador_coluna = z;
+                    }
+                    else{
+                        matriz_adjacencia[i][z].espec_coluna = 'T';
+                        matriz_adjacencia[i][z].identificador_coluna = z - num_usuarios;
+                    }
+                }
+                else{
+                    matriz_adjacencia[i][z].espec_linha = 'T';
+                    matriz_adjacencia[i][z].identificador_linha = i - num_usuarios;
+                    dicionario->set_indice_tema(i - num_usuarios, i);
+                    dicionario->set_no_tema(i - num_usuarios, nullptr);
+                    if(z < num_usuarios){
+                        matriz_adjacencia[i][z].espec_coluna = 'U';
+                        matriz_adjacencia[i][z].identificador_coluna = z;
+                    }
+                    else{
+                        matriz_adjacencia[i][z].espec_coluna = 'T';
+                        matriz_adjacencia[i][z].identificador_coluna = z - num_usuarios;
+                    }
+                }
             }
-            while (buffer->prox != nullptr)
-            {
-                int identificador_raiz = lista_adjacencia_head->identificador;
-                if(lista_adjacencia_head->especializacao == 'T'){
-                    identificador_raiz += num_usuarios;
-                }
-                int identificador_lista = buffer->identificador;
-                if(buffer->especializacao == 'T'){
-                    identificador_lista += num_usuarios;
-                }
-
-
-                if (identificador_raiz > num_entidades)
-                {
-                    std::cout << "ERRO: IDENTIFICADOR " << identificador_raiz << " DE ENTIDADE EXCEDE NUMERO DE ENTIDADES DO DICIONARIO (" << num_entidades << ") - mudar_representacao" << std::endl;
-                    return;
-                }
-                if (identificador_lista > num_entidades)
-                {
-                    std::cout << "ERRO: IDENTIFICADOR " << identificador_lista << " DE ENTIDADE EXCEDE NUMERO DE ENTIDADES DO DICIONARIO (" << num_entidades << ") - mudar_representacao" << std::endl;
-                    return;
-                }
-                matriz_adjacencia[identificador_raiz][identificador_lista] = true;
-                buffer = buffer->prox;
-            } // BUFFER AGORA E O ULTIMO NO DA LISTA
-            while (buffer != nullptr)
-            {
-                No_encadeado *novo_buffer = buffer->prev;
-                delete buffer;
-                buffer = novo_buffer;
-            }
-            Raiz_no *raiz_buffer = this->lista_adjacencia_head->prox;
-            delete this->lista_adjacencia_head;
-            this->lista_adjacencia_head = raiz_buffer;
         }
-        this->lista_adjacencia_tail = nullptr;
-        this->lista_adjacencia_usuario_end = nullptr;
 
-        for(int i=0; i<dicionario->get_num_usuarios(); i++){
-            dicionario->set_no_usuario(i, nullptr);
-        }
-        for(int i=0; i<dicionario->get_num_temas(); i++){
-            dicionario->set_no_tema(i, nullptr);
-        }
         ocupacao_matriz = num_entidades;
         tamanho_matriz = num_entidades;
+
+        //PONTEIROS E INDICES DO DICIONARIO CORRIGIDOS
+        //IDENTIFICADORES DA MATRIZ CORRIGIDOS
+
+        while(lista_adjacencia_head != nullptr){
+            int indice_linha = lista_adjacencia_head->identificador;
+            if(lista_adjacencia_head->especializacao == 'T'){
+                indice_linha += num_usuarios;
+            }
+            while(lista_adjacencia_head->cabeca != nullptr){
+                No_encadeado* no_atual = lista_adjacencia_head->cabeca;
+                int indice_coluna = no_atual->identificador;
+                if(no_atual->identificador == 'T'){
+                    indice_coluna += num_usuarios;
+                }
+                matriz_adjacencia[indice_linha][indice_coluna].relacao = true;
+
+                lista_adjacencia_head->cabeca = no_atual->prox;
+                delete no_atual;
+            }
+            Raiz_no* buffer = lista_adjacencia_head;
+            lista_adjacencia_head = buffer->prox;
+            delete buffer;
+        }
+        lista_adjacencia_tail = nullptr;
+        lista_adjacencia_usuario_end = nullptr;
+
     }
     else if (nova_representacao == 'L')
     {
-        int num_entidades = num_usuarios + num_temas;
-        bool encontrou_qualquer_relacao = false; // REFERENTE A MATRIZ INTEIRA
+        Raiz_no* iterador_raiz = nullptr;
 
-        bool passaram_todos_usuarios = false;
-        Raiz_no *ultimo_usuario;
+        No_encadeado* iterador_lista;
 
-        Raiz_no *iterador_raiz = nullptr;
-        No_encadeado *iterador_no;
+        bool raiz_iniciada = false;
+        bool head_iniciada = false;
 
-        for (int i = 0; i < num_entidades; i++)
-        {
-            bool encontrou_relacao = false; // REFERENTE A LINHA DA MATRIZ
-            for (int z = 0; z < num_entidades; z++)
-            {
-                if (matriz_adjacencia[i][z])
-                {
-                    No_encadeado *buffer_no = new No_encadeado;
-                    if (i < num_usuarios)
-                    {
-                        buffer_no->identificador = i;
-                        buffer_no->especializacao = 'U';
+        for(int i=0; i<num_usuarios; i++){
+            head_iniciada = false;
+            if(!raiz_iniciada){
+                iterador_raiz = new Raiz_no;
+                iterador_raiz->especializacao = 'U';
+                iterador_raiz->identificador = i;
+                lista_adjacencia_head = iterador_raiz;
+                raiz_iniciada = true;
+            }
+            else{
+                iterador_raiz->prox = new Raiz_no;
+                iterador_raiz = iterador_raiz->prox;
+                iterador_raiz->especializacao = 'U';
+                iterador_raiz->identificador = i;
+            }
+            int indice_usuario = dicionario->get_indice_usuario(i);
+            for(int z=0; z<ocupacao_matriz; z++){
+                if(matriz_adjacencia[indice_usuario][z].relacao){
+                    if(!head_iniciada){
+                        iterador_lista = new No_encadeado;
+                        iterador_lista->especializacao = matriz_adjacencia[indice_usuario][z].espec_coluna;
+                        iterador_lista->identificador = matriz_adjacencia[indice_usuario][z].identificador_coluna;
+                        iterador_raiz->cabeca = iterador_lista;
+                        head_iniciada = true;
                     }
-                    else
-                    {
-                        buffer_no->identificador = (i - num_usuarios);
-                        buffer_no->especializacao = 'T';
-                    }
-
-                    if (!encontrou_relacao)
-                    {
-                        iterador_no = buffer_no;
-
-                        Raiz_no *buffer = new Raiz_no;
-                        if (i < num_usuarios)
-                        {
-                            buffer->identificador = i;
-                            buffer->especializacao = 'U';
-                            ultimo_usuario = buffer;
-                            dicionario->set_no_usuario(i, buffer);
-                        }
-                        else
-                        {
-                            buffer->identificador = (i - num_usuarios);
-                            buffer->especializacao = 'T';
-                            dicionario->set_no_tema(i-dicionario->get_num_usuarios(), buffer);
-                            if (!passaram_todos_usuarios)
-                            {
-                                this->lista_adjacencia_usuario_end = ultimo_usuario;
-                                passaram_todos_usuarios = true;
-                            }
-                        }
-                        buffer->cabeca = buffer_no;
-
-                        if (!encontrou_qualquer_relacao)
-                        {
-                            iterador_raiz = buffer;
-                            this->lista_adjacencia_head = buffer;
-                            encontrou_qualquer_relacao = true;
-                        }
-                        else
-                        {
-                            iterador_raiz->prox = buffer;
-                            iterador_raiz = buffer;
-                        }
-                        encontrou_relacao = true;
-                    }
-                    else
-                    {
-                        iterador_no->prox = buffer_no;
-                        iterador_no = buffer_no;
+                    else{
+                        iterador_lista->prox = new No_encadeado;
+                        iterador_lista->prox->prev = iterador_lista;
+                        iterador_lista = iterador_lista->prox;
+                        iterador_lista->especializacao = matriz_adjacencia[indice_usuario][z].espec_coluna;
+                        iterador_lista->identificador = matriz_adjacencia[indice_usuario][z].identificador_coluna;
                     }
                 }
             }
-            delete this->matriz_adjacencia[i];
+            dicionario->set_no_usuario(i, iterador_raiz);
+            dicionario->set_indice_usuario(i, -1);
         }
-        this->lista_adjacencia_tail = iterador_raiz;
-        delete matriz_adjacencia;
+        lista_adjacencia_usuario_end = iterador_raiz;
+        for(int i=0; i<num_temas; i++){
+            head_iniciada = false;
+            if(!raiz_iniciada){
+                iterador_raiz = new Raiz_no;
+                iterador_raiz->especializacao = 'T';
+                iterador_raiz->identificador = i;
+                lista_adjacencia_head = iterador_raiz;
+                raiz_iniciada = true;
+            }
+            else{
+                iterador_raiz->prox = new Raiz_no;
+                iterador_raiz = iterador_raiz->prox;
+                iterador_raiz->especializacao = 'T';
+                iterador_raiz->identificador = i;
+            }
+            int indice_tema = dicionario->get_indice_tema(i);
+            for(int z=0; z<ocupacao_matriz; z++){
+                if(matriz_adjacencia[indice_tema][z].relacao){
+                    if(!head_iniciada){
+                        iterador_lista = new No_encadeado;
+                        iterador_lista->especializacao = matriz_adjacencia[indice_tema][z].espec_coluna;
+                        iterador_lista->identificador = matriz_adjacencia[indice_tema][z].identificador_coluna;
+                        iterador_raiz->cabeca = iterador_lista;
+                        head_iniciada = true;
+                    }
+                    else{
+                        iterador_lista->prox = new No_encadeado;
+                        iterador_lista->prox->prev = iterador_lista;
+                        iterador_lista = iterador_lista->prox;
+                        iterador_lista->especializacao = matriz_adjacencia[indice_tema][z].espec_coluna;
+                        iterador_lista->identificador = matriz_adjacencia[indice_tema][z].identificador_coluna;
+                    }
+                }
+            }
+            dicionario->set_no_tema(i, iterador_raiz);
+            dicionario->set_indice_tema(i, -1);
+        }
+        lista_adjacencia_tail = iterador_raiz;
     }
     else
     {
@@ -207,7 +218,7 @@ void Grafo::mudar_representacao(char nova_representacao)
     }
 }
 
-Raiz_no* Grafo::add_entidade(int identificador, char especializacao)
+tupla_retorno* Grafo::add_entidade(int identificador, char especializacao)
 {
     if (identificador < 0)
     {
@@ -223,8 +234,12 @@ Raiz_no* Grafo::add_entidade(int identificador, char especializacao)
     {
         if (ocupacao_matriz == 0)
         {
-            matriz_adjacencia = new bool *;
-            matriz_adjacencia[0] = new bool{false};
+            matriz_adjacencia = new No_matriz *;
+            matriz_adjacencia[0] = new No_matriz;
+            matriz_adjacencia[0][0].identificador_linha = identificador;
+            matriz_adjacencia[0][0].espec_linha = especializacao;
+            matriz_adjacencia[0][0].identificador_coluna = identificador;
+            matriz_adjacencia[0][0].espec_coluna = especializacao;
             ocupacao_matriz++;
             if(especializacao == 'U'){
                 num_usuarios++;
@@ -232,21 +247,24 @@ Raiz_no* Grafo::add_entidade(int identificador, char especializacao)
             else{
                 num_temas++;
             }
+
+            tupla_retorno* retorno = new tupla_retorno;
+            retorno->indice_matriz = 0;
+            retorno->raiz_no = nullptr;
+            return retorno;
         }
         else
         {
             if (ocupacao_matriz == tamanho_matriz)
             {
-                bool **buffer = new bool *[tamanho_matriz * 2];
+                No_matriz **buffer = new No_matriz *[tamanho_matriz * 2];
                 for (int i = 0; i < tamanho_matriz * 2; i++)
                 {
-                    buffer[i] = new bool[tamanho_matriz * 2]{false};
-                    for (int z = 0; (z < tamanho_matriz) && (i < tamanho_matriz); i++)
-                    {
-                        buffer[i][z] = matriz_adjacencia[i][z];
-                    }
-                    if (i < tamanho_matriz)
-                    {
+                    buffer[i] = new No_matriz[tamanho_matriz * 2];
+                    if(i < tamanho_matriz){
+                        for(int z=0; z<tamanho_matriz; z++){
+                            buffer[i][z] = matriz_adjacencia[i][z];
+                        }
                         delete matriz_adjacencia[i];
                     }
                 }
@@ -254,36 +272,38 @@ Raiz_no* Grafo::add_entidade(int identificador, char especializacao)
                 matriz_adjacencia = buffer;
                 tamanho_matriz *= 2;
             } // REDIMENSAO FEITA, CASO NECESSARIO
-            ocupacao_matriz++;
         }
-        if (especializacao == 'U')
-        {
-            bool *prox_vetor_disponivel = matriz_adjacencia[ocupacao_matriz];
-            for (int i = ocupacao_matriz; i > num_usuarios; i--)
-            {
-                matriz_adjacencia[i] = matriz_adjacencia[i - 1];
-            } // ARREDA PARA BAIXO
 
-            matriz_adjacencia[num_usuarios] = prox_vetor_disponivel;
+        for(int i=0; i<ocupacao_matriz; i++){ //DEFINICAO DE VALORES PARA NOVA COLUNA
+            matriz_adjacencia[i][ocupacao_matriz].identificador_linha = matriz_adjacencia[i][0].identificador_linha;
+            matriz_adjacencia[i][ocupacao_matriz].identificador_coluna = identificador;
+            matriz_adjacencia[i][ocupacao_matriz].espec_linha = matriz_adjacencia[i][0].espec_linha;
+            matriz_adjacencia[i][ocupacao_matriz].espec_coluna = especializacao;
+        }
+        for(int i=0; i<ocupacao_matriz; i++){ //DEFINICAO DE VALORES PARA NOVA LINHA
+            matriz_adjacencia[ocupacao_matriz][i].identificador_linha = identificador;
+            matriz_adjacencia[ocupacao_matriz][i].identificador_coluna = matriz_adjacencia[0][i].identificador_coluna;
+            matriz_adjacencia[ocupacao_matriz][i].espec_linha = especializacao;
+            matriz_adjacencia[ocupacao_matriz][i].espec_coluna = matriz_adjacencia[0][i].espec_coluna;
+        }
+        matriz_adjacencia[ocupacao_matriz][ocupacao_matriz].identificador_linha = identificador;
+        matriz_adjacencia[ocupacao_matriz][ocupacao_matriz].identificador_coluna = identificador;
+        matriz_adjacencia[ocupacao_matriz][ocupacao_matriz].espec_coluna = especializacao;
+        matriz_adjacencia[ocupacao_matriz][ocupacao_matriz].espec_linha =  especializacao;
 
-            for (int z = ocupacao_matriz; z > num_usuarios; z--)
-            {
-                for (int i = 0; i < ocupacao_matriz; i++)
-                {
-                    matriz_adjacencia[i][z] = matriz_adjacencia[i][z - 1];
-                }
-            }
-            for (int i = 0; i < ocupacao_matriz; i++)
-            {
-                matriz_adjacencia[i][num_usuarios] = false;
-            } // ARREDA PARA A DIREITA
-
+        if(especializacao == 'U'){
             num_usuarios++;
-        } // GARANTE QUE USUARIOS ESTAO SEMPRE ANTES DOS TEMAS
+        }
         else{
             num_temas++;
         }
-        return nullptr;
+
+        ocupacao_matriz++;
+
+        tupla_retorno* retorno = new tupla_retorno;
+        retorno->indice_matriz = ocupacao_matriz-1;
+        retorno->raiz_no = nullptr;
+        return retorno;
     }
     else
     {
@@ -303,7 +323,12 @@ Raiz_no* Grafo::add_entidade(int identificador, char especializacao)
             lista_adjacencia_tail->prox = nova_raiz;
             lista_adjacencia_tail = nova_raiz;
         }
-        return nova_raiz;
+
+        tupla_retorno* retorno = new tupla_retorno;
+        retorno->indice_matriz = -1;
+        retorno->raiz_no = nova_raiz;
+
+        return retorno;
     }
 }
 
@@ -361,21 +386,29 @@ void Grafo::set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bo
 
     if (this->representacao == 'M')
     {
-        if (espec_1 == 'T')
+        if (espec_1 == 'U')
         {
-            ident_1 += num_usuarios;
+            ident_1 = dicionario->get_indice_usuario(ident_1);
         }
-        if (espec_2 == 'T')
+        else
         {
-            ident_2 += num_usuarios;
+            ident_1 = dicionario->get_indice_tema(ident_1);
+        }
+        if (espec_2 == 'U')
+        {
+            ident_2 = dicionario->get_indice_usuario(ident_2);
+        }
+        else
+        {
+            ident_2 = dicionario->get_indice_tema(ident_2);
         }
 
-        if (this->matriz_adjacencia[ident_1][ident_2] == relacao)
+        if (this->matriz_adjacencia[ident_1][ident_2].relacao == relacao)
         {
             std::cout << "AVISO: RELACAO ENTRE " << ident_1 << " E " << ident_2 << " JA ERA IGUAL A " << relacao << " - set_relacao" << std::endl;
             return;
         }
-        this->matriz_adjacencia[ident_1][ident_2] = relacao;
+        this->matriz_adjacencia[ident_1][ident_2].relacao = relacao;
         return;
     }
     else
@@ -448,6 +481,7 @@ void Grafo::set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bo
                 return;
             }
             iterador->prox = new No_encadeado;
+            iterador->prox->prev = iterador;
             iterador = iterador->prox;
             iterador->identificador = ident_2;
             iterador->especializacao = espec_2;
