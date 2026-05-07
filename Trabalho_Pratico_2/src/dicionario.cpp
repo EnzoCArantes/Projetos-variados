@@ -145,6 +145,34 @@ Raiz_no* Dicionario::get_no_tema(int indice) const{
     }
 }
 
+int Dicionario::get_indice_usuario(int indice) const{
+    if(indice < 0){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - get_indice_usuario"<<std::endl;
+        return -2;
+    }
+    else if(indice >= this->ocupacao_vetor_usuarios){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE >= ocupacao_vetor_usuarios) - get_indice_usuario"<<std::endl;
+        return -2;
+    }
+    else{
+        return usuarios[indice].indice_matriz;
+    }
+}
+
+int Dicionario::get_indice_tema(int indice) const{
+    if(indice < 0){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - get_indice_tema"<<std::endl;
+        return -2;
+    }
+    else if(indice > this->ocupacao_vetor_temas){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE > ocupacao_vetor_temas) - get_indice_tema"<<std::endl;
+        return -2;
+    }
+    else{
+        return temas[indice].indice_matriz;
+    }
+}
+
 void Dicionario::set_no_usuario(int indice, Raiz_no* new_no){
     if(indice < 0){
         std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - set_no_usuario"<<std::endl;
@@ -172,6 +200,34 @@ void Dicionario::set_no_tema(int indice, Raiz_no* new_no){
     else{
         this->temas[indice].no = new_no;
         return;
+    }
+}
+
+void Dicionario::set_indice_usuario(int indice, int new_indice){
+    if(indice < 0){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - set_indice_usuario"<<std::endl;
+        return;
+    }
+    else if(indice >= this->ocupacao_vetor_usuarios){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE >= ocupacao_vetor_usuarios) - set_indice_usuario"<<std::endl;
+        return;
+    }
+    else{
+        usuarios[indice].indice_matriz = new_indice;
+    }
+}
+
+void Dicionario::set_indice_tema(int indice, int new_indice){
+    if(indice < 0){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - set_indice_tema"<<std::endl;
+        return;
+    }
+    else if(indice > this->ocupacao_vetor_temas){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE > ocupacao_vetor_temas) - set_indice_tema"<<std::endl;
+        return;
+    }
+    else{
+        temas[indice].indice_matriz = new_indice;
     }
 }
 

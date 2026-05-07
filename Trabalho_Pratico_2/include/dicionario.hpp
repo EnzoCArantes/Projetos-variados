@@ -37,8 +37,14 @@ public:
     Raiz_no* get_no_usuario(int indice) const;
     Raiz_no* get_no_tema(int indice) const;
 
+    int get_indice_usuario(int indice) const;
+    int get_indice_tema(int indice) const;
+
     void set_no_usuario(int indice, Raiz_no* new_no);
     void set_no_tema(int indice, Raiz_no* new_no);
+
+    void set_indice_usuario(int indice, int new_indice);
+    void set_indice_tema(int indice, int new_indice);
 
     int get_num_usuarios() const;
     int get_num_temas() const;
