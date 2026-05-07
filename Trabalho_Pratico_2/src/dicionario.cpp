@@ -15,9 +15,15 @@ Dicionario::~Dicionario(){
     delete this->temas;
 }
 
-void Dicionario::add_usuario(Usuario* new_usuario, tupla_retorno dados){
-    if(new_usuario = nullptr){
-        std::cout<<"TENTATIVA DE ADICIONAR USUARIO SEM PONTEIRO NO DICIONARIO"<<std::endl;
+void Dicionario::add_usuario(Usuario* new_usuario, tupla_retorno* dados){
+    if(new_usuario == nullptr){
+        std::cout<<"ERRO: PONTEIRO PARA USUARIO INVALIDO (nullptr) - add_usuario"<<std::endl;
+        delete dados;
+        return;
+    }
+    if(dados == nullptr){
+        std::cout<<"ERRO: TENTATIVA DE ADICIONAR USUARIO SEM DADOS ASSOCIADOS - add_usuario"<<std::endl;
+        delete dados;
         return;
     }
 
@@ -27,8 +33,8 @@ void Dicionario::add_usuario(Usuario* new_usuario, tupla_retorno dados){
             buffer[i] = usuarios[i];
         }
         buffer[this->ocupacao_vetor_usuarios].usuario = new_usuario;
-        buffer[this->ocupacao_vetor_usuarios].no = dados.raiz_no;
-        buffer[this->ocupacao_vetor_usuarios].indice_matriz = dados.indice_matriz;
+        buffer[this->ocupacao_vetor_usuarios].no = dados->raiz_no;
+        buffer[this->ocupacao_vetor_usuarios].indice_matriz = dados->indice_matriz;
 
         delete usuarios;
         usuarios = buffer;
@@ -38,16 +44,23 @@ void Dicionario::add_usuario(Usuario* new_usuario, tupla_retorno dados){
     }
     else{
         usuarios[this->ocupacao_vetor_usuarios].usuario = new_usuario;
-        usuarios[this->ocupacao_vetor_usuarios].no = dados.raiz_no;
-        usuarios[this->ocupacao_vetor_usuarios].indice_matriz = dados.indice_matriz;
+        usuarios[this->ocupacao_vetor_usuarios].no = dados->raiz_no;
+        usuarios[this->ocupacao_vetor_usuarios].indice_matriz = dados->indice_matriz;
 
         this->ocupacao_vetor_usuarios ++;
     }
+    delete dados;
 }
 
-void Dicionario::add_tema(Tema* new_tema, tupla_retorno dados){
+void Dicionario::add_tema(Tema* new_tema, tupla_retorno* dados){
     if(new_tema == nullptr){
-        std::cout<<"TENTATIVA DE ADICIONAR TEMA SEM PONTEIRO NO DICIONARIO"<<std::endl;
+        std::cout<<"ERRO: PONTEIRO PARA TEMA INVALIDO (nullptr) - add_tema"<<std::endl;
+        delete dados;
+        return;
+    }
+    if(dados == nullptr){
+        std::cout<<"ERRO: TENTATIVA DE ADICIONAR TEMA SEM DADOS ASSOCIADOS - add_tema"<<std::endl;
+        delete dados;
         return;
     }
 
@@ -57,8 +70,8 @@ void Dicionario::add_tema(Tema* new_tema, tupla_retorno dados){
             buffer[i] = temas[i];
         }
         buffer[this->ocupacao_vetor_temas].tema = new_tema;
-        buffer[this->ocupacao_vetor_temas].no = dados.raiz_no;
-        buffer[this->ocupacao_vetor_temas].indice_matriz = dados.indice_matriz;
+        buffer[this->ocupacao_vetor_temas].no = dados->raiz_no;
+        buffer[this->ocupacao_vetor_temas].indice_matriz = dados->indice_matriz;
 
         delete temas;
         temas = buffer;
@@ -68,11 +81,12 @@ void Dicionario::add_tema(Tema* new_tema, tupla_retorno dados){
     }
     else{
         temas[this->ocupacao_vetor_temas].tema = new_tema;
-        temas[this->ocupacao_vetor_temas].no = dados.raiz_no;
-        temas[this->ocupacao_vetor_temas].indice_matriz = dados.indice_matriz;
+        temas[this->ocupacao_vetor_temas].no = dados->raiz_no;
+        temas[this->ocupacao_vetor_temas].indice_matriz = dados->indice_matriz;
 
         this->ocupacao_vetor_temas ++;
     }
+    delete dados;
 }
 
 Usuario* Dicionario::get_usuario(int indice) const{

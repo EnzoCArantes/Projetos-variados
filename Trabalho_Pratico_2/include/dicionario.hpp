@@ -28,8 +28,8 @@ public:
     Dicionario();
     ~Dicionario();
 
-    void add_usuario(Usuario* new_usuario, tupla_retorno dados);
-    void add_tema(Tema* new_tema, tupla_retorno dados);
+    void add_usuario(Usuario* new_usuario, tupla_retorno* dados);
+    void add_tema(Tema* new_tema, tupla_retorno* dados);
 
     Usuario* get_usuario(int indice) const;
     Tema* get_tema(int indice) const;
