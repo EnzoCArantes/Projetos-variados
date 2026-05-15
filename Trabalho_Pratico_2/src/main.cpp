@@ -14,6 +14,7 @@ int Usuario::num_usuarios = 0;
 int Tema::num_temas = 0;
 
 int main(){
+    bool comando_digitado_correto;
     string comando;
     Dicionario dicionario_temas, dicionario_social;
 
@@ -21,27 +22,9 @@ int main(){
     Grafo grafo_social('!', &dicionario_social);
 
     while(cin>>comando){
-        if(comando == "A"){
-            char modo;
-            cin>>modo;
-            if(modo != 'M' && modo != 'L'){
-                cout<<"ERRO: ENTRADA INESPERADA: "<<modo<<" (ESPERAVA-SE 'M' OU 'S')"<<endl;
-            }
-            else{
-                grafo_temas.mudar_representacao(modo);
-                grafo_social.mudar_representacao(modo);
-            }
-            cout<<comando<<" "<<modo<<endl;
-        }
-        else if(comando == "T"){
-            string nome;
-            char tipo;
-            cin>>nome>>tipo;
-            Tema* novo_tema = new Tema(nome, tipo);
-            dicionario_temas.add_tema(novo_tema, grafo_temas.add_entidade(novo_tema->get_identificador(), 'T'));
-            cout<<comando<<" "<<novo_tema->get_identificador()<<endl;
-        }
-        else if(comando == "U"){
+        comando_digitado_correto = false;
+        if(comando == "U"){
+            comando_digitado_correto = true;
             string nome;
             int idade;
             cin>>nome>>idade;
@@ -54,24 +37,51 @@ int main(){
             while(cin>>ID_tema){
                 grafo_temas.set_relacao(novo_usuario->get_identificador(), 'U', ID_tema, 'T', true);
             }
-            cout<<comando<<" "<<novo_usuario->get_identificador()<<endl;
+            cin.clear();
+            cin>>comando;
+            cout<<"U "<<novo_usuario->get_identificador()<<endl;
         }
-        else if(comando == "S"){
+        if(comando == "T"){
+            comando_digitado_correto = true;
+            string nome;
+            char tipo;
+            cin>>nome>>tipo;
+            Tema* novo_tema = new Tema(nome, tipo);
+            dicionario_temas.add_tema(novo_tema, grafo_temas.add_entidade(novo_tema->get_identificador(), 'T'));
+            cout<<comando<<" "<<novo_tema->get_identificador()<<endl;
+        }
+        if(comando == "A"){
+            comando_digitado_correto = true;
+            char modo;
+            cin>>modo;
+            if(modo != 'M' && modo != 'L'){
+                cout<<"ERRO: ENTRADA INESPERADA: "<<modo<<" (ESPERAVA-SE 'M' OU 'S')"<<endl;
+            }
+            else{
+                grafo_temas.mudar_representacao(modo);
+                grafo_social.mudar_representacao(modo);
+            }
+            cout<<comando<<" "<<modo<<endl;
+        }
+        if(comando == "S"){
+            comando_digitado_correto = true;
             int ID_1, ID_2;
             cin>>ID_1>>ID_2;
 
             grafo_social.set_relacao(ID_1, 'U', ID_2, 'U', true);
             cout<<comando<<" "<<dicionario_social.get_usuario(ID_1)->get_nome()<<" "<<dicionario_social.get_usuario(ID_2)->get_nome()<<endl;
         }
-        else if(comando == "R"){
+        if(comando == "R"){
+            comando_digitado_correto = true;
             int ID_1, ID_2;
             cin>>ID_1>>ID_2;
 
             grafo_social.set_relacao(ID_1, 'U', ID_2, 'U', false);
             cout<<comando<<" "<<dicionario_social.get_usuario(ID_1)->get_nome()<<" "<<dicionario_social.get_usuario(ID_2)->get_nome()<<endl;
         }
-        else if(comando == "LT")
+        if(comando == "LT")
         {
+            comando_digitado_correto = true;
             int ID_usuario;
             cin>>ID_usuario;
             int* vetor = grafo_temas.IDs_seguidos_por(ID_usuario);
@@ -88,7 +98,8 @@ int main(){
             cout<<endl;
             delete vetor;
         }
-        else if(comando == "LC"){
+        if(comando == "LC"){
+            comando_digitado_correto = true;
             int ID_usuario;
             cin>>ID_usuario;
             int* vetor = grafo_social.IDs_seguidores_de(ID_usuario);
@@ -105,7 +116,8 @@ int main(){
             cout<<endl;
             delete vetor;
         }
-        else if(comando == "LS"){
+        if(comando == "LS"){
+            comando_digitado_correto = true;
             int ID_usuario;
             cin>>ID_usuario;
             int* vetor = grafo_social.IDs_seguidos_por(ID_usuario);
@@ -122,7 +134,8 @@ int main(){
             cout<<endl;
             delete vetor;
         }
-        else if(comando == "LA"){
+        if(comando == "LA"){
+            comando_digitado_correto = true;
             int ID_usuario;
             cin>>ID_usuario;
             int* vetor = grafo_social.IDs_amigos_de(ID_usuario);
@@ -139,26 +152,30 @@ int main(){
             cout<<endl;
             delete vetor;
         }
-        else if(comando == "Q"){
+        if(comando == "Q"){
+            comando_digitado_correto = true;
             int ID_1, ID_2;
             cin>>ID_1>>ID_2;
             cout<<comando<<" "<<dicionario_social.get_usuario(ID_1)->get_nome()<<" "<<dicionario_social.get_usuario(ID_2)->get_nome()<<" "<<grafo_social.relacao_seguimento_de(ID_1, ID_2)<<endl;
         }
-        else if(comando == "G"){
+        if(comando == "G"){
+            comando_digitado_correto = true;
             int ID_usuario, ID_tema;
             cin>>ID_usuario>>ID_tema;
             cout<<comando<<" "<<dicionario_temas.get_usuario(ID_usuario)->get_nome()<<" "<<dicionario_temas.get_tema(ID_tema)->get_nome()<<" "<<grafo_temas.interesse_de_em(ID_usuario, 'U', ID_tema, 'T')<<endl;
         }
-        else if(comando == "F"){
+        if(comando == "F"){
+            comando_digitado_correto = true;
             int ID_tema;
             cin>>ID_tema;
 
             cout<<comando<<" "<<dicionario_temas.get_tema(ID_tema)->get_nome()<<" "<<grafo_temas.num_interessados_em(ID_tema)<<endl;
         }
-        else{
+        if(!comando_digitado_correto){
             cout<<"ERRO: ENTRADA INVALIDA: COMANDO INSERIDO NAO ESPERADO ("<<comando<<") - main"<<endl;
         }
     }
 
+    cout<<"Algo deu bem errado | "<<comando<<endl;
     return 0;
 }

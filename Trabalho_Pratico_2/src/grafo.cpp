@@ -330,6 +330,7 @@ tupla_retorno* Grafo::add_entidade(int identificador, char especializacao)
             if (especializacao == 'U')
             {
                 if(lista_adjacencia_usuario_end == nullptr){
+                    num_usuarios++;
                     lista_adjacencia_usuario_end = nova_raiz;
                     nova_raiz->prox = lista_adjacencia_head;
                     lista_adjacencia_head = nova_raiz;
@@ -355,7 +356,7 @@ tupla_retorno* Grafo::add_entidade(int identificador, char especializacao)
             tupla_retorno* retorno = new tupla_retorno;
             retorno->indice_matriz = -1;
             retorno->raiz_no = nova_raiz;
-    
+            
             return retorno;
         }
     }
@@ -817,7 +818,7 @@ int *Grafo::IDs_amigos_de(int ident) const
             No_inteiro *buffer = new No_inteiro;
             buffer->prox = iterador;
             iterador = buffer;
-            iterador->valor = dicionario->get_indice_usuario(i);
+            iterador->valor = i;
             num_IDs++;
         }
     }
@@ -856,7 +857,7 @@ int Grafo::num_interessados_em(int ident) const
     {
         for (int i = 0; i < num_usuarios; i++)
         {
-            if (interesse_de_em(dicionario->get_indice_usuario(i), 'U', ident, 'T') == 1)
+            if (interesse_de_em(i, 'U', ident, 'T') == 1)
             {
                 retorno++;
             }
