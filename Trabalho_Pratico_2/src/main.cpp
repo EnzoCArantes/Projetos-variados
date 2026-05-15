@@ -137,7 +137,7 @@ int main(){
                 cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
             }
             cout<<endl;
-            delete vetor
+            delete vetor;
         }
         else if(comando == "Q"){
             int ID_1, ID_2;
