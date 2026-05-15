@@ -3,61 +3,14 @@
 
 #include "entidade.hpp"
 #include "dicionario.hpp"
-
-struct tupla_retorno{
-    int indice_matriz = -1;
-    Raiz_no* raiz_no = nullptr;
-};
-
-struct No_matriz{
-    int identificador_linha = -1;
-    char espec_linha = '!';
-    int identificador_coluna = -1;
-    char espec_coluna = '!';
-    bool relacao = false;
-};
-
-struct No_inteiro{
-    int valor = 0;
-    No_inteiro* prox = nullptr;
-};
-
-struct No_encadeado{
-    int identificador = -1;
-    char especializacao = '!';
-    No_encadeado* prox = nullptr,* prev = nullptr;
-};
-
-struct Raiz_no{
-    int identificador = -1;
-    char especializacao = '!';
-    No_encadeado* cabeca = nullptr;
-    Raiz_no* prox = nullptr;
-};
-/* 
-
-RN -> Raiz_no
-NO -> No_encadeado
-=======================================
-RN ---- NO ---- NO ---- NO ---- nullptr
- |
-RN ---- NO ---- nullptr
- |
-RN ---- NO ---- NO ---- nullptr
- |
-RN ---- nullptr
- |
-RN ---- NO ---- nullptr
- |
-nullptr
-
-*/
+#include "auxiliar.hpp"
 
 void limpar_lista(Raiz_no* raiz_head);
 
 class Grafo{
 private:
     Dicionario* dicionario;
+
 
     char representacao;
 

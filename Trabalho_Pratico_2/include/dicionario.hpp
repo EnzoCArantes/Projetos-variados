@@ -3,18 +3,7 @@
 
 #include "usuario.hpp"
 #include "tema.hpp"
-#include "grafo.hpp"
-
-struct dados_usuario{
-    Usuario* usuario = nullptr;
-    Raiz_no* no = nullptr;
-    int indice_matriz = -1;
-};
-struct dados_tema{
-    Tema* tema = nullptr;
-    Raiz_no* no = nullptr;
-    int indice_matriz = -1;
-};
+#include "auxiliar.hpp"
 
 class Dicionario{
 private:
