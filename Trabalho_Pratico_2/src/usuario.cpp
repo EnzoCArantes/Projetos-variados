@@ -2,7 +2,7 @@
 
 Usuario::Usuario(): Entidade(-1, "USUARIO_INVALIDO"), idade(-1){}
 
-Usuario::Usuario(std::string nome, int idade): Entidade(num_usuarios+1, nome), idade(idade){
+Usuario::Usuario(std::string nome, int idade): Entidade(num_usuarios, nome), idade(idade){
     num_usuarios++;
 }
 

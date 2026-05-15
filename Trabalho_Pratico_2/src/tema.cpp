@@ -2,7 +2,7 @@
 
 Tema::Tema():Entidade(-1, "TEMA_INVALIDO"), tipo('!'){}
 
-Tema::Tema(std::string nome, char tipo):Entidade(num_temas+1, nome), tipo(tipo){
+Tema::Tema(std::string nome, char tipo):Entidade(num_temas, nome), tipo(tipo){
     num_temas++;
 }
 
