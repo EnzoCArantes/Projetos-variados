@@ -10,6 +10,9 @@
 
 using namespace std;
 
+int Usuario::num_usuarios = 0;
+int Tema::num_temas = 0;
+
 int main(){
     string comando;
     Dicionario dicionario_temas, dicionario_social;
@@ -83,6 +86,7 @@ int main(){
                 cout<<" "<<dicionario_temas.get_tema(vetor[i])->get_nome();
             }
             cout<<endl;
+            delete vetor;
         }
         else if(comando == "LC"){
             int ID_usuario;
@@ -99,6 +103,7 @@ int main(){
                 cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
             }
             cout<<endl;
+            delete vetor;
         }
         else if(comando == "LS"){
             int ID_usuario;
@@ -115,6 +120,7 @@ int main(){
                 cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
             }
             cout<<endl;
+            delete vetor;
         }
         else if(comando == "LA"){
             int ID_usuario;
@@ -131,6 +137,7 @@ int main(){
                 cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
             }
             cout<<endl;
+            delete vetor
         }
         else if(comando == "Q"){
             int ID_1, ID_2;
