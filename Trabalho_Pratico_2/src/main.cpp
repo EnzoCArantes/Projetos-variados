@@ -6,8 +6,10 @@
 #include "grafo.hpp"
 #include "tema.hpp"
 #include "usuario.hpp"
+#include "auxiliar.hpp"
 
 using namespace std;
+
 int main(){
     string comando;
     Dicionario dicionario_temas, dicionario_social;
@@ -64,6 +66,90 @@ int main(){
 
             grafo_social.set_relacao(ID_1, 'U', ID_2, 'U', false);
             cout<<comando<<" "<<dicionario_social.get_usuario(ID_1)->get_nome()<<" "<<dicionario_social.get_usuario(ID_2)->get_nome()<<endl;
+        }
+        else if(comando == "LT")
+        {
+            int ID_usuario;
+            cin>>ID_usuario;
+            int* vetor = grafo_temas.IDs_seguidos_por(ID_usuario);
+            int tamanho_vetor = 0;
+            while(vetor[tamanho_vetor] != -1){
+                tamanho_vetor++;
+            }//O(tamanho_vetor), mas quick_sort seria O(tv * log(tv)) de qualquer jeito
+            quick_sort(vetor, tamanho_vetor);
+
+            cout<<comando<<" "<<dicionario_temas.get_usuario(ID_usuario)->get_nome();
+            for(int i=0; i<tamanho_vetor; i++){
+                cout<<" "<<dicionario_temas.get_tema(vetor[i])->get_nome();
+            }
+            cout<<endl;
+        }
+        else if(comando == "LC"){
+            int ID_usuario;
+            cin>>ID_usuario;
+            int* vetor = grafo_social.IDs_seguidores_de(ID_usuario);
+            int tamanho_vetor = 0;
+            while(vetor[tamanho_vetor] != -1){
+                tamanho_vetor++;
+            }//O(tamanho_vetor), mas quick_sort seria O(tv * log(tv)) de qualquer jeito
+            quick_sort(vetor, tamanho_vetor);
+
+            cout<<comando<<" "<<dicionario_social.get_usuario(ID_usuario)->get_nome();
+            for(int i=0; i<tamanho_vetor; i++){
+                cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
+            }
+            cout<<endl;
+        }
+        else if(comando == "LS"){
+            int ID_usuario;
+            cin>>ID_usuario;
+            int* vetor = grafo_social.IDs_seguidos_por(ID_usuario);
+            int tamanho_vetor = 0;
+            while(vetor[tamanho_vetor] != -1){
+                tamanho_vetor++;
+            }//O(tamanho_vetor), mas quick_sort seria O(tv * log(tv)) de qualquer jeito
+            quick_sort(vetor, tamanho_vetor);
+
+            cout<<comando<<" "<<dicionario_social.get_usuario(ID_usuario)->get_nome();
+            for(int i=0; i<tamanho_vetor; i++){
+                cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
+            }
+            cout<<endl;
+        }
+        else if(comando == "LA"){
+            int ID_usuario;
+            cin>>ID_usuario;
+            int* vetor = grafo_social.IDs_amigos_de(ID_usuario);
+            int tamanho_vetor = 0;
+            while(vetor[tamanho_vetor] != -1){
+                tamanho_vetor++;
+            }//O(tamanho_vetor), mas quick_sort seria O(tv * log(tv)) de qualquer jeito
+            quick_sort(vetor, tamanho_vetor);
+
+            cout<<comando<<" "<<dicionario_social.get_usuario(ID_usuario)->get_nome();
+            for(int i=0; i<tamanho_vetor; i++){
+                cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
+            }
+            cout<<endl;
+        }
+        else if(comando == "Q"){
+            int ID_1, ID_2;
+            cin>>ID_1>>ID_2;
+            cout<<comando<<" "<<dicionario_social.get_usuario(ID_1)->get_nome()<<" "<<dicionario_social.get_usuario(ID_2)->get_nome()<<" "<<grafo_social.relacao_seguimento_de(ID_1, ID_2)<<endl;
+        }
+        else if(comando == "G"){
+            int ID_usuario, ID_tema;
+            cin>>ID_usuario>>ID_tema;
+            cout<<comando<<" "<<dicionario_temas.get_usuario(ID_usuario)->get_nome()<<" "<<dicionario_temas.get_tema(ID_tema)->get_nome()<<" "<<grafo_temas.interesse_de_em(ID_usuario, 'U', ID_tema, 'T')<<endl;
+        }
+        else if(comando == "F"){
+            int ID_tema;
+            cin>>ID_tema;
+
+            cout<<comando<<" "<<dicionario_temas.get_tema(ID_tema)->get_nome()<<" "<<grafo_temas.num_interessados_em(ID_tema)<<endl;
+        }
+        else{
+            cout<<"ERRO: ENTRADA INVALIDA: COMANDO INSERIDO NAO ESPERADO ("<<comando<<") - main"<<endl;
         }
     }
 
