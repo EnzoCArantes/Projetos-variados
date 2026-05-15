@@ -18,7 +18,7 @@ void limpar_lista(Raiz_no *raiz_head)
     }
 }
 
-Grafo::Grafo() : representacao('!'), dicionario(nullptr), tamanho_matriz(-1), ocupacao_matriz(-1), matriz_adjacencia(nullptr), lista_adjacencia_head(nullptr), lista_adjacencia_usuario_end(nullptr), lista_adjacencia_tail(nullptr), num_usuarios(-1), num_temas(-1) {}
+Grafo::Grafo() : dicionario(nullptr), representacao('!'), matriz_adjacencia(nullptr), tamanho_matriz(-1), ocupacao_matriz(-1), lista_adjacencia_head(nullptr), lista_adjacencia_usuario_end(nullptr), lista_adjacencia_tail(nullptr), num_usuarios(-1), num_temas(-1) {}
 Grafo::Grafo(char representacao, Dicionario *dicionario) : representacao(representacao), dicionario(dicionario)
 {
     this->tamanho_matriz = 1;
@@ -310,25 +310,54 @@ tupla_retorno* Grafo::add_entidade(int identificador, char especializacao)
         Raiz_no *nova_raiz = new Raiz_no;
         nova_raiz->identificador = identificador;
         nova_raiz->especializacao = especializacao;
-        if (especializacao == 'U')
-        {
-            num_usuarios++;
-            nova_raiz->prox = lista_adjacencia_usuario_end->prox;
-            lista_adjacencia_usuario_end->prox = nova_raiz;
-            lista_adjacencia_usuario_end = nova_raiz;
+        if(lista_adjacencia_head == nullptr){
+            lista_adjacencia_head = nova_raiz;
+            lista_adjacencia_tail = nova_raiz;
+            if(especializacao == 'U'){
+                num_usuarios++;
+                lista_adjacencia_usuario_end = nova_raiz;
+            }
+            else{
+                num_temas++;
+            }
+            tupla_retorno* retorno = new tupla_retorno;
+            retorno->indice_matriz = -1;
+            retorno->raiz_no = nova_raiz;
+            return retorno;
         }
         else
         {
-            num_temas++;
-            lista_adjacencia_tail->prox = nova_raiz;
-            lista_adjacencia_tail = nova_raiz;
+            if (especializacao == 'U')
+            {
+                if(lista_adjacencia_usuario_end == nullptr){
+                    lista_adjacencia_usuario_end = nova_raiz;
+                    nova_raiz->prox = lista_adjacencia_head;
+                    lista_adjacencia_head = nova_raiz;
+                    tupla_retorno* retorno = new tupla_retorno;
+                    retorno->indice_matriz = -1;
+                    retorno->raiz_no = nova_raiz;
+                    return retorno;
+                }
+                else{
+                    num_usuarios++;
+                    nova_raiz->prox = lista_adjacencia_usuario_end->prox;
+                    lista_adjacencia_usuario_end->prox = nova_raiz;
+                    lista_adjacencia_usuario_end = nova_raiz;
+                }
+            }
+            else
+            {
+                num_temas++;
+                lista_adjacencia_tail->prox = nova_raiz;
+                lista_adjacencia_tail = nova_raiz;
+            }
+    
+            tupla_retorno* retorno = new tupla_retorno;
+            retorno->indice_matriz = -1;
+            retorno->raiz_no = nova_raiz;
+    
+            return retorno;
         }
-
-        tupla_retorno* retorno = new tupla_retorno;
-        retorno->indice_matriz = -1;
-        retorno->raiz_no = nova_raiz;
-
-        return retorno;
     }
 }
 
@@ -517,7 +546,7 @@ int *Grafo::IDs_seguidores_de(int identificador) const
                 iterador->valor = matriz_adjacencia[i][identificador].identificador_linha;
                 num_IDs++;
             }
-            int retorno[num_IDs + 1];
+            int *retorno = new int[num_IDs + 1];
             for (int i = 0; i <= num_IDs; i++)
             {
                 retorno[i] = iterador->valor;
@@ -538,7 +567,7 @@ int *Grafo::IDs_seguidores_de(int identificador) const
         if (iterador_raiz == nullptr)
         {
             std::cout << "AVISO: NENHUM USUARIO FOI INSERIDO NO SISTEMA, NAO E POSSIVEL IDENTIFICAR IDS SEGUIDORES DE " << identificador << " - IDs_seguidores_de" << std::endl;
-            int retorno[1];
+            int *retorno = new int;
             retorno[0] = -1;
             return retorno;
         }
@@ -561,7 +590,7 @@ int *Grafo::IDs_seguidores_de(int identificador) const
             }
             iterador_raiz = iterador_raiz->prox;
         }
-        int retorno[num_IDs + 1];
+        int *retorno = new int[num_IDs + 1];
         for (int i = 0; i <= num_IDs; i++)
         {
             retorno[i] = iterador->valor;
@@ -602,7 +631,7 @@ int *Grafo::IDs_seguidos_por(int identificador) const
                 num_IDs++;
             }
         }
-        int retorno[num_IDs + 1];
+        int *retorno = new int[num_IDs + 1];
         for (int i = 0; i <= num_IDs; i++)
         {
             retorno[i] = iterador->valor;
@@ -629,7 +658,7 @@ int *Grafo::IDs_seguidos_por(int identificador) const
             iterador_entidades = iterador_entidades->prox;
             num_IDs++;
         }
-        int retorno[num_IDs + 1];
+        int *retorno = new int[num_IDs + 1];
         for (int i = 0; i <= num_IDs; i++)
         {
             retorno[i] = iterador->valor;
@@ -792,7 +821,7 @@ int *Grafo::IDs_amigos_de(int ident) const
             num_IDs++;
         }
     }
-    int retorno[num_IDs + 1];
+    int *retorno = new int[num_IDs + 1];
     for (int i = 0; i <= num_IDs; i++)
     {
         retorno[i] = iterador->valor;
@@ -808,7 +837,7 @@ int Grafo::num_interessados_em(int ident) const
     if (ident >= num_temas)
     {
         std::cout << "ERRO: ENTRADA INVALIDA: " << ident << " MAIOR/IGUAL AO NUMERO DE TEMAS NO GRAFO (" << num_temas << ") - num_interessados_em" << std::endl;
-        return;
+        return -2;
     }
     int retorno = 0;
     ident = dicionario->get_indice_tema(ident);
