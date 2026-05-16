@@ -1,0 +1,42 @@
+Muitos temas e usuarios, poucas relações
+========================================
+
+A L
+
+T tema1 A
+T tema2 B
+T tema3 C
+T tema4 D
+T tema5 E
+T tema6 F
+T tema7 G
+T tema8 H
+T tema9 I
+T tema10 J
+
+U user1 15 0 
+U user2 15 0 3
+U user3 15 0 6
+U user4 15 0 9
+U user5 15 0 2
+U user6 15 0 5
+U user7 15 0 8
+U user8 15 0 1
+U user9 15 0 4
+U user10 15 0 7
+
+S 0 1
+S 2 6
+S 9 6
+
+A M
+A L
+A M
+A L
+A M
+
+print
+
+=====================================
+Matriz - 86.312 bytes (mesmo que teste1.txt)
+Lista - 79.776 bytes

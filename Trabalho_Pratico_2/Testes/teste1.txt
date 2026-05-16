@@ -129,3 +129,7 @@ A L
 A M
 
 print
+
+===============================
+Matriz - 86.312 bytes
+Lista - 85.712 bytes
