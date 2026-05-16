@@ -11,8 +11,19 @@ Dicionario::Dicionario(){
 }
 
 Dicionario::~Dicionario(){
-    delete this->usuarios;
-    delete this->temas;
+    delete[] this->usuarios;
+    delete[] this->temas;
+}
+
+void Dicionario::delete_users(){
+    for(int i=0; i<ocupacao_vetor_usuarios; i++){
+        std::cout<<"Deletando usuario "<<usuarios[i].usuario->get_nome()<<std::endl;
+        delete usuarios[i].usuario;
+    }
+    for(int i=0; i<ocupacao_vetor_temas; i++){
+        std::cout<<"Deletando tema "<<temas[i].tema->get_nome()<<std::endl;
+        delete temas[i].tema;
+    }
 }
 
 void Dicionario::add_usuario(Usuario* new_usuario, tupla_retorno* dados){
