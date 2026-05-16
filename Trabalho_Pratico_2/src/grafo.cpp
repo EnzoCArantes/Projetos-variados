@@ -39,9 +39,9 @@ Grafo::~Grafo()
     {
         for (int i = 0; i < this->tamanho_matriz; i++)
         {
-            delete matriz_adjacencia[i];
+            delete[] matriz_adjacencia[i];
         }
-        delete matriz_adjacencia;
+        delete[] matriz_adjacencia;
     }
     else
     {
@@ -110,13 +110,13 @@ void Grafo::mudar_representacao(char nova_representacao)
         while(lista_adjacencia_head != nullptr){
             int indice_linha = lista_adjacencia_head->identificador;
             if(lista_adjacencia_head->especializacao == 'T'){
-                indice_linha += dicionario->get_num_usuarios();
+                indice_linha += num_usuarios;
             }
             while(lista_adjacencia_head->cabeca != nullptr){
                 No_encadeado* no_atual = lista_adjacencia_head->cabeca;
                 int indice_coluna = no_atual->identificador;
                 if(no_atual->especializacao == 'T'){
-                    indice_coluna += dicionario->get_num_usuarios();
+                    indice_coluna += num_usuarios;
                 }
                 matriz_adjacencia[indice_linha][indice_coluna].relacao = true;
 
@@ -271,10 +271,10 @@ tupla_retorno* Grafo::add_entidade(int identificador, char especializacao)
                         for(int z=0; z<tamanho_matriz; z++){
                             buffer[i][z] = matriz_adjacencia[i][z];
                         }
-                        delete matriz_adjacencia[i];
+                        delete[] matriz_adjacencia[i];
                     }
                 }
-                delete matriz_adjacencia;
+                delete[] matriz_adjacencia;
                 matriz_adjacencia = buffer;
                 tamanho_matriz *= 2;
             } // REDIMENSAO FEITA, CASO NECESSARIO

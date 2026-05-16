@@ -20,7 +20,7 @@ int main(){
 
     Grafo grafo_temas('!', &dicionario_temas);
     Grafo grafo_social('!', &dicionario_social);
-
+    
     while(cin>>comando){
         comando_digitado_correto = false;
         while(comando == "U"){
@@ -97,12 +97,12 @@ int main(){
                 cout<<" "<<dicionario_temas.get_tema(vetor[i])->get_nome();
             }
             cout<<endl;
-            delete vetor;
+            delete[] vetor;
         }
         if(comando == "LC"){
             comando_digitado_correto = true;
             int ID_usuario;
-            cin>>ID_usuario;
+            cin>>ID_usuario;    
             int* vetor = grafo_social.IDs_seguidores_de(ID_usuario);
             int tamanho_vetor = 0;
             while(vetor[tamanho_vetor] != -1){
@@ -115,7 +115,7 @@ int main(){
                 cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
             }
             cout<<endl;
-            delete vetor;
+            delete[] vetor;
         }
         if(comando == "LS"){
             comando_digitado_correto = true;
@@ -133,7 +133,7 @@ int main(){
                 cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
             }
             cout<<endl;
-            delete vetor;
+            delete[] vetor;
         }
         if(comando == "LA"){
             comando_digitado_correto = true;
@@ -151,7 +151,7 @@ int main(){
                 cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
             }
             cout<<endl;
-            delete vetor;
+            delete[] vetor;
         }
         if(comando == "Q"){
             comando_digitado_correto = true;
