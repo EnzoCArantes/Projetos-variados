@@ -491,6 +491,10 @@ void Grafo::set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bo
                 {
                     iterador->prev->prox = iterador->prox;
                 }
+                else
+                {
+                    raiz->cabeca=iterador->prox;//ESTOU REMOVENDO PRIMEIRO ELEMENTO DA LISTA DE MAIS DE 1 ELEMENTO
+                }
                 iterador->prox->prev = iterador->prev;
                 delete iterador;
                 return;
@@ -506,6 +510,10 @@ void Grafo::set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bo
             if (iterador->prev != nullptr)
             {
                 iterador->prev->prox = nullptr;
+            }
+            else
+            {
+                raiz->cabeca = nullptr; //ESTOU REMOVENDO O PRIMEIRO ELEMENTO DA LISTA DE 1 ELEMENTO
             }
             delete iterador;
             return;
