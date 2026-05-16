@@ -1,7 +1,6 @@
 #include "auxiliar.hpp"
 
 void quick_sort(int* vetor_inicial, int tamanho_vetor){
-    std::cout<<"Chamou a funcao mais uma vez"<<std::endl;
     if(tamanho_vetor <= 1){
         return;
     }
