@@ -179,11 +179,16 @@ int main(){
             cout<<"GRAFO SOCIAL:"<<endl;
             grafo_social.print_grafo();
         }
+        if(comando == "quit"){
+            break;
+        }
         if(!comando_digitado_correto){
             cout<<"ERRO: ENTRADA INVALIDA: COMANDO INSERIDO NAO ESPERADO ("<<comando<<") - main"<<endl;
         }
     }
 
-    cout<<"Algo deu bem errado | "<<comando<<endl;
+    dicionario_temas.delete_temas();
+    dicionario_social.delete_usuarios();
+
     return 0;
 }
