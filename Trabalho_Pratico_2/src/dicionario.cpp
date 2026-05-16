@@ -15,12 +15,15 @@ Dicionario::~Dicionario(){
     delete[] this->temas;
 }
 
-void Dicionario::delete_users(){
+void Dicionario::delete_usuarios(){
     for(int i=0; i<ocupacao_vetor_usuarios; i++){
         std::cout<<"Deletando usuario "<<usuarios[i].usuario->get_nome()<<std::endl;
         delete usuarios[i].usuario;
     }
-    for(int i=0; i<ocupacao_vetor_temas; i++){
+
+}
+void Dicionario::delete_temas(){
+        for(int i=0; i<ocupacao_vetor_temas; i++){
         std::cout<<"Deletando tema "<<temas[i].tema->get_nome()<<std::endl;
         delete temas[i].tema;
     }

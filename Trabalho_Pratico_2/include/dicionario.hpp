@@ -17,7 +17,8 @@ public:
     Dicionario();
     ~Dicionario();
 
-    void delete_users();
+    void delete_usuarios();
+    void delete_temas();
 
     void add_usuario(Usuario* new_usuario, tupla_retorno* dados);
     void add_tema(Tema* new_tema, tupla_retorno* dados);
