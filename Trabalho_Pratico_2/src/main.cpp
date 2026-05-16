@@ -36,6 +36,7 @@ int main(){
             int ID_tema;
             while(cin>>ID_tema){
                 grafo_temas.set_relacao(novo_usuario->get_identificador(), 'U', ID_tema, 'T', true);
+                grafo_temas.set_relacao(ID_tema, 'T', novo_usuario->get_identificador(), 'U', true);
             }
             cin.clear();
             cin>>comando;
@@ -170,6 +171,13 @@ int main(){
             cin>>ID_tema;
 
             cout<<comando<<" "<<dicionario_temas.get_tema(ID_tema)->get_nome()<<" "<<grafo_temas.num_interessados_em(ID_tema)<<endl;
+        }
+        if(comando == "print"){
+            comando_digitado_correto = true;
+            cout<<"GRAFO DE TEMAS:"<<endl;
+            grafo_temas.print_grafo();
+            cout<<"GRAFO SOCIAL:"<<endl;
+            grafo_social.print_grafo();
         }
         if(!comando_digitado_correto){
             cout<<"ERRO: ENTRADA INVALIDA: COMANDO INSERIDO NAO ESPERADO ("<<comando<<") - main"<<endl;
