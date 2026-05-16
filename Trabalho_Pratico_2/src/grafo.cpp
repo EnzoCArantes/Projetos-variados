@@ -215,6 +215,15 @@ void Grafo::mudar_representacao(char nova_representacao)
             dicionario->set_no_tema(i, iterador_raiz);
             dicionario->set_indice_tema(i, -1);
         }
+        if(ocupacao_matriz > 0){
+            for(int i=0; i<tamanho_matriz; i++){
+                delete[] matriz_adjacencia[i];
+            }
+            delete matriz_adjacencia;
+            matriz_adjacencia = nullptr;
+            ocupacao_matriz = 0;
+            tamanho_matriz = 0;
+        }
         lista_adjacencia_tail = iterador_raiz;
         representacao = nova_representacao;
     }
