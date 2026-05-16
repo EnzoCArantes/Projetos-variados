@@ -94,8 +94,8 @@ Usuario* Dicionario::get_usuario(int indice) const{
         std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - get_usuario"<<std::endl;
         return nullptr;
     }
-    else if(indice >= ocupacao_vetor_usuarios){
-        std::cout<<"INDICE PASSADO INVALIDO (INDICE >= ocupacao_vetor_usuarios) - get_usuario"<<std::endl;
+    else if(indice >= tamanho_vetor_usuarios){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE "<< indice <<" >= tamanho_vetor_usuarios "<< tamanho_vetor_usuarios <<") - get_usuario"<<std::endl;
         return nullptr;
     }
     else{
@@ -108,8 +108,8 @@ Tema* Dicionario::get_tema(int indice) const{
         std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - get_tema"<<std::endl;
         return nullptr;
     }
-    else if(indice >= ocupacao_vetor_temas){
-        std::cout<<"INDICE PASSADO INVALIDO (INDICE >= ocupacao_vetor_temas) - get_tema"<<std::endl;
+    else if(indice >= tamanho_vetor_temas){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE "<< indice <<" >= tamanho_vetor_temas "<< tamanho_vetor_temas <<") - get_tema"<<std::endl;
         return nullptr;
     }
     else{
@@ -122,8 +122,8 @@ Raiz_no* Dicionario::get_no_usuario(int indice) const{
         std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - get_no_usuario"<<std::endl;
         return nullptr;
     }
-    else if(indice >= this->ocupacao_vetor_usuarios){
-        std::cout<<"INDICE PASSADO INVALIDO (INDICE >= ocupacao_vetor_usuarios) - get_no_usuario"<<std::endl;
+    else if(indice >= this->tamanho_vetor_usuarios){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE "<< indice <<" >= tamanho_vetor_usuarios "<< tamanho_vetor_usuarios <<") - get_no_usuario"<<std::endl;
         return nullptr;
     }
     else{
@@ -136,8 +136,8 @@ Raiz_no* Dicionario::get_no_tema(int indice) const{
         std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - get_no_tema"<<std::endl;
         return nullptr;
     }
-    else if(indice > this->ocupacao_vetor_temas){
-        std::cout<<"INDICE PASSADO INVALIDO (INDICE > ocupacao_vetor_temas) - get_no_tema"<<std::endl;
+    else if(indice >= this->tamanho_vetor_temas){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE "<< indice <<" >= tamanho_vetor_temas "<< tamanho_vetor_temas <<") - get_no_tema"<<std::endl;
         return nullptr;
     }
     else{
@@ -150,8 +150,8 @@ int Dicionario::get_indice_usuario(int indice) const{
         std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - get_indice_usuario"<<std::endl;
         return -2;
     }
-    else if(indice >= this->ocupacao_vetor_usuarios){
-        std::cout<<"INDICE PASSADO INVALIDO (INDICE >= ocupacao_vetor_usuarios) - get_indice_usuario"<<std::endl;
+    else if(indice >= this->tamanho_vetor_usuarios){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE "<< indice <<" >= tamanho_vetor_usuarios "<< tamanho_vetor_usuarios <<") - get_indice_usuario"<<std::endl;
         return -2;
     }
     else{
@@ -164,8 +164,8 @@ int Dicionario::get_indice_tema(int indice) const{
         std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - get_indice_tema"<<std::endl;
         return -2;
     }
-    else if(indice > this->ocupacao_vetor_temas){
-        std::cout<<"INDICE PASSADO INVALIDO (INDICE > ocupacao_vetor_temas) - get_indice_tema"<<std::endl;
+    else if(indice >= this->tamanho_vetor_temas){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE "<< indice <<" >= tamanho_vetor_temas "<< tamanho_vetor_temas <<") - get_indice_tema"<<std::endl;
         return -2;
     }
     else{
@@ -178,8 +178,8 @@ void Dicionario::set_no_usuario(int indice, Raiz_no* new_no){
         std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - set_no_usuario"<<std::endl;
         return; 
     }
-    else if(indice > this->ocupacao_vetor_usuarios){
-        std::cout<<"INDICE PASSADO INVALIDO (INDICE > ocupacao_vetor_usuarios) - set_no_usuario"<<std::endl;
+    else if(indice >= this->tamanho_vetor_usuarios){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE "<< indice <<" >= tamanho_vetor_usuarios "<< tamanho_vetor_usuarios <<") - set_no_usuario"<<std::endl;
         return;
     }
     else{
@@ -193,8 +193,8 @@ void Dicionario::set_no_tema(int indice, Raiz_no* new_no){
         std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - set_no_tema"<<std::endl;
         return;
     }
-    else if(indice > this->ocupacao_vetor_temas){
-        std::cout<<"INDICE PASSADO INVALIDO (INDICE > ocupacao_vetor_temas) - set_no_tema"<<std::endl;
+    else if(indice >= this->tamanho_vetor_temas){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE "<< indice <<" >= tamanho_vetor_temas "<< tamanho_vetor_temas <<") - set_no_tema"<<std::endl;
         return;
     }
     else{
@@ -208,8 +208,8 @@ void Dicionario::set_indice_usuario(int indice, int new_indice){
         std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - set_indice_usuario"<<std::endl;
         return;
     }
-    else if(indice >= this->ocupacao_vetor_usuarios){
-        std::cout<<"INDICE PASSADO INVALIDO (INDICE >= ocupacao_vetor_usuarios) - set_indice_usuario"<<std::endl;
+    else if(indice >= this->tamanho_vetor_usuarios){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE "<< indice <<" >= tamanho_vetor_usuarios "<< tamanho_vetor_usuarios <<") - set_indice_usuario"<<std::endl;
         return;
     }
     else{
@@ -222,8 +222,8 @@ void Dicionario::set_indice_tema(int indice, int new_indice){
         std::cout<<"INDICE PASSADO INVALIDO (INDICE < 0) - set_indice_tema"<<std::endl;
         return;
     }
-    else if(indice > this->ocupacao_vetor_temas){
-        std::cout<<"INDICE PASSADO INVALIDO (INDICE > ocupacao_vetor_temas) - set_indice_tema"<<std::endl;
+    else if(indice >= this->tamanho_vetor_temas){
+        std::cout<<"INDICE PASSADO INVALIDO (INDICE "<< indice <<" >= tamanho_vetor_temas "<< tamanho_vetor_temas <<") - set_indice_tema"<<std::endl;
         return;
     }
     else{
