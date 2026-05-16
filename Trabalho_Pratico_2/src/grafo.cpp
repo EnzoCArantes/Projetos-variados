@@ -499,6 +499,10 @@ void Grafo::set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bo
                 delete iterador;
                 return;
             }
+            else
+            {
+                iterador = iterador->prox;
+            }
         }
         if (iterador->identificador == ident_2)
         {
