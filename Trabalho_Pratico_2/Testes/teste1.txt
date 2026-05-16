@@ -124,6 +124,8 @@ S 9 7
 S 9 8
 S 9 0
 
-print
 A M
+A L
+A M
+
 print

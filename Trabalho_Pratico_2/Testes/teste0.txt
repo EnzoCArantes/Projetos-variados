@@ -19,7 +19,9 @@ S 0 2
 S 1 0
 S 1 2
 
-print
+A M
+
+A L
 
 A M
 
