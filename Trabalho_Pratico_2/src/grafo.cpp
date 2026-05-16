@@ -95,9 +95,14 @@ void Grafo::mudar_representacao(char nova_representacao)
                 }
             }
         }
-
+        
         ocupacao_matriz = num_entidades;
-        tamanho_matriz = num_entidades;
+        if(num_entidades == 0){
+            tamanho_matriz = 1;
+        }
+        else{
+            tamanho_matriz = num_entidades;
+        }
 
         //PONTEIROS E INDICES DO DICIONARIO CORRIGIDOS
         //IDENTIFICADORES DA MATRIZ CORRIGIDOS
@@ -105,13 +110,13 @@ void Grafo::mudar_representacao(char nova_representacao)
         while(lista_adjacencia_head != nullptr){
             int indice_linha = lista_adjacencia_head->identificador;
             if(lista_adjacencia_head->especializacao == 'T'){
-                indice_linha += num_usuarios;
+                indice_linha += dicionario->get_num_usuarios();
             }
             while(lista_adjacencia_head->cabeca != nullptr){
                 No_encadeado* no_atual = lista_adjacencia_head->cabeca;
                 int indice_coluna = no_atual->identificador;
-                if(no_atual->identificador == 'T'){
-                    indice_coluna += num_usuarios;
+                if(no_atual->especializacao == 'T'){
+                    indice_coluna += dicionario->get_num_usuarios();
                 }
                 matriz_adjacencia[indice_linha][indice_coluna].relacao = true;
 
@@ -124,7 +129,7 @@ void Grafo::mudar_representacao(char nova_representacao)
         }
         lista_adjacencia_tail = nullptr;
         lista_adjacencia_usuario_end = nullptr;
-
+        representacao = nova_representacao;
     }
     else if (nova_representacao == 'L')
     {
@@ -211,6 +216,7 @@ void Grafo::mudar_representacao(char nova_representacao)
             dicionario->set_indice_tema(i, -1);
         }
         lista_adjacencia_tail = iterador_raiz;
+        representacao = nova_representacao;
     }
     else
     {
@@ -274,6 +280,7 @@ tupla_retorno* Grafo::add_entidade(int identificador, char especializacao)
             } // REDIMENSAO FEITA, CASO NECESSARIO
         }
 
+        
         for(int i=0; i<ocupacao_matriz; i++){ //DEFINICAO DE VALORES PARA NOVA COLUNA
             matriz_adjacencia[i][ocupacao_matriz].identificador_linha = matriz_adjacencia[i][0].identificador_linha;
             matriz_adjacencia[i][ocupacao_matriz].identificador_coluna = identificador;
@@ -764,7 +771,7 @@ int Grafo::interesse_de_em(int ident_1, char espec_1, int ident_2, char espec_2)
         No_encadeado *iterador = entidade_1->cabeca;
         while (iterador != nullptr)
         {
-            if (iterador->identificador == ident_2)
+            if (iterador->identificador == ident_2 && iterador->especializacao == espec_2)
             {
                 return 1;
             }
@@ -841,13 +848,14 @@ int Grafo::num_interessados_em(int ident) const
         return -2;
     }
     int retorno = 0;
-    ident = dicionario->get_indice_tema(ident);
     if (this->representacao == 'M')
     {
+        ident = dicionario->get_indice_tema(ident);
         for (int i = 0; i < this->ocupacao_matriz; i++)
         {
             if (this->matriz_adjacencia[i][ident].relacao)
             {
+                std::cout<<"Alguem segue! - num_interessados_em"<<std::endl;
                 retorno++;
             }
         }
@@ -865,3 +873,65 @@ int Grafo::num_interessados_em(int ident) const
         return retorno;
     }
 }
+
+void Grafo::print_grafo() const{
+    std::cout<<"========================"<<std::endl;
+    std::cout<<"Representacao: ";
+    if(representacao == 'M'){
+        std::cout<<"MATRIZ "<<std::endl<<std::endl;
+
+        std::cout<<"   ";
+        for(int i=0; i<ocupacao_matriz; i++){
+            if(matriz_adjacencia[0][i].espec_coluna == 'U'){
+                std::cout<<" "<<matriz_adjacencia[0][i].identificador_coluna<<" ";
+            }
+            else{
+                std::cout<<" "<<matriz_adjacencia[0][i].identificador_coluna<<" ";
+            }
+        }
+        std::cout<<std::endl;
+        for(int i=0; i<ocupacao_matriz; i++){
+            if(matriz_adjacencia[i][0].espec_coluna == 'U'){
+                std::cout<<" "<<matriz_adjacencia[i][0].identificador_linha<<" ";
+            }
+            else{
+                std::cout<<" "<<matriz_adjacencia[i][0].identificador_linha<<" ";
+            }
+            for(int z=0; z<ocupacao_matriz; z++){
+                std::cout<<" "<<matriz_adjacencia[i][z].relacao<<" ";
+            }
+            std::cout<<" "<<matriz_adjacencia[i][0].espec_linha<<" "<<std::endl;
+        }
+        std::cout<<"   ";
+        for(int i=0; i<ocupacao_matriz; i++){
+            if(matriz_adjacencia[0][i].espec_coluna == 'U'){
+                std::cout<<" U ";
+            }
+            else{
+                std::cout<<" T ";
+            }
+        }
+        std::cout<<std::endl;
+        std::cout<<"========================"<<std::endl;
+    }
+    else if(representacao == 'L'){
+        std::cout<<"LISTA"<<std::endl<<std::endl;
+        Raiz_no* raiz_iterador = lista_adjacencia_head;
+        No_encadeado* iterador_lista;
+        while(raiz_iterador != nullptr){
+            std::cout<<raiz_iterador->especializacao<<" "<<raiz_iterador->identificador;
+            iterador_lista = raiz_iterador->cabeca;
+            while(iterador_lista != nullptr){
+                std::cout<<" --- "<<iterador_lista->especializacao<<" "<<iterador_lista->identificador;
+                iterador_lista = iterador_lista->prox;
+            }
+            std::cout<<std::endl<<" | "<<std::endl;
+            raiz_iterador = raiz_iterador->prox;
+        }
+    }
+    else{
+        std::cout<<"INVALIDA"<<std::endl;
+        return;
+    }
+}
+

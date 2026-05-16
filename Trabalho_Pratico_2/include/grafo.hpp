@@ -41,6 +41,8 @@ public:
     int* IDs_amigos_de(int identificador) const; //SO SE APLICA A USUARIOS
 
     int num_interessados_em(int identificador) const; //SO SE APLICA A TEMAS
+
+    void print_grafo() const;
 };
 
 
