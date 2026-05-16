@@ -23,7 +23,7 @@ int main(){
 
     while(cin>>comando){
         comando_digitado_correto = false;
-        if(comando == "U"){
+        while(comando == "U"){
             comando_digitado_correto = true;
             string nome;
             int idade;
