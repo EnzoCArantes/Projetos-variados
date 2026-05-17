@@ -86,6 +86,10 @@ int main(){
             int ID_usuario;
             cin>>ID_usuario;
             int* vetor = grafo_temas.IDs_seguidos_por(ID_usuario);
+            if(vetor == nullptr){
+                cout<<"ERRO: Vetor retornado nulo"<<endl;
+                continue;
+            }
             int tamanho_vetor = 0;
             while(vetor[tamanho_vetor] != -1){
                 tamanho_vetor++;
@@ -104,6 +108,10 @@ int main(){
             int ID_usuario;
             cin>>ID_usuario;    
             int* vetor = grafo_social.IDs_seguidores_de(ID_usuario);
+            if(vetor == nullptr){
+                cout<<"ERRO: Vetor retornado nulo"<<endl;
+                continue;
+            }
             int tamanho_vetor = 0;
             while(vetor[tamanho_vetor] != -1){
                 tamanho_vetor++;
@@ -122,6 +130,10 @@ int main(){
             int ID_usuario;
             cin>>ID_usuario;
             int* vetor = grafo_social.IDs_seguidos_por(ID_usuario);
+            if(vetor == nullptr){
+                cout<<"ERRO: Vetor retornado nulo"<<endl;
+                continue;
+            }
             int tamanho_vetor = 0;
             while(vetor[tamanho_vetor] != -1){
                 tamanho_vetor++;
@@ -140,6 +152,10 @@ int main(){
             int ID_usuario;
             cin>>ID_usuario;
             int* vetor = grafo_social.IDs_amigos_de(ID_usuario);
+            if(vetor == nullptr){
+                cout<<"ERRO: Vetor retornado nulo"<<endl;
+                continue;
+            }
             int tamanho_vetor = 0;
             while(vetor[tamanho_vetor] != -1){
                 tamanho_vetor++;
