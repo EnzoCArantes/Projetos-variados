@@ -2,12 +2,12 @@ Todos os usuarios tem interesse em todos os temas e seguem todos os outros usuar
 =============================================
 A L
 
-T tema1 A
-T tema2 B
-T tema3 C
 T tema4 D
 T tema5 E
 T tema6 F
+T tema1 A
+T tema2 B
+T tema3 C
 T tema7 G
 T tema8 H
 T tema9 I
