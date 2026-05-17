@@ -575,16 +575,16 @@ int *Grafo::IDs_seguidores_de(int identificador) const
                 iterador->valor = matriz_adjacencia[i][identificador].identificador_linha;
                 num_IDs++;
             }
-            int *retorno = new int[num_IDs + 1];
-            for (int i = 0; i <= num_IDs; i++)
-            {
-                retorno[i] = iterador->valor;
-                No_inteiro *buffer = iterador;
-                iterador = iterador->prox;
-                delete buffer;
-            }
-            return retorno;
         }
+        int *retorno = new int[num_IDs + 1];
+        for (int i = 0; i <= num_IDs; i++)
+        {
+            retorno[i] = iterador->valor;
+            No_inteiro *buffer = iterador;
+            iterador = iterador->prox;
+            delete buffer;
+        }
+        return retorno;
     }
     else
     {
@@ -876,7 +876,6 @@ int Grafo::num_interessados_em(int ident) const
         {
             if (this->matriz_adjacencia[i][ident].relacao)
             {
-                std::cout<<"Alguem segue! - num_interessados_em"<<std::endl;
                 retorno++;
             }
         }
