@@ -173,20 +173,45 @@ int main(){
             comando_digitado_correto = true;
             int ID_1, ID_2;
             cin>>ID_1>>ID_2;
-            cout<<comando<<" "<<dicionario_social.get_usuario(ID_1)->get_nome()<<" "<<dicionario_social.get_usuario(ID_2)->get_nome()<<" "<<grafo_social.relacao_seguimento_de(ID_1, ID_2)<<endl;
+            Usuario* usuario_1 = dicionario_social.get_usuario(ID_1);
+            if(usuario_1 == nullptr){
+                cout<<"ERRO: USUARIO DE ID "<<ID_1<<" NAO PODE SER ENCONTRADO"<<endl;
+                continue;
+            }
+            Usuario* usuario_2 = dicionario_social.get_usuario(ID_2);
+            if(usuario_2 == nullptr){
+                cout<<"ERRO: USUARIO DE ID "<<ID_2<<" NAO PODE SER ENCONTRADO"<<endl;
+                continue;
+            }
+            cout<<comando<<" "<<usuario_1->get_nome()<<" "<<usuario_2->get_nome()<<" "<<grafo_social.relacao_seguimento_de(ID_1, ID_2)<<endl;
         }
         if(comando == "G"){
             comando_digitado_correto = true;
             int ID_usuario, ID_tema;
             cin>>ID_usuario>>ID_tema;
-            cout<<comando<<" "<<dicionario_temas.get_usuario(ID_usuario)->get_nome()<<" "<<dicionario_temas.get_tema(ID_tema)->get_nome()<<" "<<grafo_temas.interesse_de_em(ID_usuario, 'U', ID_tema, 'T')<<endl;
+            Usuario* usuario = dicionario_temas.get_usuario(ID_usuario);
+            if(usuario == nullptr){
+                cout<<"ERRO: USUARIO DE ID "<<ID_usuario<<" NAO PODE SER ENCONTRADO"<<endl;
+                continue;
+            }
+            Tema* tema = dicionario_temas.get_tema(ID_tema);
+            if(tema == nullptr){
+                cout<<"ERRO: TEMA DE ID "<<ID_tema<<" NAO PODE SER ENCONTRADO"<<endl;
+                continue;
+            }
+            cout<<comando<<" "<<usuario->get_nome()<<" "<<tema->get_nome()<<" "<<grafo_temas.interesse_de_em(ID_usuario, 'U', ID_tema, 'T')<<endl;
         }
         if(comando == "F"){
             comando_digitado_correto = true;
             int ID_tema;
             cin>>ID_tema;
+            Tema* tema = dicionario_temas.get_tema(ID_tema);
+            if(tema == nullptr){
+                cout<<"ERRO: TEMA DE ID "<<ID_tema<<" NAO PODE SER ENCONTRADO"<<endl;
+                continue;
+            }
 
-            cout<<comando<<" "<<dicionario_temas.get_tema(ID_tema)->get_nome()<<" "<<grafo_temas.num_interessados_em(ID_tema)<<endl;
+            cout<<comando<<" "<<tema->get_nome()<<" "<<grafo_temas.num_interessados_em(ID_tema)<<endl;
         }
         if(comando == "print"){
             comando_digitado_correto = true;
