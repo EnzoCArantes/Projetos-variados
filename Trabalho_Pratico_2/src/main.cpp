@@ -1,5 +1,6 @@
 #include <iostream>
-
+#include <string>
+#include <sstream>
 
 #include "dicionario.hpp"
 #include "entidade.hpp"
@@ -15,38 +16,42 @@ int Tema::num_temas = 0;
 
 int main(){
     bool comando_digitado_correto;
+
+    stringstream linha_entrada;
+    string string_entrada;
     string comando;
+
     Dicionario dicionario_temas, dicionario_social;
 
     Grafo grafo_temas('!', &dicionario_temas);
     Grafo grafo_social('!', &dicionario_social);
     
-    while(cin>>comando){
+    while(getline(cin, string_entrada)){
+        linha_entrada<<string_entrada;
+        linha_entrada>>comando;
         comando_digitado_correto = false;
-        while(comando == "U"){
+        if(comando == "U"){
             comando_digitado_correto = true;
             string nome;
             int idade;
-            cin>>nome>>idade;
+            linha_entrada>>nome>>idade;
 
             Usuario* novo_usuario = new Usuario(nome, idade);
             dicionario_temas.add_usuario(novo_usuario, grafo_temas.add_entidade(novo_usuario->get_identificador(), 'U'));
             dicionario_social.add_usuario(novo_usuario, grafo_social.add_entidade(novo_usuario->get_identificador(), 'U'));
 
             int ID_tema;
-            while(cin>>ID_tema){
+            while(linha_entrada>>ID_tema){
                 grafo_temas.set_relacao(novo_usuario->get_identificador(), 'U', ID_tema, 'T', true);
                 grafo_temas.set_relacao(ID_tema, 'T', novo_usuario->get_identificador(), 'U', true);
             }
-            cin.clear();
-            cin>>comando;
             cout<<"U "<<novo_usuario->get_identificador()<<endl;
         }
         if(comando == "T"){
             comando_digitado_correto = true;
             string nome;
             char tipo;
-            cin>>nome>>tipo;
+            linha_entrada>>nome>>tipo;
             Tema* novo_tema = new Tema(nome, tipo);
             dicionario_temas.add_tema(novo_tema, grafo_temas.add_entidade(novo_tema->get_identificador(), 'T'));
             cout<<comando<<" "<<novo_tema->get_identificador()<<endl;
@@ -54,7 +59,7 @@ int main(){
         if(comando == "A"){
             comando_digitado_correto = true;
             char modo;
-            cin>>modo;
+            linha_entrada>>modo;
             if(modo != 'M' && modo != 'L'){
                 cout<<"ERRO: ENTRADA INESPERADA: "<<modo<<" (ESPERAVA-SE 'M' OU 'S')"<<endl;
             }
@@ -67,7 +72,7 @@ int main(){
         if(comando == "S"){
             comando_digitado_correto = true;
             int ID_1, ID_2;
-            cin>>ID_1>>ID_2;
+            linha_entrada>>ID_1>>ID_2;
 
             grafo_social.set_relacao(ID_1, 'U', ID_2, 'U', true);
             cout<<comando<<" "<<dicionario_social.get_usuario(ID_1)->get_nome()<<" "<<dicionario_social.get_usuario(ID_2)->get_nome()<<endl;
@@ -75,7 +80,7 @@ int main(){
         if(comando == "R"){
             comando_digitado_correto = true;
             int ID_1, ID_2;
-            cin>>ID_1>>ID_2;
+            linha_entrada>>ID_1>>ID_2;
 
             grafo_social.set_relacao(ID_1, 'U', ID_2, 'U', false);
             cout<<comando<<" "<<dicionario_social.get_usuario(ID_1)->get_nome()<<" "<<dicionario_social.get_usuario(ID_2)->get_nome()<<endl;
@@ -84,7 +89,7 @@ int main(){
         {
             comando_digitado_correto = true;
             int ID_usuario;
-            cin>>ID_usuario;
+            linha_entrada>>ID_usuario;
             int* vetor = grafo_temas.IDs_seguidos_por(ID_usuario);
             if(vetor == nullptr){
                 cout<<"ERRO: Vetor retornado nulo"<<endl;
@@ -106,7 +111,7 @@ int main(){
         if(comando == "LC"){
             comando_digitado_correto = true;
             int ID_usuario;
-            cin>>ID_usuario;    
+            linha_entrada>>ID_usuario;    
             int* vetor = grafo_social.IDs_seguidores_de(ID_usuario);
             if(vetor == nullptr){
                 cout<<"ERRO: Vetor retornado nulo"<<endl;
@@ -128,7 +133,7 @@ int main(){
         if(comando == "LS"){
             comando_digitado_correto = true;
             int ID_usuario;
-            cin>>ID_usuario;
+            linha_entrada>>ID_usuario;
             int* vetor = grafo_social.IDs_seguidos_por(ID_usuario);
             if(vetor == nullptr){
                 cout<<"ERRO: Vetor retornado nulo"<<endl;
@@ -150,7 +155,7 @@ int main(){
         if(comando == "LA"){
             comando_digitado_correto = true;
             int ID_usuario;
-            cin>>ID_usuario;
+            linha_entrada>>ID_usuario;
             int* vetor = grafo_social.IDs_amigos_de(ID_usuario);
             if(vetor == nullptr){
                 cout<<"ERRO: Vetor retornado nulo"<<endl;
@@ -172,7 +177,7 @@ int main(){
         if(comando == "Q"){
             comando_digitado_correto = true;
             int ID_1, ID_2;
-            cin>>ID_1>>ID_2;
+            linha_entrada>>ID_1>>ID_2;
             Usuario* usuario_1 = dicionario_social.get_usuario(ID_1);
             if(usuario_1 == nullptr){
                 cout<<"ERRO: USUARIO DE ID "<<ID_1<<" NAO PODE SER ENCONTRADO"<<endl;
@@ -188,7 +193,7 @@ int main(){
         if(comando == "G"){
             comando_digitado_correto = true;
             int ID_usuario, ID_tema;
-            cin>>ID_usuario>>ID_tema;
+            linha_entrada>>ID_usuario>>ID_tema;
             Usuario* usuario = dicionario_temas.get_usuario(ID_usuario);
             if(usuario == nullptr){
                 cout<<"ERRO: USUARIO DE ID "<<ID_usuario<<" NAO PODE SER ENCONTRADO"<<endl;
@@ -204,7 +209,7 @@ int main(){
         if(comando == "F"){
             comando_digitado_correto = true;
             int ID_tema;
-            cin>>ID_tema;
+            linha_entrada>>ID_tema;
             Tema* tema = dicionario_temas.get_tema(ID_tema);
             if(tema == nullptr){
                 cout<<"ERRO: TEMA DE ID "<<ID_tema<<" NAO PODE SER ENCONTRADO"<<endl;
@@ -226,6 +231,8 @@ int main(){
         if(!comando_digitado_correto){
             cout<<"ERRO: ENTRADA INVALIDA: COMANDO INSERIDO NAO ESPERADO ("<<comando<<") - main"<<endl;
         }
+        linha_entrada.str("");
+        linha_entrada.clear();
     }
 
     dicionario_temas.delete_temas();
