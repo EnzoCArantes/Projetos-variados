@@ -42,7 +42,7 @@ void Dicionario::add_usuario(Usuario* new_usuario, tupla_retorno* dados){
     }
 
     if(this->ocupacao_vetor_usuarios == this->tamanho_vetor_usuarios){
-        dados_usuario* buffer = new dados_usuario[this->tamanho_vetor_usuarios * 2];
+        dados_usuario* buffer = new dados_usuario[this->tamanho_vetor_usuarios + 5];
         for(int i=0; i<this->tamanho_vetor_usuarios; i++){
             buffer[i] = usuarios[i];
         }
@@ -53,7 +53,7 @@ void Dicionario::add_usuario(Usuario* new_usuario, tupla_retorno* dados){
         delete usuarios;
         usuarios = buffer;
 
-        this->tamanho_vetor_usuarios *= 2;
+        this->tamanho_vetor_usuarios += 5;
         this->ocupacao_vetor_usuarios ++;
     }
     else{
@@ -79,7 +79,7 @@ void Dicionario::add_tema(Tema* new_tema, tupla_retorno* dados){
     }
 
     if(this->ocupacao_vetor_temas == this->tamanho_vetor_temas){
-        dados_tema* buffer = new dados_tema[this->tamanho_vetor_temas * 2];
+        dados_tema* buffer = new dados_tema[this->tamanho_vetor_temas + 5];
         for(int i=0; i<this->tamanho_vetor_temas; i++){
             buffer[i] = temas[i];
         }
@@ -90,7 +90,7 @@ void Dicionario::add_tema(Tema* new_tema, tupla_retorno* dados){
         delete temas;
         temas = buffer;
 
-        this->tamanho_vetor_temas *= 2;
+        this->tamanho_vetor_temas += 5;
         this->ocupacao_vetor_temas ++;
     }
     else{

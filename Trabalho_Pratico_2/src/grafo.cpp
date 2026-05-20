@@ -272,10 +272,10 @@ tupla_retorno* Grafo::add_entidade(int identificador, char especializacao)
         {
             if (ocupacao_matriz == tamanho_matriz)
             {
-                No_matriz **buffer = new No_matriz *[tamanho_matriz * 2];
-                for (int i = 0; i < tamanho_matriz * 2; i++)
+                No_matriz **buffer = new No_matriz *[tamanho_matriz + 5];
+                for (int i = 0; i < tamanho_matriz + 5; i++)
                 {
-                    buffer[i] = new No_matriz[tamanho_matriz * 2];
+                    buffer[i] = new No_matriz[tamanho_matriz + 5];
                     if(i < tamanho_matriz){
                         for(int z=0; z<tamanho_matriz; z++){
                             buffer[i][z] = matriz_adjacencia[i][z];
@@ -285,7 +285,7 @@ tupla_retorno* Grafo::add_entidade(int identificador, char especializacao)
                 }
                 delete[] matriz_adjacencia;
                 matriz_adjacencia = buffer;
-                tamanho_matriz *= 2;
+                tamanho_matriz += 5;
             } // REDIMENSAO FEITA, CASO NECESSARIO
         }
 
