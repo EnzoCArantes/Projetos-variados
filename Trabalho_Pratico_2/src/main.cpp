@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <sstream>
+#include <fstream>
 
 #include "dicionario.hpp"
 #include "entidade.hpp"
@@ -16,6 +17,10 @@ int Tema::num_temas = 0;
 
 int main(){
     bool comando_digitado_correto;
+    bool saida_arquivo = false;
+    bool saida_comecada = false;
+
+    ofstream arquivo;
 
     stringstream linha_entrada;
     string string_entrada;
@@ -30,6 +35,18 @@ int main(){
         linha_entrada<<string_entrada;
         linha_entrada>>comando;
         comando_digitado_correto = false;
+        if(comando == "arquivo"){
+            comando_digitado_correto = true;
+            if(saida_arquivo){
+                cout<<"AVISO: SAIDA JA DEFINIDA PARA ARQUIVO ANTERIORMENTE, DADOS PODEM SER PERDIDOS"<<endl;
+            }
+            saida_arquivo = true;
+            arquivo.open("/home/enzo/Desktop/output.txt");
+            if(!arquivo.is_open()){
+                cout<<"ERRO: NAO FOI POSSIVEL ABRIR ARQUIVO output.txt EM DESKTOP"<<endl;
+                saida_arquivo = false;
+            }
+        }
         if(comando == "U"){
             comando_digitado_correto = true;
             string nome;
@@ -45,7 +62,12 @@ int main(){
                 grafo_temas.set_relacao(novo_usuario->get_identificador(), 'U', ID_tema, 'T', true);
                 grafo_temas.set_relacao(ID_tema, 'T', novo_usuario->get_identificador(), 'U', true);
             }
-            cout<<"U "<<novo_usuario->get_identificador()<<endl;
+            if(!saida_arquivo){
+                cout<<endl<<"U "<<novo_usuario->get_identificador();
+            }
+            else{
+                arquivo<<endl<<"U "<<novo_usuario->get_identificador();
+            }
         }
         if(comando == "T"){
             comando_digitado_correto = true;
@@ -54,7 +76,13 @@ int main(){
             linha_entrada>>nome>>tipo;
             Tema* novo_tema = new Tema(nome, tipo);
             dicionario_temas.add_tema(novo_tema, grafo_temas.add_entidade(novo_tema->get_identificador(), 'T'));
-            cout<<comando<<" "<<novo_tema->get_identificador()<<endl;
+
+            if(!saida_arquivo){
+                cout<<endl<<comando<<" "<<novo_tema->get_identificador();
+            }
+            else{
+                arquivo<<endl<<comando<<" "<<novo_tema->get_identificador();
+            }
         }
         if(comando == "A"){
             comando_digitado_correto = true;
@@ -67,7 +95,26 @@ int main(){
                 grafo_temas.mudar_representacao(modo);
                 grafo_social.mudar_representacao(modo);
             }
-            cout<<comando<<" "<<modo<<endl;
+
+            if(!saida_arquivo){
+                if(!saida_comecada){
+                    saida_comecada = true;
+                    cout<<comando<<" "<<modo;
+                }
+                else{
+                    cout<<endl<<comando<<" "<<modo;
+                }
+                
+            }
+            else{
+                if(!saida_comecada){
+                    saida_comecada = true;
+                    arquivo<<comando<<" "<<modo;
+                }
+                else{
+                    arquivo<<endl<<comando<<" "<<modo;
+                }
+            }
         }
         if(comando == "S"){
             comando_digitado_correto = true;
@@ -75,7 +122,13 @@ int main(){
             linha_entrada>>ID_1>>ID_2;
 
             grafo_social.set_relacao(ID_1, 'U', ID_2, 'U', true);
-            cout<<comando<<" "<<dicionario_social.get_usuario(ID_1)->get_nome()<<" "<<dicionario_social.get_usuario(ID_2)->get_nome()<<endl;
+
+            if(!saida_arquivo){
+                cout<<endl<<comando<<" "<<dicionario_social.get_usuario(ID_1)->get_nome()<<" "<<dicionario_social.get_usuario(ID_2)->get_nome();
+            }
+            else{
+                arquivo<<endl<<comando<<" "<<dicionario_social.get_usuario(ID_1)->get_nome()<<" "<<dicionario_social.get_usuario(ID_2)->get_nome();
+            }
         }
         if(comando == "R"){
             comando_digitado_correto = true;
@@ -83,7 +136,13 @@ int main(){
             linha_entrada>>ID_1>>ID_2;
 
             grafo_social.set_relacao(ID_1, 'U', ID_2, 'U', false);
-            cout<<comando<<" "<<dicionario_social.get_usuario(ID_1)->get_nome()<<" "<<dicionario_social.get_usuario(ID_2)->get_nome()<<endl;
+
+            if(!saida_arquivo){
+                cout<<endl<<comando<<" "<<dicionario_social.get_usuario(ID_1)->get_nome()<<" "<<dicionario_social.get_usuario(ID_2)->get_nome();
+            }
+            else{
+                arquivo<<endl<<comando<<" "<<dicionario_social.get_usuario(ID_1)->get_nome()<<" "<<dicionario_social.get_usuario(ID_2)->get_nome();
+            }
         }
         if(comando == "LT")
         {
@@ -101,11 +160,21 @@ int main(){
             }//O(tamanho_vetor), mas quick_sort seria O(tv * log(tv)) de qualquer jeito
             quick_sort(vetor, tamanho_vetor);
 
-            cout<<comando<<" "<<dicionario_temas.get_usuario(ID_usuario)->get_nome();
-            for(int i=0; i<tamanho_vetor; i++){
-                cout<<" "<<dicionario_temas.get_tema(vetor[i])->get_nome();
+            if(!saida_arquivo){
+                cout<<endl;
+                cout<<comando<<" "<<dicionario_temas.get_usuario(ID_usuario)->get_nome();
+                for(int i=0; i<tamanho_vetor; i++){
+                    cout<<" "<<dicionario_temas.get_tema(vetor[i])->get_nome();
+                }
             }
-            cout<<endl;
+            else{
+                arquivo<<endl;
+                arquivo<<comando<<" "<<dicionario_temas.get_usuario(ID_usuario)->get_nome();
+                for(int i=0; i<tamanho_vetor; i++){
+                    arquivo<<" "<<dicionario_temas.get_tema(vetor[i])->get_nome();
+                }
+            }
+
             delete[] vetor;
         }
         if(comando == "LC"){
@@ -123,11 +192,21 @@ int main(){
             }//O(tamanho_vetor), mas quick_sort seria O(tv * log(tv)) de qualquer jeito
             quick_sort(vetor, tamanho_vetor);
 
-            cout<<comando<<" "<<dicionario_social.get_usuario(ID_usuario)->get_nome();
-            for(int i=0; i<tamanho_vetor; i++){
-                cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
+            if(!saida_arquivo){
+                cout<<endl;
+                cout<<comando<<" "<<dicionario_social.get_usuario(ID_usuario)->get_nome();
+                for(int i=0; i<tamanho_vetor; i++){
+                    cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
+                }
             }
-            cout<<endl;
+            else{
+                arquivo<<endl;
+                arquivo<<comando<<" "<<dicionario_social.get_usuario(ID_usuario)->get_nome();
+                for(int i=0; i<tamanho_vetor; i++){
+                    arquivo<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
+                }
+            }
+
             delete[] vetor;
         }
         if(comando == "LS"){
@@ -145,11 +224,21 @@ int main(){
             }//O(tamanho_vetor), mas quick_sort seria O(tv * log(tv)) de qualquer jeito
             quick_sort(vetor, tamanho_vetor);
 
-            cout<<comando<<" "<<dicionario_social.get_usuario(ID_usuario)->get_nome();
-            for(int i=0; i<tamanho_vetor; i++){
-                cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
+            if(!saida_arquivo){      
+                cout<<endl;          
+                cout<<comando<<" "<<dicionario_social.get_usuario(ID_usuario)->get_nome();
+                for(int i=0; i<tamanho_vetor; i++){
+                    cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
+                }
             }
-            cout<<endl;
+            else{
+                arquivo<<endl;
+                arquivo<<comando<<" "<<dicionario_social.get_usuario(ID_usuario)->get_nome();
+                for(int i=0; i<tamanho_vetor; i++){
+                    arquivo<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
+                }
+            }
+
             delete[] vetor;
         }
         if(comando == "LA"){
@@ -167,11 +256,21 @@ int main(){
             }//O(tamanho_vetor), mas quick_sort seria O(tv * log(tv)) de qualquer jeito
             quick_sort(vetor, tamanho_vetor);
 
-            cout<<comando<<" "<<dicionario_social.get_usuario(ID_usuario)->get_nome();
-            for(int i=0; i<tamanho_vetor; i++){
-                cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
+            if(!saida_arquivo){
+                cout<<endl;
+                cout<<comando<<" "<<dicionario_social.get_usuario(ID_usuario)->get_nome();
+                for(int i=0; i<tamanho_vetor; i++){
+                    cout<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
+                }
             }
-            cout<<endl;
+            else{
+                arquivo<<endl;
+                arquivo<<comando<<" "<<dicionario_social.get_usuario(ID_usuario)->get_nome();
+                for(int i=0; i<tamanho_vetor; i++){
+                    arquivo<<" "<<dicionario_social.get_usuario(vetor[i])->get_nome();
+                }
+            }
+
             delete[] vetor;
         }
         if(comando == "Q"){
@@ -188,7 +287,13 @@ int main(){
                 cout<<"ERRO: USUARIO DE ID "<<ID_2<<" NAO PODE SER ENCONTRADO"<<endl;
                 continue;
             }
-            cout<<comando<<" "<<usuario_1->get_nome()<<" "<<usuario_2->get_nome()<<" "<<grafo_social.relacao_seguimento_de(ID_1, ID_2)<<endl;
+
+            if(!saida_arquivo){
+                cout<<endl<<comando<<" "<<usuario_1->get_nome()<<" "<<usuario_2->get_nome()<<" "<<grafo_social.relacao_seguimento_de(ID_1, ID_2);
+            }
+            else{
+                arquivo<<endl<<comando<<" "<<usuario_1->get_nome()<<" "<<usuario_2->get_nome()<<" "<<grafo_social.relacao_seguimento_de(ID_1, ID_2);
+            }
         }
         if(comando == "G"){
             comando_digitado_correto = true;
@@ -204,7 +309,13 @@ int main(){
                 cout<<"ERRO: TEMA DE ID "<<ID_tema<<" NAO PODE SER ENCONTRADO"<<endl;
                 continue;
             }
-            cout<<comando<<" "<<usuario->get_nome()<<" "<<tema->get_nome()<<" "<<grafo_temas.interesse_de_em(ID_usuario, 'U', ID_tema, 'T')<<endl;
+
+            if(!saida_arquivo){
+                cout<<endl<<comando<<" "<<usuario->get_nome()<<" "<<tema->get_nome()<<" "<<grafo_temas.interesse_de_em(ID_usuario, 'U', ID_tema, 'T');
+            }
+            else{
+                arquivo<<endl<<comando<<" "<<usuario->get_nome()<<" "<<tema->get_nome()<<" "<<grafo_temas.interesse_de_em(ID_usuario, 'U', ID_tema, 'T');
+            }
         }
         if(comando == "F"){
             comando_digitado_correto = true;
@@ -216,7 +327,12 @@ int main(){
                 continue;
             }
 
-            cout<<comando<<" "<<tema->get_nome()<<" "<<grafo_temas.num_interessados_em(ID_tema)<<endl;
+            if(!saida_arquivo){
+                cout<<endl<<comando<<" "<<tema->get_nome()<<" "<<grafo_temas.num_interessados_em(ID_tema);
+            }
+            else{
+                arquivo<<endl<<comando<<" "<<tema->get_nome()<<" "<<grafo_temas.num_interessados_em(ID_tema);
+            }
         }
         if(comando == "print"){
             comando_digitado_correto = true;
@@ -234,6 +350,8 @@ int main(){
         linha_entrada.str("");
         linha_entrada.clear();
     }
+
+    arquivo.close();
 
     dicionario_temas.delete_temas();
     dicionario_social.delete_usuarios();
