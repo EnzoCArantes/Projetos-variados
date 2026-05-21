@@ -451,7 +451,7 @@ void Grafo::set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bo
 
         if (this->matriz_adjacencia[ident_1][ident_2].relacao == relacao)
         {
-            std::cout << "AVISO: RELACAO ENTRE " << ident_1 << " E " << ident_2 << " JA ERA IGUAL A " << relacao << " - set_relacao" << std::endl;
+            //std::cout << "AVISO: RELACAO ENTRE " << ident_1 << " E " << ident_2 << " JA ERA IGUAL A " << relacao << " - set_relacao" << std::endl;
             return;
         }
         this->matriz_adjacencia[ident_1][ident_2].relacao = relacao;
@@ -479,7 +479,7 @@ void Grafo::set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bo
         {
             if (!relacao)
             { // Entidade esta na lista de raiz, mas nao possui nenhuma entidade em sua lista && Relacao seria setada como falsa
-                std::cout << "AVISO: RELACAO ENTRE " << ident_1 << " E " << ident_2 << " JA ERA IGUAL A " << relacao << " - set_relacao" << std::endl;
+                //std::cout << "AVISO: RELACAO ENTRE " << ident_1 << " E " << ident_2 << " JA ERA IGUAL A " << relacao << " - set_relacao" << std::endl;
                 return;
             } // Primeiro elemento na lista da entidade
             raiz->cabeca = new No_encadeado;
@@ -493,7 +493,7 @@ void Grafo::set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bo
             {
                 if (relacao)
                 {
-                    std::cout << "AVISO: RELACAO ENTRE " << ident_1 << " E " << ident_2 << " JA ERA IGUAL A " << relacao << " - set_relacao" << std::endl;
+                    //std::cout << "AVISO: RELACAO ENTRE " << ident_1 << " E " << ident_2 << " JA ERA IGUAL A " << relacao << " - set_relacao" << std::endl;
                     return;
                 }
                 if (iterador->prev != nullptr)
@@ -517,7 +517,7 @@ void Grafo::set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bo
         {
             if (relacao)
             {
-                std::cout << "AVISO: RELACAO ENTRE " << ident_1 << " E " << ident_2 << " JA ERA IGUAL A " << relacao << " - set_relacao" << std::endl;
+                //std::cout << "AVISO: RELACAO ENTRE " << ident_1 << " E " << ident_2 << " JA ERA IGUAL A " << relacao << " - set_relacao" << std::endl;
                 return;
             }
             if (iterador->prev != nullptr)
@@ -535,7 +535,7 @@ void Grafo::set_relacao(int ident_1, char espec_1, int ident_2, char espec_2, bo
         { // Elemento nao encontrado na lista da entidade
             if (!relacao)
             {
-                std::cout << "AVISO: RELACAO ENTRE " << ident_1 << " E " << ident_2 << " JA ERA IGUAL A " << relacao << " - set_relacao" << std::endl;
+                //std::cout << "AVISO: RELACAO ENTRE " << ident_1 << " E " << ident_2 << " JA ERA IGUAL A " << relacao << " - set_relacao" << std::endl;
                 return;
             }
             iterador->prox = new No_encadeado;
