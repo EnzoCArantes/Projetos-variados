@@ -2,18 +2,21 @@
 #include <fstream>
 #include <random>
 
-#define FATOR_CONSULTA 20
-#define FATOR_ATUALIZACAO 80
+#define FATOR_CONSULTA 50
+#define FATOR_ATUALIZACAO 50
 
-#define NUM_LINHAS 100
-#define NUM_USUARIOS 250
-#define NUM_TEMAS 250
+#define FATOR_SEGUIMENTO 50
+#define FATOR_REMOCAO 50
+
+#define NUM_LINHAS 1000000
+#define NUM_USUARIOS 100
+#define NUM_TEMAS 100
 
 #define REPRESENTACAO_MATRICIAL true
 
 using namespace std;
 int main(){
-    ofstream saida("/home/enzo/Desktop/entrada_entidades_13.txt");
+    ofstream saida("/home/enzo/Desktop/entrada_linhas_9!.txt");
 
     random_device rd;
     std::mt19937 gen(rd());
@@ -25,7 +28,7 @@ int main(){
     std::uniform_int_distribution<> escolha_usuarios(0, NUM_USUARIOS-1);
 
     std::uniform_int_distribution<> escolha_consulta(0, 6);
-    std::uniform_int_distribution<> escolha_atualizacao(0, 1);
+    std::uniform_int_distribution<> escolha_atualizacao(1, FATOR_SEGUIMENTO + FATOR_REMOCAO);
 
     float fator_consulta = (float)FATOR_CONSULTA/(FATOR_CONSULTA + FATOR_ATUALIZACAO), fator_atualizacao = (float)FATOR_ATUALIZACAO/(FATOR_CONSULTA + FATOR_ATUALIZACAO);
 
@@ -62,6 +65,17 @@ int main(){
         saida<<endl;
     }
 
+    // for(int i=0; i<NUM_USUARIOS; i++){
+    //     for(int z=0; z<NUM_USUARIOS; z++){
+    //         if(i == z){
+    //             continue;
+    //         }
+    //         saida<<"S "<<i<<" "<<z<<endl;
+    //     }
+    // }
+
+
+
     for(int i=0; i<NUM_LINHAS; i++){
         int valor_chance = distr(gen);
         if(valor_chance<=FATOR_CONSULTA){
@@ -84,7 +98,7 @@ int main(){
             }
         }
         else{
-            if(escolha_atualizacao(gen)){
+            if(escolha_atualizacao(gen) < FATOR_SEGUIMENTO){
                 int usuario1 = escolha_usuarios(gen), usuario2 = escolha_usuarios(gen);
                 while(usuario1 == usuario2){
                     usuario2 = escolha_usuarios(gen);
