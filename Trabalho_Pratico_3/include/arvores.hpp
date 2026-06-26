@@ -32,6 +32,9 @@ public:
 
     void destruir_arvore(No_arvore* no);
     void limpar_arvore(No_arvore* no);
+    void resetar_raiz();
+
+    void copiar_arvore(Arvore* nova_arvore, No_arvore* atual) const;
     
     Arvore();
     Arvore(bool quantificavel);

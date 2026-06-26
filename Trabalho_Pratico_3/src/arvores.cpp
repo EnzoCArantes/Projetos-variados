@@ -24,13 +24,29 @@ void Arvore::limpar_arvore(No_arvore* no){
         return;
     }
     if(no->no_esq != nullptr){
-        destruir_arvore(no->no_esq);
+        limpar_arvore(no->no_esq);
     }
     if(no->no_dir != nullptr){
-        destruir_arvore(no->no_dir);
+        limpar_arvore(no->no_dir);
     }
     delete no;
     return;
+}
+void Arvore::resetar_raiz(){
+    raiz = nullptr;
+}
+
+void Arvore::copiar_arvore(Arvore* nova_arvore, No_arvore* atual) const{
+    if(nova_arvore == nullptr){
+        std::cout<<"ERRO: NOVA ARVORE PARA SER COPIADA NULA - Arvore::copiar_arvore"<<std::endl;
+        return;
+    }
+    if(atual == nullptr){
+        return;
+    }
+    nova_arvore->inserir_no(atual->id, atual->entidade, nullptr, nullptr, nova_arvore->get_raiz());
+    copiar_arvore(nova_arvore, atual->no_esq);
+    copiar_arvore(nova_arvore, atual->no_dir);
 }
 
 void Arvore::calcular_balanceamento(No_arvore* atual){
@@ -516,7 +532,7 @@ void Arvore::print_arvore(No_arvore* atual, int& posicao) const{
 
 void Arvore::interseccao_arvores(const Arvore* arvore2, No_arvore* avo, No_arvore* pai, No_arvore* atual){
     if(arvore2 == nullptr){
-        std::cout<<"AVISO: TENTATIVA DE COMPARASSAO COM ARVORE NULA - Arvore::interseccao_arvores"<<std::endl;
+        //std::cout<<"AVISO: TENTATIVA DE COMPARASSAO COM ARVORE NULA - Arvore::interseccao_arvores"<<std::endl;
         limpar_arvore(raiz);
         return;
     }
@@ -572,10 +588,10 @@ void Super_Arvore::limpar_arvore(No_Super_Arvore* no){
         return;
     }
     if(no->no_esq != nullptr){
-        destruir_arvore(no->no_esq);
+        limpar_arvore(no->no_esq);
     }
     if(no->no_dir != nullptr){
-        destruir_arvore(no->no_dir);
+        limpar_arvore(no->no_dir);
     }
     delete no;
     return;
@@ -627,7 +643,7 @@ void Super_Arvore::calcular_altura(No_Super_Arvore* atual){
 Super_Arvore::Super_Arvore():raiz(nullptr), especializacao('i'){};
 Super_Arvore::Super_Arvore(char especializacao):raiz(nullptr), especializacao(especializacao){};
 Super_Arvore::~Super_Arvore(){
-    limpar_arvore(raiz);
+    //limpar_arvore(raiz);
 }
 
 
@@ -890,7 +906,7 @@ Arvore* Super_Arvore::buscar_arvore(No_Super_Arvore* no_buscado, No_Super_Arvore
         if(no_buscado_i->id < atual_i->id){
             return buscar_arvore(no_buscado, atual->no_esq);
         }
-        else if(no_buscado_i->id < atual_i->id){
+        else if(no_buscado_i->id > atual_i->id){
             return buscar_arvore(no_buscado, atual->no_dir);
         }
         else{
@@ -899,13 +915,13 @@ Arvore* Super_Arvore::buscar_arvore(No_Super_Arvore* no_buscado, No_Super_Arvore
         }
     }
     else if(no_buscado->espec == 's'){
-        No_Super_Arvore_String* no_buscado_i = (No_Super_Arvore_String*)no_buscado;
-        No_Super_Arvore_String* atual_i = (No_Super_Arvore_String*)atual;
+        No_Super_Arvore_String* no_buscado_s = (No_Super_Arvore_String*)no_buscado;
+        No_Super_Arvore_String* atual_s = (No_Super_Arvore_String*)atual;
 
-        if(no_buscado_i->id < atual_i->id){
+        if(no_buscado_s->id < atual_s->id){
             return buscar_arvore(no_buscado, atual->no_esq);
         }
-        else if(no_buscado_i->id < atual_i->id){
+        else if(no_buscado_s->id > atual_s->id){
             return buscar_arvore(no_buscado, atual->no_dir);
         }
         else{
