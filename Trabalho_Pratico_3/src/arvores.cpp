@@ -255,10 +255,10 @@ void Arvore::remover_no(int identificador, No_arvore* avo, No_arvore* pai, No_ar
         if(atual->no_dir == nullptr){
             if(pai != nullptr){
                 if(pai->no_dir == atual){
-                    pai->no_dir == atual->no_esq;
+                    pai->no_dir = atual->no_esq;
                 }
                 else if(pai->no_esq == atual){
-                    pai->no_esq == atual->no_esq;
+                    pai->no_esq = atual->no_esq;
                 }
                 else{
                     std::cout<<"ERRO: ATUAL NÃO É FILHO DO PAI - Arvore::remover_no"<<std::endl;
@@ -456,7 +456,7 @@ void Arvore::rotacionar_dir(No_arvore* pai, No_arvore* atual){
 Entidade* Arvore::buscar_entidade(int identificador, No_arvore* atual) const{
     if(identificador < 0){
         std::cout<<"ERRO: IDENTIFICADOR < 0 - Arvore::buscar_entidade"<<std::endl;
-        return;
+        return nullptr;
     }
     if(atual == nullptr){
         return nullptr;
@@ -476,7 +476,7 @@ Entidade* Arvore::buscar_entidade(int identificador, No_arvore* atual) const{
 No_arvore* Arvore::buscar_no(int identificador, No_arvore* atual) const{
     if(identificador < 0){
         std::cout<<"ERRO: IDENTIFICADOR < 0 - Arvore::buscar_no"<<std::endl;
-        return;
+        return nullptr;
     }
     if(atual == nullptr){
         return nullptr;
@@ -861,7 +861,7 @@ Arvore* Super_Arvore::buscar_arvore(int identificador, No_Super_Arvore* atual) c
 Arvore* Super_Arvore::buscar_arvore(std::string identificador, No_Super_Arvore* atual) const{
     if(especializacao != 's'){
         std::cout<<"ERRO: TENTATIVA DE BUSCA DE IDENTIFICADOR NÃO STRING EM SUPER ARVORE ESPECIALIZADA EM STRING - Super_Arvore::buscar_arvore"<<std::endl;
-        return;
+        return nullptr;
     }
     if(atual == nullptr){
         return nullptr;
@@ -873,7 +873,7 @@ Arvore* Super_Arvore::buscar_arvore(std::string identificador, No_Super_Arvore* 
 Arvore* Super_Arvore::buscar_arvore(No_Super_Arvore* no_buscado, No_Super_Arvore* atual) const{
     if(no_buscado == nullptr){
         std::cout<<"ERRO: NO_BUSCADO = nullptr - Super_Arvore::buscar_arvore"<<std::endl;
-        return;
+        return nullptr;
     }
 
     if(atual == nullptr){
