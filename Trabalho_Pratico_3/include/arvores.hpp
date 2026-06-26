@@ -60,6 +60,8 @@ public:
     No_Super_Arvore* no_esq,* no_dir;
     int altura, balanc;
     Arvore* arvore;
+    
+    char espec;
 
     virtual bool operator>(const No_Super_Arvore* no2) const = 0;
     virtual bool operator<(const No_Super_Arvore* no2) const = 0;

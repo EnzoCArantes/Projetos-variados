@@ -536,22 +536,22 @@ void Arvore::interseccao_arvores(const Arvore* arvore2, No_arvore* avo, No_arvor
 FIM DA ARVORE PADRAO
 ===============================================================*/
 
-No_Super_Arvore::No_Super_Arvore():no_esq(nullptr), no_dir(nullptr), altura(0), balanc(0), arvore(nullptr){};
+No_Super_Arvore::No_Super_Arvore():no_esq(nullptr), no_dir(nullptr), altura(0), balanc(0), arvore(nullptr), espec('N'){};
 
 No_Super_Arvore_String::No_Super_Arvore_String():No_Super_Arvore(), id("INDEFINIDO"){};
 bool No_Super_Arvore_String::operator>(const No_Super_Arvore* no2) const{
-    return (this->id > ((No_Super_Arvore_String*)no2)->id);
+    return ((this->id) > (((No_Super_Arvore_String*)no2)->id));
 }
 bool No_Super_Arvore_String::operator<(const No_Super_Arvore* no2) const{
-    return (this->id < ((No_Super_Arvore_String*)no2)->id);
+    return ((this->id) < (((No_Super_Arvore_String*)no2)->id));
 }
 
 No_Super_Arvore_Int::No_Super_Arvore_Int():No_Super_Arvore(), id(-1){};
 bool No_Super_Arvore_Int::operator>(const No_Super_Arvore* no2) const{
-    return (this->id > ((No_Super_Arvore_Int*)no2)->id);
+    return ((this->id) > (((No_Super_Arvore_Int*)no2)->id));
 }
 bool No_Super_Arvore_Int::operator<(const No_Super_Arvore* no2) const{
-    return (this->id < ((No_Super_Arvore_Int*)no2)->id);
+    return ((this->id) < (((No_Super_Arvore_Int*)no2)->id));
 }
 
 void Super_Arvore::destruir_arvore(No_Super_Arvore* no){
@@ -651,6 +651,7 @@ void Super_Arvore::inserir_no(int identificador, Arvore* arvore,  No_Super_Arvor
     No_Super_Arvore_Int* novo_no = new No_Super_Arvore_Int;
     novo_no->id = identificador;
     novo_no->arvore = arvore;
+    novo_no->espec = 'i';
     inserir_no(novo_no, avo, pai, atual);
 }
 void Super_Arvore::inserir_no(std::string identificador, Arvore* arvore,  No_Super_Arvore* avo, No_Super_Arvore* pai, No_Super_Arvore* atual){
@@ -665,6 +666,7 @@ void Super_Arvore::inserir_no(std::string identificador, Arvore* arvore,  No_Sup
     No_Super_Arvore_String* novo_no = new No_Super_Arvore_String;
     novo_no->id = identificador;
     novo_no->arvore = arvore;
+    novo_no->espec = 's';
     inserir_no(novo_no, avo, pai, atual);
 }
 void Super_Arvore::inserir_no(No_Super_Arvore* novo_no, No_Super_Arvore* avo, No_Super_Arvore* pai, No_Super_Arvore* atual){
@@ -856,6 +858,7 @@ Arvore* Super_Arvore::buscar_arvore(int identificador, No_Super_Arvore* atual) c
     }
     No_Super_Arvore_Int* no_buscado = new No_Super_Arvore_Int;
     no_buscado->id = identificador;
+    no_buscado->espec = 'i';
     return buscar_arvore(no_buscado, atual);
 }
 Arvore* Super_Arvore::buscar_arvore(std::string identificador, No_Super_Arvore* atual) const{
@@ -868,6 +871,7 @@ Arvore* Super_Arvore::buscar_arvore(std::string identificador, No_Super_Arvore* 
     }
     No_Super_Arvore_String* no_buscado = new No_Super_Arvore_String;
     no_buscado->id = identificador;
+    no_buscado->espec = 's';
     return buscar_arvore(no_buscado, atual);
 }
 Arvore* Super_Arvore::buscar_arvore(No_Super_Arvore* no_buscado, No_Super_Arvore* atual) const{
@@ -875,18 +879,40 @@ Arvore* Super_Arvore::buscar_arvore(No_Super_Arvore* no_buscado, No_Super_Arvore
         std::cout<<"ERRO: NO_BUSCADO = nullptr - Super_Arvore::buscar_arvore"<<std::endl;
         return nullptr;
     }
-
     if(atual == nullptr){
         return nullptr;
     }
-    
-    if(no_buscado < atual){
-        return buscar_arvore(no_buscado, atual->no_esq);
+
+    if(no_buscado->espec == 'i'){
+        No_Super_Arvore_Int* no_buscado_i = (No_Super_Arvore_Int*)no_buscado;
+        No_Super_Arvore_Int* atual_i = (No_Super_Arvore_Int*)atual;
+
+        if(no_buscado_i->id < atual_i->id){
+            return buscar_arvore(no_buscado, atual->no_esq);
+        }
+        else if(no_buscado_i->id < atual_i->id){
+            return buscar_arvore(no_buscado, atual->no_dir);
+        }
+        else{
+            return atual->arvore;
+        }
     }
-    else if(no_buscado > atual){
-        return buscar_arvore(no_buscado, atual->no_dir);
+    else if(no_buscado->espec == 's'){
+        No_Super_Arvore_String* no_buscado_i = (No_Super_Arvore_String*)no_buscado;
+        No_Super_Arvore_String* atual_i = (No_Super_Arvore_String*)atual;
+
+        if(no_buscado_i->id < atual_i->id){
+            return buscar_arvore(no_buscado, atual->no_esq);
+        }
+        else if(no_buscado_i->id < atual_i->id){
+            return buscar_arvore(no_buscado, atual->no_dir);
+        }
+        else{
+            return atual->arvore;
+        }
     }
     else{
-        return atual->arvore;
+        std::cout<<"ERRO: NO BUSCADO NAO FOI INICIALIZADO CORRETAMENTE, ESPEC = N - Super_Arvore::buscar_arvore"<<std::endl;
+        return nullptr;
     }
 };
