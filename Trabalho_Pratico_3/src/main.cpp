@@ -318,6 +318,12 @@ int main(){
                 else if(atributo == "nome"){
                     entrada>>string_valor_atributo;
                     Arvore* arvore_nova = nome_usuario->buscar_arvore(string_valor_atributo, nome_usuario->get_raiz());
+                    if(arvore_nova == nullptr){//USUARIO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         (*resultado_busca) = (*arvore_nova);
@@ -332,6 +338,12 @@ int main(){
                 else if(atributo == "idade"){
                     entrada>>int_valor_atributo;
                     Arvore* arvore_nova = idade_u->buscar_arvore(int_valor_atributo, idade_u->get_raiz());
+                    if(arvore_nova == nullptr){//USUARIO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         (*resultado_busca) = (*arvore_nova);
@@ -346,6 +358,12 @@ int main(){
                 else if(atributo == "cidade"){
                     entrada>>string_valor_atributo;
                     Arvore* arvore_nova = cidade_u->buscar_arvore(string_valor_atributo, cidade_u->get_raiz());
+                    if(arvore_nova == nullptr){//USUARIO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         (*resultado_busca) = (*arvore_nova);
@@ -360,6 +378,12 @@ int main(){
                 else if(atributo == "estado"){
                     entrada>>string_valor_atributo;
                     Arvore* arvore_nova = estado_u->buscar_arvore(string_valor_atributo, estado_u->get_raiz());
+                    if(arvore_nova == nullptr){//USUARIO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         (*resultado_busca) = (*arvore_nova);
@@ -374,6 +398,12 @@ int main(){
                 else if(atributo == "nacionalidade"){
                     entrada>>string_valor_atributo;
                     Arvore* arvore_nova = nacionalidade_u->buscar_arvore(string_valor_atributo, nacionalidade_u->get_raiz());
+                    if(arvore_nova == nullptr){//USUARIO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         (*resultado_busca) = (*arvore_nova);
@@ -437,6 +467,12 @@ int main(){
                 else if(atributo == "nome"){
                     entrada>>string_valor_atributo;
                     Arvore* arvore_nova = nome_produto->buscar_arvore(string_valor_atributo, nome_produto->get_raiz());
+                    if(arvore_nova == nullptr){//PRODUTO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         (*resultado_busca) = (*arvore_nova);
@@ -451,6 +487,12 @@ int main(){
                 else if(atributo == "categoria"){
                     entrada>>string_valor_atributo;
                     Arvore* arvore_nova = categoria_p->buscar_arvore(string_valor_atributo, categoria_p->get_raiz());
+                    if(arvore_nova == nullptr){//PRODUTO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         (*resultado_busca) = (*arvore_nova);
@@ -465,6 +507,12 @@ int main(){
                 else if(atributo == "marca"){
                     entrada>>string_valor_atributo;
                     Arvore* arvore_nova = marca_p->buscar_arvore(string_valor_atributo, marca_p->get_raiz());
+                    if(arvore_nova == nullptr){//PRODUTO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         (*resultado_busca) = (*arvore_nova);
@@ -479,6 +527,12 @@ int main(){
                 else if(atributo == "condicao"){
                     entrada>>string_valor_atributo;
                     Arvore* arvore_nova = condicao_p->buscar_arvore(string_valor_atributo, condicao_p->get_raiz());
+                    if(arvore_nova == nullptr){//PRODUTO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         (*resultado_busca) = (*arvore_nova);
@@ -542,6 +596,12 @@ int main(){
                 else if(atributo == "timestamp"){
                     entrada>>int_valor_atributo;
                     Arvore* arvore_nova = timestamp_compra->buscar_arvore(int_valor_atributo, timestamp_compra->get_raiz());
+                    if(arvore_nova == nullptr){//COMPRA COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         (*resultado_busca) = (*arvore_nova);
@@ -556,6 +616,12 @@ int main(){
                 else if(atributo == "id_usuario"){
                     entrada>>int_valor_atributo;
                     Arvore* arvore_nova = id_usuar_compra->buscar_arvore(int_valor_atributo, id_usuar_compra->get_raiz());
+                    if(arvore_nova == nullptr){//COMPRA COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         (*resultado_busca) = (*arvore_nova);
@@ -570,6 +636,12 @@ int main(){
                 else if(atributo == "id_produto"){
                     entrada>>int_valor_atributo;
                     Arvore* arvore_nova = id_prod_comprado->buscar_arvore(int_valor_atributo, id_prod_comprado->get_raiz());
+                    if(arvore_nova == nullptr){//COMPRA COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         (*resultado_busca) = (*arvore_nova);
@@ -633,6 +705,12 @@ int main(){
                 else if(atributo == "timestamp"){
                     entrada>>int_valor_atributo;
                     Arvore* arvore_nova = timestamp_reposicao->buscar_arvore(int_valor_atributo, timestamp_reposicao->get_raiz());
+                    if(arvore_nova == nullptr){//REPOSICAO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         (*resultado_busca) = (*arvore_nova);
@@ -647,6 +725,12 @@ int main(){
                 else if(atributo == "id_produto"){
                     entrada>>int_valor_atributo;
                     Arvore* arvore_nova = id_prod_restocados->buscar_arvore(int_valor_atributo, id_prod_restocados->get_raiz());
+                    if(arvore_nova == nullptr){//REPOSICAO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         (*resultado_busca) = (*arvore_nova);
