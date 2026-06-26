@@ -23,6 +23,10 @@ int Produto::get_estoque() const{
     return estoque;
 }
 
+void Produto::mudar_estoque(int mudanca){
+    estoque += mudanca;
+}
+
 void Produto::print_dados(const int& posicao, bool recursao) const{
     if(recursao){//LP
         std::cout<<"LP resultado_"<<posicao<<" produto "<<this->get_id()<<" "<<nome<<" "<<preco<<" "<<estoque<<" "<<categoria<<" "<<marca<<" "<<condicao<<std::endl;

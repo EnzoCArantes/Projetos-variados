@@ -17,8 +17,11 @@ public:
     std::string get_categoria() const;
     std::string get_marca() const;
     std::string get_condicao() const;
+
     float get_preco() const;
     int get_estoque() const;
+    
+    void mudar_estoque(int mudanca);
 
     virtual void print_dados(const int& posicao, bool recursao) const override;
 };
