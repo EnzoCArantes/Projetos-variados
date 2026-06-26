@@ -1,6 +1,8 @@
 #ifndef ARVORES_HPP
 #define ARVORES_HPP
 
+#include <iostream>
+
 class Entidade;
 
 class No_arvore{
