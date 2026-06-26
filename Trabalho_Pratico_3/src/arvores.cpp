@@ -586,6 +586,10 @@ No_Super_Arvore* Super_Arvore::get_raiz() const{
 }
 
 void Super_Arvore::inserir_no(int identificador, Arvore* arvore,  No_Super_Arvore* avo, No_Super_Arvore* pai, No_Super_Arvore* atual){
+    if(especializacao != 'i'){
+        std::cout<<"ERRO: TENTATIVA DE INSERCAO DE IDENTIFICADOR NÃO INT EM SUPER ARVORE ESPECIALIZADA EM INT - Super_Arvore::inserir_no"<<std::endl;
+        return;
+    }
     if(identificador < 0){
         std::cout<<"ERRO: IDENTIFICADOR < 0 - Super_Arvore::inserir_no"<<std::endl;
     }
@@ -599,6 +603,10 @@ void Super_Arvore::inserir_no(int identificador, Arvore* arvore,  No_Super_Arvor
     inserir_no(novo_no, avo, pai, atual);
 }
 void Super_Arvore::inserir_no(std::string identificador, Arvore* arvore,  No_Super_Arvore* avo, No_Super_Arvore* pai, No_Super_Arvore* atual){
+    if(especializacao != 's'){
+        std::cout<<"ERRO: TENTATIVA DE INSERCAO DE IDENTIFICADOR NÃO STRING EM SUPER ARVORE ESPECIALIZADA EM STRING - Super_Arvore::inserir_no"<<std::endl;
+        return;
+    }
     if(arvore == nullptr){
         std::cout<<"ERRO: ARVORE = nullptr - Super_Arvore::inserir_no"<<std::endl;
         return;
@@ -784,6 +792,10 @@ void Super_Arvore::rotacionar_dir(No_Super_Arvore* pai, No_Super_Arvore* atual){
 
 
 Arvore* Super_Arvore::buscar_arvore(int identificador, No_Super_Arvore* atual) const{
+    if(especializacao != 'i'){
+        std::cout<<"ERRO: TENTATIVA DE BUSCA DE IDENTIFICADOR NÃO INT EM SUPER ARVORE ESPECIALIZADA EM INT - Super_Arvore::buscar_arvore"<<std::endl;
+        return nullptr;
+    }
     if(identificador < 0){
         std::cout<<"ERRO: IDENTIFICADOR < 0 - Super_Arvore::buscar_arvore"<<std::endl;
         return nullptr;
@@ -796,6 +808,10 @@ Arvore* Super_Arvore::buscar_arvore(int identificador, No_Super_Arvore* atual) c
     return buscar_arvore(no_buscado, atual);
 }
 Arvore* Super_Arvore::buscar_arvore(std::string identificador, No_Super_Arvore* atual) const{
+    if(especializacao != 's'){
+        std::cout<<"ERRO: TENTATIVA DE BUSCA DE IDENTIFICADOR NÃO STRING EM SUPER ARVORE ESPECIALIZADA EM STRING - Super_Arvore::buscar_arvore"<<std::endl;
+        return;
+    }
     if(atual == nullptr){
         return nullptr;
     }
