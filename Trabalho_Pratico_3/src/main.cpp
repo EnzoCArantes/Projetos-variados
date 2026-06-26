@@ -385,6 +385,10 @@ int main(){
                         break;
                     }
                 }
+                else{
+                    cout<<"ERRO: ENTRADA INVALIDA PARA PARAMETRO DE BUSCA : "<<atributo<<" - main"<<endl;
+                    break;
+                }
             }
             if(resultado_busca == nullptr){
                 cout<<"ERRO: RESULTADO DE BUSCA DE USUARIO SEQUER FOI INCIALIZADO - main"<<endl;
@@ -399,12 +403,270 @@ int main(){
         }
         if(comando == "LP"){
             entrada_valida = true;
+            string atributo;
+            int int_valor_atributo;
+            string string_valor_atributo;
+            Arvore* resultado_busca = nullptr;
+            while(entrada>>atributo){
+                if(atributo == "id"){
+                    entrada>>int_valor_atributo;
+                    Produto* produto = (Produto*)id_produto->buscar_entidade(int_valor_atributo, id_produto->get_raiz());
+                    if(produto == nullptr){//PRODUTO NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
+                    if(resultado_busca == nullptr){//PRODUTO EXISTE MAS RESULTADO NAO INCIALIZADO
+                        resultado_busca = new Arvore(false);
+                        resultado_busca->inserir_no(int_valor_atributo, produto, nullptr, nullptr, resultado_busca->get_raiz());
+                    }
+                    else{
+                        if(resultado_busca->buscar_entidade(int_valor_atributo, resultado_busca->get_raiz()) == nullptr){//PRODUTO EXISTE E NAO ESTA NO RESULTADO
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            break;
+                        }
+                        else{//PRODUTO EXISTE E ESTA NO RESULTADO
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->inserir_no(int_valor_atributo, produto, nullptr, nullptr, resultado_busca->get_raiz());
+                        }
+                    }
+                }
+                else if(atributo == "nome"){
+                    entrada>>string_valor_atributo;
+                    Arvore* arvore_nova = nome_produto->buscar_arvore(string_valor_atributo, nome_produto->get_raiz());
+                    if(resultado_busca == nullptr){
+                        resultado_busca = new Arvore(false);
+                        (*resultado_busca) = (*arvore_nova);
+                    }
+                    else{
+                        resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
+                    }
+                    if(resultado_busca->get_raiz() == nullptr){
+                        break;
+                    }
+                }
+                else if(atributo == "categoria"){
+                    entrada>>string_valor_atributo;
+                    Arvore* arvore_nova = categoria_p->buscar_arvore(string_valor_atributo, categoria_p->get_raiz());
+                    if(resultado_busca == nullptr){
+                        resultado_busca = new Arvore(false);
+                        (*resultado_busca) = (*arvore_nova);
+                    }
+                    else{
+                        resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
+                    }
+                    if(resultado_busca->get_raiz() == nullptr){
+                        break;
+                    }
+                }
+                else if(atributo == "marca"){
+                    entrada>>string_valor_atributo;
+                    Arvore* arvore_nova = marca_p->buscar_arvore(string_valor_atributo, marca_p->get_raiz());
+                    if(resultado_busca == nullptr){
+                        resultado_busca = new Arvore(false);
+                        (*resultado_busca) = (*arvore_nova);
+                    }
+                    else{
+                        resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
+                    }
+                    if(resultado_busca->get_raiz() == nullptr){
+                        break;
+                    }
+                }
+                else if(atributo == "condicao"){
+                    entrada>>string_valor_atributo;
+                    Arvore* arvore_nova = condicao_p->buscar_arvore(string_valor_atributo, condicao_p->get_raiz());
+                    if(resultado_busca == nullptr){
+                        resultado_busca = new Arvore(false);
+                        (*resultado_busca) = (*arvore_nova);
+                    }
+                    else{
+                        resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
+                    }
+                    if(resultado_busca->get_raiz() == nullptr){
+                        break;
+                    }
+                }
+                else{
+                    cout<<"ERRO: ENTRADA INVALIDA PARA PARAMETRO DE BUSCA : "<<atributo<<" - main"<<endl;
+                    break;
+                }
+            }
+            if(resultado_busca == nullptr){
+                cout<<"ERRO: RESULTADO DE BUSCA DE USUARIO SEQUER FOI INCIALIZADO - main"<<endl;
+                continue;
+            }
+            if(resultado_busca->get_raiz() == nullptr){
+                cout<<"LP VAZIO"<<endl;
+                continue;
+            }
+            int posicao = 0;
+            resultado_busca->print_arvore(resultado_busca->get_raiz(), posicao);
         }
         if(comando == "LC"){
             entrada_valida = true;
+            string atributo;
+            int int_valor_atributo;
+            string string_valor_atributo;
+            Arvore* resultado_busca = nullptr;
+            while(entrada>>atributo){
+                if(atributo == "id"){
+                    entrada>>int_valor_atributo;
+                    Compra* compra = (Compra*)id_compra->buscar_entidade(int_valor_atributo, id_compra->get_raiz());
+                    if(compra == nullptr){//COMPRA NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
+                    if(resultado_busca == nullptr){//PRODUTO EXISTE MAS RESULTADO NAO INCIALIZADO
+                        resultado_busca = new Arvore(false);
+                        resultado_busca->inserir_no(int_valor_atributo, compra, nullptr, nullptr, resultado_busca->get_raiz());
+                    }
+                    else{
+                        if(resultado_busca->buscar_entidade(int_valor_atributo, resultado_busca->get_raiz()) == nullptr){//PRODUTO EXISTE E NAO ESTA NO RESULTADO
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            break;
+                        }
+                        else{//PRODUTO EXISTE E ESTA NO RESULTADO
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->inserir_no(int_valor_atributo, compra, nullptr, nullptr, resultado_busca->get_raiz());
+                        }
+                    }
+                }
+                else if(atributo == "timestamp"){
+                    entrada>>int_valor_atributo;
+                    Arvore* arvore_nova = timestamp_compra->buscar_arvore(int_valor_atributo, timestamp_compra->get_raiz());
+                    if(resultado_busca == nullptr){
+                        resultado_busca = new Arvore(false);
+                        (*resultado_busca) = (*arvore_nova);
+                    }
+                    else{
+                        resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
+                    }
+                    if(resultado_busca->get_raiz() == nullptr){
+                        break;
+                    }
+                }
+                else if(atributo == "id_usuario"){
+                    entrada>>int_valor_atributo;
+                    Arvore* arvore_nova = id_usuar_compra->buscar_arvore(int_valor_atributo, id_usuar_compra->get_raiz());
+                    if(resultado_busca == nullptr){
+                        resultado_busca = new Arvore(false);
+                        (*resultado_busca) = (*arvore_nova);
+                    }
+                    else{
+                        resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
+                    }
+                    if(resultado_busca->get_raiz() == nullptr){
+                        break;
+                    }
+                }
+                else if(atributo == "id_produto"){
+                    entrada>>int_valor_atributo;
+                    Arvore* arvore_nova = id_prod_comprado->buscar_arvore(int_valor_atributo, id_prod_comprado->get_raiz());
+                    if(resultado_busca == nullptr){
+                        resultado_busca = new Arvore(false);
+                        (*resultado_busca) = (*arvore_nova);
+                    }
+                    else{
+                        resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
+                    }
+                    if(resultado_busca->get_raiz() == nullptr){
+                        break;
+                    }
+                }
+                else{
+                    cout<<"ERRO: ENTRADA INVALIDA PARA PARAMETRO DE BUSCA : "<<atributo<<" - main"<<endl;
+                    break;
+                }
+            }
+            if(resultado_busca == nullptr){
+                cout<<"ERRO: RESULTADO DE BUSCA DE USUARIO SEQUER FOI INCIALIZADO - main"<<endl;
+                continue;
+            }
+            if(resultado_busca->get_raiz() == nullptr){
+                cout<<"LC VAZIO"<<endl;
+                continue;
+            }
+            int posicao = 0;
+            resultado_busca->print_arvore(resultado_busca->get_raiz(), posicao);
         }
         if(comando == "LR"){
             entrada_valida = true;
+            string atributo;
+            int int_valor_atributo;
+            string string_valor_atributo;
+            Arvore* resultado_busca = nullptr;
+            while(entrada>>atributo){
+                if(atributo == "id"){
+                    entrada>>int_valor_atributo;
+                    Reposicao* reposicao = (Reposicao*)id_reposicao->buscar_entidade(int_valor_atributo, id_reposicao->get_raiz());
+                    if(reposicao == nullptr){//COMPRA NEM SEQUER EXISTE NO SISTEMA
+                        if(resultado_busca != nullptr){
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                        }
+                        break;
+                    }
+                    if(resultado_busca == nullptr){//PRODUTO EXISTE MAS RESULTADO NAO INCIALIZADO
+                        resultado_busca = new Arvore(false);
+                        resultado_busca->inserir_no(int_valor_atributo, reposicao, nullptr, nullptr, resultado_busca->get_raiz());
+                    }
+                    else{
+                        if(resultado_busca->buscar_entidade(int_valor_atributo, resultado_busca->get_raiz()) == nullptr){//PRODUTO EXISTE E NAO ESTA NO RESULTADO
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            break;
+                        }
+                        else{//PRODUTO EXISTE E ESTA NO RESULTADO
+                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->inserir_no(int_valor_atributo, reposicao, nullptr, nullptr, resultado_busca->get_raiz());
+                        }
+                    }
+                }
+                else if(atributo == "timestamp"){
+                    entrada>>int_valor_atributo;
+                    Arvore* arvore_nova = timestamp_reposicao->buscar_arvore(int_valor_atributo, timestamp_reposicao->get_raiz());
+                    if(resultado_busca == nullptr){
+                        resultado_busca = new Arvore(false);
+                        (*resultado_busca) = (*arvore_nova);
+                    }
+                    else{
+                        resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
+                    }
+                    if(resultado_busca->get_raiz() == nullptr){
+                        break;
+                    }
+                }
+                else if(atributo == "id_produto"){
+                    entrada>>int_valor_atributo;
+                    Arvore* arvore_nova = id_prod_restocados->buscar_arvore(int_valor_atributo, id_prod_restocados->get_raiz());
+                    if(resultado_busca == nullptr){
+                        resultado_busca = new Arvore(false);
+                        (*resultado_busca) = (*arvore_nova);
+                    }
+                    else{
+                        resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
+                    }
+                    if(resultado_busca->get_raiz() == nullptr){
+                        break;
+                    }
+                }
+                else{
+                    cout<<"ERRO: ENTRADA INVALIDA PARA PARAMETRO DE BUSCA : "<<atributo<<" - main"<<endl;
+                    break;
+                }
+            }
+            if(resultado_busca == nullptr){
+                cout<<"ERRO: RESULTADO DE BUSCA DE USUARIO SEQUER FOI INCIALIZADO - main"<<endl;
+                continue;
+            }
+            if(resultado_busca->get_raiz() == nullptr){
+                cout<<"LR VAZIO"<<endl;
+                continue;
+            }
+            int posicao = 0;
+            resultado_busca->print_arvore(resultado_busca->get_raiz(), posicao);
         }
         if(!entrada_valida){
             cout<<"ERRO: ENTRADA INVALIDA: "<<comando<<" - Main"<<endl;
