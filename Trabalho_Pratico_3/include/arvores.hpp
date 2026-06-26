@@ -1,8 +1,6 @@
 #ifndef ARVORES_HPP
 #define ARVORES_HPP
 
-#include "auxiliar.hpp"
-
 class Entidade;
 
 class No_arvore{
