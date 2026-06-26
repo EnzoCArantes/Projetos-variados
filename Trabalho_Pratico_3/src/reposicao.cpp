@@ -15,6 +15,7 @@ void Reposicao::print_dados(const int& posicao, bool recursao) const{
         Arvore* arvore = this->get_arvore();
         if(arvore != nullptr){
             arvore->print_arvore(arvore->get_raiz(), nova_posicao);
+            std::cout<<std::endl;
         }
     }
 }
