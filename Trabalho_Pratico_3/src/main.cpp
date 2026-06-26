@@ -400,6 +400,8 @@ int main(){
             }
             int posicao = 0;
             resultado_busca->print_arvore(resultado_busca->get_raiz(), posicao);
+
+            delete resultado_busca;
         }
         if(comando == "LP"){
             entrada_valida = true;
@@ -503,6 +505,8 @@ int main(){
             }
             int posicao = 0;
             resultado_busca->print_arvore(resultado_busca->get_raiz(), posicao);
+
+            delete resultado_busca;
         }
         if(comando == "LC"){
             entrada_valida = true;
@@ -592,6 +596,8 @@ int main(){
             }
             int posicao = 0;
             resultado_busca->print_arvore(resultado_busca->get_raiz(), posicao);
+
+            delete resultado_busca;
         }
         if(comando == "LR"){
             entrada_valida = true;
@@ -667,6 +673,8 @@ int main(){
             }
             int posicao = 0;
             resultado_busca->print_arvore(resultado_busca->get_raiz(), posicao);
+
+            delete resultado_busca;
         }
         if(!entrada_valida){
             cout<<"ERRO: ENTRADA INVALIDA: "<<comando<<" - Main"<<endl;
