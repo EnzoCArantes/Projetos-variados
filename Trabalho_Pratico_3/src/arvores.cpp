@@ -129,7 +129,6 @@ No_arvore* Arvore::get_sucessor(No_arvore* avo, No_arvore* pai, No_arvore* atual
 Arvore::Arvore(): raiz(nullptr), arvore_quantificavel(false){};
 Arvore::Arvore(bool quantificavel): raiz(nullptr), arvore_quantificavel(quantificavel){};
 Arvore::~Arvore(){
-    limpar_arvore(raiz);
 }
 
 No_arvore* Arvore::get_raiz() const{
@@ -880,6 +879,7 @@ Arvore* Super_Arvore::buscar_arvore(No_Super_Arvore* no_buscado, No_Super_Arvore
         return nullptr;
     }
     if(atual == nullptr){
+        delete no_buscado; //TALVEZ DE BASTANTE ERRADO !!!!!!!!!!!!!!!!!!!!!!!
         return nullptr;
     }
 
@@ -894,6 +894,7 @@ Arvore* Super_Arvore::buscar_arvore(No_Super_Arvore* no_buscado, No_Super_Arvore
             return buscar_arvore(no_buscado, atual->no_dir);
         }
         else{
+            delete no_buscado;
             return atual->arvore;
         }
     }
@@ -908,6 +909,7 @@ Arvore* Super_Arvore::buscar_arvore(No_Super_Arvore* no_buscado, No_Super_Arvore
             return buscar_arvore(no_buscado, atual->no_dir);
         }
         else{
+            delete no_buscado;
             return atual->arvore;
         }
     }
