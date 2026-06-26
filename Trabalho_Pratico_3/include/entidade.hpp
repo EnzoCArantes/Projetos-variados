@@ -13,8 +13,11 @@ public:
 
     Arvore* get_arvore() const;
     int get_id() const;
+
+    void inserir_entidade(Entidade* entidade);
+    void atualizar_no(int identificador, int quantidade);
     
-    virtual void print_dados(const int& posicao) const;
+    virtual void print_dados(const int& posicao, bool recursao) const = 0;
 };
 
 #endif
