@@ -313,6 +313,40 @@ void Arvore::remover_no(int identificador, No_arvore* avo, No_arvore* pai, No_ar
     }
 };
 
+void Arvore::atualizar_no(int identificador, int quantidade){
+    if(!arvore_quantificavel){
+        std::cout<<"ERRO: TENTATIVA DE MUDAR VALOR DE QUANTIDADE EM ARVORE NAO QUANTIFICAVEL - Arvore::atualizar_no"<<std::endl;
+        return;
+    }
+    if(identificador < 0){
+        std::cout<<"ERRO: IDENTIFICADOR < 0 - Arvore::atualizar_no"<<std::endl;
+        return;
+    }
+    No_arvore* no_buscado = buscar_no(identificador, raiz);
+    if(no_buscado == nullptr){
+        std::cout<<"ERRO: NAO FOI ENCONTRADO NO COM ID "<<identificador<<" - Arvore::atualizar_no"<<std::endl;
+        return;
+    }
+    ((No_arvore_quantificavel*)no_buscado)->quantidade += quantidade;
+}
+
+int Arvore::get_quantidade_no(int identificador) const{
+    if(!arvore_quantificavel){
+        std::cout<<"ERRO: TENTATIVA DE ACESSAR VALOR DE QUANTIDADE EM ARVORE NAO QUANTIFICAVEL - Arvore::get_quantidade_no"<<std::endl;
+        return -1;
+    }
+    if(identificador < 0){
+        std::cout<<"ERRO: IDENTIFICADOR < 0 - Arvore::get_quantidade_no"<<std::endl;
+        return -1;
+    }
+    No_arvore* no_buscado = buscar_no(identificador, raiz);
+    if(no_buscado == nullptr){
+        std::cout<<"ERRO: NAO FOI ENCONTRADO NO COM ID "<<identificador<<" - Arvore::get_quantidade_no"<<std::endl;
+        return -1;
+    }
+    return ((No_arvore_quantificavel*)no_buscado)->quantidade;
+}
+
 void Arvore::rotacionar_esq(No_arvore* pai, No_arvore* atual){
     if(atual == nullptr){
         std::cout<<"ERRO: ATUAL = nullptr - Arvore::rotacionar_esq"<<std::endl;
@@ -480,6 +514,23 @@ void Arvore::print_arvore(No_arvore* atual, int& posicao) const{
         print_arvore(atual->no_dir, posicao);
     }
 };
+
+void Arvore::interseccao_arvores(const Arvore* arvore2, No_arvore* avo, No_arvore* pai, No_arvore* atual){
+    if(arvore2 == nullptr){
+        std::cout<<"AVISO: TENTATIVA DE COMPARASSAO COM ARVORE NULA - Arvore::interseccao_arvores"<<std::endl;
+        limpar_arvore(raiz);
+        return;
+    }
+    if(atual == nullptr){
+        return;
+    }
+    interseccao_arvores(arvore2, pai, atual, atual->no_esq);
+    interseccao_arvores(arvore2, pai, atual, atual->no_dir);
+    if(arvore2->buscar_entidade(atual->id, arvore2->get_raiz()) == nullptr){//NAO FOI ENCONTRADA ENTIDADE NA 2A ARVORE
+        remover_no(atual->id, avo, pai, atual);
+    }
+
+}
 
 /*===============================================================
 FIM DA ARVORE PADRAO

@@ -24,13 +24,15 @@ private:
     bool arvore_quantificavel;
     No_arvore* raiz;
 
-    void destruir_arvore(No_arvore* no);
-    void limpar_arvore(No_arvore* no);
-
+    
     void calcular_balanceamento(No_arvore* atual);
     void calcular_altura(No_arvore* atual);
     No_arvore* get_sucessor(No_arvore* avo, No_arvore* pai, No_arvore* atual);
 public:
+
+    void destruir_arvore(No_arvore* no);
+    void limpar_arvore(No_arvore* no);
+    
     Arvore();
     Arvore(bool quantificavel);
     ~Arvore();
@@ -39,6 +41,8 @@ public:
 
     void inserir_no(int identificador, Entidade* entidade, No_arvore* avo, No_arvore* pai, No_arvore* atual);
     void remover_no(int identificador, No_arvore* avo, No_arvore* pai, No_arvore* atual);
+    void atualizar_no(int identificador, int quantidade);
+    int get_quantidade_no(int identificador) const;
 
     void rotacionar_esq(No_arvore* pai, No_arvore* atual);
     void rotacionar_dir(No_arvore* pai, No_arvore* atual);
@@ -47,7 +51,7 @@ public:
     No_arvore* buscar_no(int identificador, No_arvore* atual) const;
 
     void print_arvore(No_arvore* atual, int& posicao) const;
-
+    void interseccao_arvores(const Arvore* arvore2, No_arvore* avo, No_arvore* pai, No_arvore* atual);
 };
 
 class No_Super_Arvore{
