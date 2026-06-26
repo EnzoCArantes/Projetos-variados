@@ -268,10 +268,29 @@ int main(){
                 nova_compra->inserir_entidade(produto);
                 nova_compra->atualizar_no(id_prod, quant);
 
-                if(usuario->get_arvore()->buscar_entidade(id_prod, usuario->get_arvore()->get_raiz()) == nullptr){ //PRIMEIRA COMPRA DESSE PRODUTO POR ESSE USUARIO
+                Arvore* arvore_usuario = usuario->get_arvore();
+                if(arvore_usuario == nullptr){//PRIMEIRA COMPRA JAMAIS FEITA PELO USUARIO
                     usuario->inserir_entidade(produto);
+                    usuario->atualizar_no(id_prod, quant);
                 }
-                usuario->atualizar_no(id_prod, quant);
+                else{
+                    if(arvore_usuario->buscar_entidade(id_prod, arvore_usuario->get_raiz()) == nullptr){ //PRIMEIRA COMPRA DESSE PRODUTO POR ESSE USUARIO
+                        usuario->inserir_entidade(produto);
+                    }
+                    usuario->atualizar_no(id_prod, quant);
+                }
+
+                Arvore* arvore_produto = produto->get_arvore();
+                if(arvore_produto == nullptr){//PRIMEIRA COMPRA JAMAIS FEITA DESSE PRODUTO
+                    produto->inserir_entidade(usuario);
+                    produto->atualizar_no(id_us, quant);
+                }
+                else{
+                    if(arvore_produto->buscar_entidade(id_us, arvore_produto->get_raiz()) == nullptr){//PRIMEIRA COMPRA DESSE PRODUTO POR ESSE USUARIO
+                        produto->inserir_entidade(usuario);
+                    }
+                    produto->atualizar_no(id_us, quant);
+                }
 
                 arvore_especifica = id_prod_comprado->buscar_arvore(id_prod, id_prod_comprado->get_raiz());
                 if(arvore_especifica == nullptr){//PRIMEIRA COMPRA DESSE PRODUTO
@@ -298,7 +317,7 @@ int main(){
                     Usuario* usuario = (Usuario*)id_usuario->buscar_entidade(int_valor_atributo, id_usuario->get_raiz());
                     if(usuario == nullptr){//USUÁRIO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
@@ -308,11 +327,11 @@ int main(){
                     }
                     else{
                         if(resultado_busca->buscar_entidade(int_valor_atributo, resultado_busca->get_raiz()) == nullptr){//USUÁRIO EXISTE E ARVORE DE RESULTADO NÃO O CONTEM
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                             break;
                         }
                         else{//USUÁRIO EXISTE E ARVORE DE RESULTADO O CONTEM
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                             resultado_busca->inserir_no(int_valor_atributo, usuario, nullptr, nullptr, resultado_busca->get_raiz());
                         }
                     }
@@ -322,13 +341,14 @@ int main(){
                     Arvore* arvore_nova = nome_usuario->buscar_arvore(string_valor_atributo, nome_usuario->get_raiz());
                     if(arvore_nova == nullptr){//USUARIO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
-                        (*resultado_busca) = (*arvore_nova);
+                        arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
+                        int posicao = 0;
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
@@ -342,13 +362,13 @@ int main(){
                     Arvore* arvore_nova = idade_u->buscar_arvore(int_valor_atributo, idade_u->get_raiz());
                     if(arvore_nova == nullptr){//USUARIO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
-                        (*resultado_busca) = (*arvore_nova);
+                        arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
@@ -362,13 +382,13 @@ int main(){
                     Arvore* arvore_nova = cidade_u->buscar_arvore(string_valor_atributo, cidade_u->get_raiz());
                     if(arvore_nova == nullptr){//USUARIO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
-                        (*resultado_busca) = (*arvore_nova);
+                        arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
@@ -382,13 +402,13 @@ int main(){
                     Arvore* arvore_nova = estado_u->buscar_arvore(string_valor_atributo, estado_u->get_raiz());
                     if(arvore_nova == nullptr){//USUARIO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
-                        (*resultado_busca) = (*arvore_nova);
+                        arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
@@ -402,13 +422,13 @@ int main(){
                     Arvore* arvore_nova = nacionalidade_u->buscar_arvore(string_valor_atributo, nacionalidade_u->get_raiz());
                     if(arvore_nova == nullptr){//USUARIO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
-                        (*resultado_busca) = (*arvore_nova);
+                        arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
@@ -433,6 +453,7 @@ int main(){
             int posicao = 0;
             resultado_busca->print_arvore(resultado_busca->get_raiz(), posicao);
 
+            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
             delete resultado_busca;
         }
         if(comando == "LP"){
@@ -447,7 +468,7 @@ int main(){
                     Produto* produto = (Produto*)id_produto->buscar_entidade(int_valor_atributo, id_produto->get_raiz());
                     if(produto == nullptr){//PRODUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
@@ -457,11 +478,11 @@ int main(){
                     }
                     else{
                         if(resultado_busca->buscar_entidade(int_valor_atributo, resultado_busca->get_raiz()) == nullptr){//PRODUTO EXISTE E NAO ESTA NO RESULTADO
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                             break;
                         }
                         else{//PRODUTO EXISTE E ESTA NO RESULTADO
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                             resultado_busca->inserir_no(int_valor_atributo, produto, nullptr, nullptr, resultado_busca->get_raiz());
                         }
                     }
@@ -471,13 +492,13 @@ int main(){
                     Arvore* arvore_nova = nome_produto->buscar_arvore(string_valor_atributo, nome_produto->get_raiz());
                     if(arvore_nova == nullptr){//PRODUTO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
-                        (*resultado_busca) = (*arvore_nova);
+                        arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
@@ -491,13 +512,13 @@ int main(){
                     Arvore* arvore_nova = categoria_p->buscar_arvore(string_valor_atributo, categoria_p->get_raiz());
                     if(arvore_nova == nullptr){//PRODUTO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
-                        (*resultado_busca) = (*arvore_nova);
+                        arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
@@ -511,13 +532,13 @@ int main(){
                     Arvore* arvore_nova = marca_p->buscar_arvore(string_valor_atributo, marca_p->get_raiz());
                     if(arvore_nova == nullptr){//PRODUTO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
-                        (*resultado_busca) = (*arvore_nova);
+                        arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
@@ -531,13 +552,13 @@ int main(){
                     Arvore* arvore_nova = condicao_p->buscar_arvore(string_valor_atributo, condicao_p->get_raiz());
                     if(arvore_nova == nullptr){//PRODUTO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
-                        (*resultado_busca) = (*arvore_nova);
+                        arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
@@ -562,6 +583,7 @@ int main(){
             int posicao = 0;
             resultado_busca->print_arvore(resultado_busca->get_raiz(), posicao);
 
+            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
             delete resultado_busca;
         }
         if(comando == "LC"){
@@ -576,7 +598,7 @@ int main(){
                     Compra* compra = (Compra*)id_compra->buscar_entidade(int_valor_atributo, id_compra->get_raiz());
                     if(compra == nullptr){//COMPRA NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
@@ -586,11 +608,11 @@ int main(){
                     }
                     else{
                         if(resultado_busca->buscar_entidade(int_valor_atributo, resultado_busca->get_raiz()) == nullptr){//PRODUTO EXISTE E NAO ESTA NO RESULTADO
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                             break;
                         }
                         else{//PRODUTO EXISTE E ESTA NO RESULTADO
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                             resultado_busca->inserir_no(int_valor_atributo, compra, nullptr, nullptr, resultado_busca->get_raiz());
                         }
                     }
@@ -600,13 +622,13 @@ int main(){
                     Arvore* arvore_nova = timestamp_compra->buscar_arvore(int_valor_atributo, timestamp_compra->get_raiz());
                     if(arvore_nova == nullptr){//COMPRA COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
-                        (*resultado_busca) = (*arvore_nova);
+                        arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
@@ -620,13 +642,13 @@ int main(){
                     Arvore* arvore_nova = id_usuar_compra->buscar_arvore(int_valor_atributo, id_usuar_compra->get_raiz());
                     if(arvore_nova == nullptr){//COMPRA COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
-                        (*resultado_busca) = (*arvore_nova);
+                        arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
@@ -640,13 +662,13 @@ int main(){
                     Arvore* arvore_nova = id_prod_comprado->buscar_arvore(int_valor_atributo, id_prod_comprado->get_raiz());
                     if(arvore_nova == nullptr){//COMPRA COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
-                        (*resultado_busca) = (*arvore_nova);
+                        arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
@@ -671,6 +693,7 @@ int main(){
             int posicao = 0;
             resultado_busca->print_arvore(resultado_busca->get_raiz(), posicao);
 
+            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
             delete resultado_busca;
         }
         if(comando == "LR"){
@@ -685,7 +708,7 @@ int main(){
                     Reposicao* reposicao = (Reposicao*)id_reposicao->buscar_entidade(int_valor_atributo, id_reposicao->get_raiz());
                     if(reposicao == nullptr){//COMPRA NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
@@ -695,11 +718,11 @@ int main(){
                     }
                     else{
                         if(resultado_busca->buscar_entidade(int_valor_atributo, resultado_busca->get_raiz()) == nullptr){//PRODUTO EXISTE E NAO ESTA NO RESULTADO
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                             break;
                         }
                         else{//PRODUTO EXISTE E ESTA NO RESULTADO
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                             resultado_busca->inserir_no(int_valor_atributo, reposicao, nullptr, nullptr, resultado_busca->get_raiz());
                         }
                     }
@@ -709,13 +732,13 @@ int main(){
                     Arvore* arvore_nova = timestamp_reposicao->buscar_arvore(int_valor_atributo, timestamp_reposicao->get_raiz());
                     if(arvore_nova == nullptr){//REPOSICAO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
-                        (*resultado_busca) = (*arvore_nova);
+                        arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
@@ -729,13 +752,13 @@ int main(){
                     Arvore* arvore_nova = id_prod_restocados->buscar_arvore(int_valor_atributo, id_prod_restocados->get_raiz());
                     if(arvore_nova == nullptr){//REPOSICAO COM ESSE ATRIBUTO NEM SEQUER EXISTE NO SISTEMA
                         if(resultado_busca != nullptr){
-                            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
+                            resultado_busca->resetar_raiz();
                         }
                         break;
                     }
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
-                        (*resultado_busca) = (*arvore_nova);
+                        arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
@@ -760,6 +783,7 @@ int main(){
             int posicao = 0;
             resultado_busca->print_arvore(resultado_busca->get_raiz(), posicao);
 
+            resultado_busca->limpar_arvore(resultado_busca->get_raiz());
             delete resultado_busca;
         }
         if(!entrada_valida){
