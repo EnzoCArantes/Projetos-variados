@@ -48,6 +48,8 @@ int main(){
     string comando;
 
     while(getline(cin, string_entrada)){
+        entrada.str("");
+        entrada.clear();
         entrada<<string_entrada;
         entrada>>comando;
         if(comando == "U"){
@@ -764,8 +766,6 @@ int main(){
             cout<<"ERRO: ENTRADA INVALIDA: "<<comando<<" - Main"<<endl;
         }
         entrada_valida = false;
-        entrada.str("");
-        entrada.clear();
     }
 
     return 0;
