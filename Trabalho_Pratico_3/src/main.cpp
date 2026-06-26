@@ -266,6 +266,11 @@ int main(){
                 nova_compra->inserir_entidade(produto);
                 nova_compra->atualizar_no(id_prod, quant);
 
+                if(usuario->get_arvore()->buscar_entidade(id_prod, usuario->get_arvore()->get_raiz()) == nullptr){ //PRIMEIRA COMPRA DESSE PRODUTO POR ESSE USUARIO
+                    usuario->inserir_entidade(produto);
+                }
+                usuario->atualizar_no(id_prod, quant);
+
                 arvore_especifica = id_prod_comprado->buscar_arvore(id_prod, id_prod_comprado->get_raiz());
                 if(arvore_especifica == nullptr){//PRIMEIRA COMPRA DESSE PRODUTO
                     arvore_especifica = new Arvore(false);
