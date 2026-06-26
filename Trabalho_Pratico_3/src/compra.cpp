@@ -15,6 +15,9 @@ void Compra::print_dados(const int& posicao, bool recursao) const{
     if(recursao){//LC
         std::cout<<"LC resultado_"<<posicao<<" compra "<<this->get_id()<<" timestamp "<<timestamp<<" usuario "<<id_usuario<<std::endl;
         int nova_posicao = 0;
-        this->get_arvore()->print_arvore(this->get_arvore()->get_raiz(), nova_posicao);
+        Arvore* arvore = this->get_arvore();
+        if(arvore != nullptr){
+            arvore->print_arvore(arvore->get_raiz(), nova_posicao);
+        }
     }
 }

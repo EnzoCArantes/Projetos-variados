@@ -31,7 +31,10 @@ void Produto::print_dados(const int& posicao, bool recursao) const{
     if(recursao){//LP
         std::cout<<"LP resultado_"<<posicao<<" produto "<<this->get_id()<<" "<<nome<<" "<<preco<<" "<<estoque<<" "<<categoria<<" "<<marca<<" "<<condicao<<std::endl;
         int nova_posicao = 0;
-        this->get_arvore()->print_arvore(this->get_arvore()->get_raiz(), nova_posicao);
+        Arvore* arvore = this->get_arvore();
+        if(arvore != nullptr){
+            arvore->print_arvore(arvore->get_raiz(), nova_posicao);
+        }
     }
     else{//LU ou LC ou LR
         if(posicao != 1){

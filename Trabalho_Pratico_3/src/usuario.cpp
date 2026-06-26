@@ -29,7 +29,10 @@ void Usuario::print_dados(const int& posicao, bool recursao) const{
     if(recursao){//LU
         std::cout<<"LU resultado_"<<posicao<<" usuario "<<this->get_id()<<" "<<nome<<" "<<idade<<" "<<cidade<<" "<<estado<<" "<<nacionalidade<<std::endl;
         int nova_posicao = 0;
-        this->get_arvore()->print_arvore(this->get_arvore()->get_raiz(), nova_posicao);
+        Arvore* arvore = this->get_arvore();
+        if(arvore != nullptr){
+            arvore->print_arvore(arvore->get_raiz(), nova_posicao);
+        }
     }
     else{//LP
         if(posicao > 1){

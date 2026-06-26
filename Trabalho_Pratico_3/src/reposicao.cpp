@@ -12,6 +12,9 @@ void Reposicao::print_dados(const int& posicao, bool recursao) const{
     if(recursao){// LR
         std::cout<<"LR resultado_"<<posicao<<" reposicao "<<this->get_id()<<" timestamp "<<timestamp<<std::endl;
         int nova_posicao = 0;
-        this->get_arvore()->print_arvore(this->get_arvore()->get_raiz(), nova_posicao);
+        Arvore* arvore = this->get_arvore();
+        if(arvore != nullptr){
+            arvore->print_arvore(arvore->get_raiz(), nova_posicao);
+        }
     }
 }
