@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include <sstream>
 
 #include "arvores.hpp"
@@ -10,6 +11,8 @@
 
 using namespace std;
 int main(){
+
+    cout << setprecision(2) << fixed;
 
     //DEFINIÇÃO DE RELATIVOS A USUÁRIO
     int num_usuarios = 0;
