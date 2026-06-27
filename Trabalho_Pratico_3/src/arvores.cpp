@@ -50,6 +50,10 @@ void Arvore::copiar_arvore(Arvore* nova_arvore, No_arvore* atual) const{
 }
 
 void Arvore::calcular_balanceamento(No_arvore* atual){
+    if(atual == nullptr){
+        std::cout<<"ERRO: ATUAL = nullptr - Arvore::calcular_balanceamento"<<std::endl;
+        return;
+    }
     if(atual->no_dir == nullptr){
         if(atual->no_esq == nullptr){
             atual->balanc = 0;
@@ -294,6 +298,9 @@ void Arvore::remover_no(int identificador, No_arvore* avo, No_arvore* pai, No_ar
                 raiz = atual->no_esq;
                 delete atual;
                 atual = raiz;
+                if(atual == nullptr){
+                    return;
+                }
             }
         }
         else{
