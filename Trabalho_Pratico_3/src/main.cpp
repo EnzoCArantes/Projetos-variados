@@ -348,7 +348,6 @@ int main(){
                     if(resultado_busca == nullptr){
                         resultado_busca = new Arvore(false);
                         arvore_nova->copiar_arvore(resultado_busca, arvore_nova->get_raiz());
-                        int posicao = 0;
                     }
                     else{
                         resultado_busca->interseccao_arvores(arvore_nova, nullptr, nullptr, resultado_busca->get_raiz());
