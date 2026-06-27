@@ -704,26 +704,60 @@ void Super_Arvore::inserir_no(No_Super_Arvore* novo_no, No_Super_Arvore* avo, No
         return;
     }
 
-    if(novo_no < atual){
-        if(atual->no_esq == nullptr){//TEM ESPAÇO, ESTOU NA FOLHA
-            atual->no_esq = novo_no;
+    if(novo_no->espec == 'i'){
+        No_Super_Arvore_Int* novo_no_i = (No_Super_Arvore_Int*)novo_no;
+        No_Super_Arvore_Int* atual_i = (No_Super_Arvore_Int*)atual;
+
+        if(novo_no_i->id < atual_i->id){
+            if(atual->no_esq == nullptr){//TEM ESPAÇO, ESTOU NA FOLHA
+                atual->no_esq = novo_no;
+            }
+            else{
+                inserir_no(novo_no, pai, atual, atual->no_esq);
+            }
+        }
+        else if(novo_no_i->id > atual_i->id){
+            if(atual->no_dir == nullptr){//TEM ESPAÇO, ESTOU NA FOLHA
+                atual->no_dir = novo_no;
+            }
+            else{
+                inserir_no(novo_no, pai, atual, atual->no_dir);
+            }
         }
         else{
-            inserir_no(novo_no, pai, atual, atual->no_esq);
+            std::cout<<"ERRO: IDENTIFICADOR = atual->identificador - Super_Arvore::inserir_no"<<std::endl;
+            return;
         }
     }
-    else if(novo_no > atual){
-        if(atual->no_dir == nullptr){//TEM ESPAÇO, ESTOU NA FOLHA
-            atual->no_dir = novo_no;
+    else if(novo_no->espec = 's'){
+        No_Super_Arvore_String* novo_no_s = (No_Super_Arvore_String*)novo_no;
+        No_Super_Arvore_String* atual_s = (No_Super_Arvore_String*)atual;
+
+        if(novo_no_s->id < atual_s->id){
+            if(atual->no_esq == nullptr){//TEM ESPAÇO, ESTOU NA FOLHA
+                atual->no_esq = novo_no;
+            }
+            else{
+                inserir_no(novo_no, pai, atual, atual->no_esq);
+            }
+        }
+        else if(novo_no_s->id > atual_s->id){
+            if(atual->no_dir == nullptr){//TEM ESPAÇO, ESTOU NA FOLHA
+                atual->no_dir = novo_no;
+            }
+            else{
+                inserir_no(novo_no, pai, atual, atual->no_dir);
+            }
         }
         else{
-            inserir_no(novo_no, pai, atual, atual->no_dir);
+            std::cout<<"ERRO: IDENTIFICADOR = atual->identificador - Super_Arvore::inserir_no"<<std::endl;
+            return;
         }
     }
     else{
-        std::cout<<"ERRO: IDENTIFICADOR = atual->identificador - Super_Arvore::inserir_no"<<std::endl;
-        return;
+
     }
+    
     
     int pre_balanc = atual->balanc;
 
