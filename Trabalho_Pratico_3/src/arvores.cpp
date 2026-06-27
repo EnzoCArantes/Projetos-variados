@@ -271,8 +271,8 @@ void Arvore::remover_no(int identificador, No_arvore* avo, No_arvore* pai, No_ar
     else if(identificador > atual->id){
         remover_no(identificador, pai, atual, atual->no_dir);
     }
-    else{
-        if(atual->no_dir == nullptr){
+    else{//Encontrei o ID que quero remover
+        if(atual->no_dir == nullptr){//No nao tem sucessor
             if(pai != nullptr){
                 if(pai->no_dir == atual){
                     pai->no_dir = atual->no_esq;
@@ -284,6 +284,7 @@ void Arvore::remover_no(int identificador, No_arvore* avo, No_arvore* pai, No_ar
                     std::cout<<"ERRO: ATUAL NÃO É FILHO DO PAI - Arvore::remover_no"<<std::endl;
                     return;
                 }
+                delete atual;
                 atual = pai->no_esq;
                 if(atual == nullptr){
                     return;
@@ -291,6 +292,8 @@ void Arvore::remover_no(int identificador, No_arvore* avo, No_arvore* pai, No_ar
             }
             else{//ESTOU REMOVENDO A RAIZ
                 raiz = atual->no_esq;
+                delete atual;
+                atual = raiz;
             }
         }
         else{
