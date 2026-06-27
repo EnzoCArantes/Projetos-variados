@@ -542,7 +542,7 @@ void Arvore::print_arvore(No_arvore* atual, int& posicao) const{
 
 void Arvore::interseccao_arvores(const Arvore* arvore2, No_arvore* avo, No_arvore* pai, No_arvore* atual){
     if(arvore2 == nullptr){
-        //std::cout<<"AVISO: TENTATIVA DE COMPARASSAO COM ARVORE NULA - Arvore::interseccao_arvores"<<std::endl;
+        std::cout<<"AVISO: TENTATIVA DE COMPARASSAO COM ARVORE NULA - Arvore::interseccao_arvores"<<std::endl;
         limpar_arvore(raiz);
         return;
     }
@@ -791,7 +791,8 @@ void Super_Arvore::inserir_no(No_Super_Arvore* novo_no, No_Super_Arvore* avo, No
         rotacionar_esq(pai, atual);
     }
     else{
-        std::cout<<"ERRO: BALANCEAMENTO DE UM NÓ ERA EM MÓDULO MAIOR QUE 2 - Super_Arvore::inserir_no"<<std::endl;
+        //std::cout<<"ERRO: BALANCEAMENTO DE UM NÓ ERA EM MÓDULO MAIOR QUE 2 - Super_Arvore::inserir_no"<<std::endl;
+        //!!!!!   APARENTEMENTE A ARVORE NAO ESTA BALANCEADA   !!!!!
         return;
     }
 };
