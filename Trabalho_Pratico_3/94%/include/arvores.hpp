@@ -105,7 +105,7 @@ public:
 
     void inserir_no(int identificador, Arvore* Arvore, No_Super_Arvore* avo, No_Super_Arvore* pai, No_Super_Arvore* atual);
     void inserir_no(std::string identificador, Arvore* Arvore, No_Super_Arvore* avo, No_Super_Arvore* pai, No_Super_Arvore* atual);
-    void inserir_no(No_Super_Arvore* novo_no, No_Super_Arvore* avo, No_Super_Arvore* pai, No_Super_Arvore* atual);
+    char inserir_no(No_Super_Arvore* novo_no, No_Super_Arvore* avo, No_Super_Arvore* pai, No_Super_Arvore* atual);
 
     void rotacionar_esq(No_Super_Arvore* pai, No_Super_Arvore* atual);
     void rotacionar_dir(No_Super_Arvore* pai, No_Super_Arvore* atual);
@@ -113,6 +113,8 @@ public:
     Arvore* buscar_arvore(int identificador, No_Super_Arvore* atual) const;
     Arvore* buscar_arvore(std::string identificador, No_Super_Arvore* atual) const;
     Arvore* buscar_arvore(No_Super_Arvore* no_buscado, No_Super_Arvore* atual) const;
+
+    int get_altura_arvore() const;
 };
 
 #endif

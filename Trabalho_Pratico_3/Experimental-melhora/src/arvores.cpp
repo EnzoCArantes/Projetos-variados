@@ -694,19 +694,21 @@ void Super_Arvore::inserir_no(std::string identificador, Arvore* arvore,  No_Sup
     novo_no->espec = 's';
     inserir_no(novo_no, avo, pai, atual);
 }
-void Super_Arvore::inserir_no(No_Super_Arvore* novo_no, No_Super_Arvore* avo, No_Super_Arvore* pai, No_Super_Arvore* atual){
+char Super_Arvore::inserir_no(No_Super_Arvore* novo_no, No_Super_Arvore* avo, No_Super_Arvore* pai, No_Super_Arvore* atual){
     if(novo_no == nullptr){
         std::cout<<"ERRO: NOVO_NO = nullptr - Super_Arvore::inserir_no"<<std::endl;
-        return;
+        return 'N';
     }
     if(atual == nullptr){
         if(raiz == nullptr){//PRIMEIRO NÓ DA ARVORE
             raiz = novo_no;
-            return;
+            return 'P';
         }
         std::cout<<"ERRO: ATUAL = nullptr - Super_Arvore::inserir_no"<<std::endl;
-        return;
+        return 'N';
     }
+
+    char retorno_filho = 'x', retorno;
 
     if(novo_no->espec == 'i'){
         No_Super_Arvore_Int* novo_no_i = (No_Super_Arvore_Int*)novo_no;
@@ -717,20 +719,22 @@ void Super_Arvore::inserir_no(No_Super_Arvore* novo_no, No_Super_Arvore* avo, No
                 atual->no_esq = novo_no;
             }
             else{
-                inserir_no(novo_no, pai, atual, atual->no_esq);
+                retorno_filho = inserir_no(novo_no, pai, atual, atual->no_esq);
             }
+            retorno = 'E';
         }
         else if(novo_no_i->id > atual_i->id){
             if(atual->no_dir == nullptr){//TEM ESPAÇO, ESTOU NA FOLHA
                 atual->no_dir = novo_no;
             }
             else{
-                inserir_no(novo_no, pai, atual, atual->no_dir);
+                retorno_filho = inserir_no(novo_no, pai, atual, atual->no_dir);
             }
+            retorno = 'D';
         }
         else{
             std::cout<<"ERRO: IDENTIFICADOR = atual->identificador - Super_Arvore::inserir_no"<<std::endl;
-            return;
+            return 'N';
         }
     }
     else if(novo_no->espec = 's'){
@@ -739,23 +743,27 @@ void Super_Arvore::inserir_no(No_Super_Arvore* novo_no, No_Super_Arvore* avo, No
 
         if(novo_no_s->id < atual_s->id){
             if(atual->no_esq == nullptr){//TEM ESPAÇO, ESTOU NA FOLHA
+                std::cout<<"~~~~~ INSERIU NO '"<<novo_no_s->id<<"' A ESQUERDA DE '"<<atual_s->id<<"' ~~~~~"<<std::endl;
                 atual->no_esq = novo_no;
             }
             else{
-                inserir_no(novo_no, pai, atual, atual->no_esq);
+                retorno_filho = inserir_no(novo_no, pai, atual, atual->no_esq);
             }
+            retorno = 'E';
         }
         else if(novo_no_s->id > atual_s->id){
             if(atual->no_dir == nullptr){//TEM ESPAÇO, ESTOU NA FOLHA
+                std::cout<<"~~~~~ INSERIU NO '"<<novo_no_s->id<<"' A DIREITA DE '"<<atual_s->id<<"' ~~~~~"<<std::endl;
                 atual->no_dir = novo_no;
             }
             else{
-                inserir_no(novo_no, pai, atual, atual->no_dir);
+                retorno_filho = inserir_no(novo_no, pai, atual, atual->no_dir);
             }
+            retorno = 'D';
         }
         else{
             std::cout<<"ERRO: IDENTIFICADOR = atual->identificador - Super_Arvore::inserir_no"<<std::endl;
-            return;
+            return 'N';
         }
     }
     else{
@@ -772,29 +780,35 @@ void Super_Arvore::inserir_no(No_Super_Arvore* novo_no, No_Super_Arvore* avo, No
     }
 
     if((atual->balanc == 0) || (atual->balanc == -1) || (atual->balanc == 1)){
-        return;
+        std::cout<<"~~|~|~~ BALANCEAMENTO ESTAVA NOS CONFORMES ("<<atual->balanc<<") ~~|~|~~"<<std::endl;
+        return retorno;
     }
 
     
     if(atual->balanc == 2){
         No_Super_Arvore* filho = atual->no_esq;
-        if(filho->no_esq == nullptr){
+        if(retorno_filho == 'D'){
             rotacionar_esq(atual, filho);
         }
         rotacionar_dir(pai, atual);
     }
     else if(atual->balanc == -2){
         No_Super_Arvore* filho = atual->no_dir;
-        if(filho->no_dir == nullptr){
+        if(retorno_filho == 'E'){
             rotacionar_dir(atual, filho);
         }
         rotacionar_esq(pai, atual);
     }
     else{
-        //std::cout<<"ERRO: BALANCEAMENTO DE UM NÓ ERA EM MÓDULO MAIOR QUE 2 - Super_Arvore::inserir_no"<<std::endl;
+        std::cout<<"~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!"<<std::endl;
+        std::cout<<"~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!"<<std::endl<<std::endl;
+        std::cout<<"ERRO: BALANCEAMENTO DE UM NÓ ERA EM MÓDULO MAIOR QUE 2 - Super_Arvore::inserir_no"<<std::endl<<std::endl;
+        std::cout<<"~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!"<<std::endl;
+        std::cout<<"~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!~!"<<std::endl;
         //!!!!!   APARENTEMENTE A ARVORE NAO ESTA BALANCEADA   !!!!!
-        return;
+        return 'N';
     }
+    return retorno;
 };
 
 void Super_Arvore::rotacionar_esq(No_Super_Arvore* pai, No_Super_Arvore* atual){
@@ -802,6 +816,8 @@ void Super_Arvore::rotacionar_esq(No_Super_Arvore* pai, No_Super_Arvore* atual){
         std::cout<<"ERRO: ATUAL = nullptr - Super_Arvore::rotacionar_esq"<<std::endl;
         return;
     }
+
+    std::cout<<"~~/~/~~ ROTACIONOU A ESQUERDA ~~/~/~~"<<std::endl;
 
     No_Super_Arvore* filho = atual->no_dir;
     if(pai == nullptr){//OCORRE QUANDO ROTACIONAR SOBRE RAIZ
@@ -855,6 +871,8 @@ void Super_Arvore::rotacionar_dir(No_Super_Arvore* pai, No_Super_Arvore* atual){
         std::cout<<"ERRO: ATUAL = nullptr - Super_Arvore::rotacionar_dir"<<std::endl;
         return;
     }
+
+    std::cout<<"~~/~/~~ ROTACIONOU A DIREITA ~~/~/~~"<<std::endl;
 
     No_Super_Arvore* filho = atual->no_esq;
     if(pai == nullptr){//OCORRE QUANDO ROTACIONAR SOBRE RAIZ
@@ -979,3 +997,21 @@ Arvore* Super_Arvore::buscar_arvore(No_Super_Arvore* no_buscado, No_Super_Arvore
         return nullptr;
     }
 };
+
+int Super_Arvore::get_altura_arvore() const{
+    if(raiz == nullptr){
+        return -1;
+    }
+    else{
+        return raiz->altura;
+    }
+}
+
+void Super_Arvore::contar_elementos_arvore(int& contador, No_Super_Arvore* atual) const{
+    if(atual == nullptr){
+        return;
+    }
+    contar_elementos_arvore(contador, atual->no_esq);
+    contador++;
+    contar_elementos_arvore(contador, atual->no_dir);
+}
