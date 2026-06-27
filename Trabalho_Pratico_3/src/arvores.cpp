@@ -289,22 +289,16 @@ void Arvore::remover_no(int identificador, No_arvore* avo, No_arvore* pai, No_ar
                     return;
                 }
                 delete atual;
-                atual = pai->no_esq;
-                if(atual == nullptr){
-                    return;
-                }
+                return;//Só mexi para cima do meu filho, portanto nao preciso checar se ele continua seguindo as regras
             }
             else{//ESTOU REMOVENDO A RAIZ
                 raiz = atual->no_esq;
                 delete atual;
-                atual = raiz;
-                if(atual == nullptr){
-                    return;
-                }
+                return;//Só mexi para cima do meu filho, portanto nao preciso checar se ele continua seguindo as regras
             }
         }
         else{
-            No_arvore* sucessor = get_sucessor(pai, atual, atual->no_dir);
+            No_arvore* sucessor = get_sucessor(nullptr, atual, atual->no_dir);
             atual->id = sucessor->id;
             atual->entidade = sucessor->entidade;
             delete sucessor;
