@@ -708,7 +708,7 @@ char Super_Arvore::inserir_no(No_Super_Arvore* novo_no, No_Super_Arvore* avo, No
         return 'N';
     }
 
-    char retorno_filho = 'x', retorno;
+    char retorno, retorno_filho = 'x';
 
     if(novo_no->espec == 'i'){
         No_Super_Arvore_Int* novo_no_i = (No_Super_Arvore_Int*)novo_no;
