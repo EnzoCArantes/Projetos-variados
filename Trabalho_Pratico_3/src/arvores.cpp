@@ -134,12 +134,17 @@ No_arvore* Arvore::get_sucessor(No_arvore* avo, No_arvore* pai, No_arvore* atual
 
         return retorno;
     }
-    if(atual->no_dir == nullptr){//NÓ FOLHA
-        if(pai != nullptr){
+
+    //NÃO E POSSIVEL IR MAIS PARA A ESQUERDA
+    if(pai != nullptr){
+        if(avo != nullptr){
             pai->no_esq = atual->no_dir;
         }
-        return atual;
+        else{//PRIMEIRA ITERACAO, EU ESTOU LOGO A DIREITA DO INICIAL
+            pai->no_dir = atual->no_dir;
+        }
     }
+    return atual;
 }
 
 Arvore::Arvore(): raiz(nullptr), arvore_quantificavel(false){};
@@ -292,6 +297,7 @@ void Arvore::remover_no(int identificador, No_arvore* avo, No_arvore* pai, No_ar
             No_arvore* sucessor = get_sucessor(pai, atual, atual->no_dir);
             atual->id = sucessor->id;
             atual->entidade = sucessor->entidade;
+            delete sucessor;
         }
     }
 
