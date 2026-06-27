@@ -42,7 +42,7 @@ public:
 
     No_arvore* get_raiz() const;
 
-    void inserir_no(int identificador, Entidade* entidade, No_arvore* avo, No_arvore* pai, No_arvore* atual);
+    char inserir_no(int identificador, Entidade* entidade, No_arvore* avo, No_arvore* pai, No_arvore* atual);
     void remover_no(int identificador, No_arvore* avo, No_arvore* pai, No_arvore* atual);
     void atualizar_no(int identificador, int quantidade);
     int get_quantidade_no(int identificador) const;

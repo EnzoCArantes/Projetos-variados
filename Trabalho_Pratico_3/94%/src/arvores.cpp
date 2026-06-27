@@ -160,15 +160,18 @@ No_arvore* Arvore::get_raiz() const{
     return raiz;
 }
 
-void Arvore::inserir_no(int identificador, Entidade* entidade, No_arvore* avo, No_arvore* pai, No_arvore* atual){
+char Arvore::inserir_no(int identificador, Entidade* entidade, No_arvore* avo, No_arvore* pai, No_arvore* atual){
     if(identificador < 0){
         std::cout<<"ERRO: IDENTIFICADOR < 0 - Arvore::inserir_no"<<std::endl;
-        return;
+        return 'N';
     }
     if(entidade == nullptr){
         std::cout<<"ERRO: IDENTIFICADOR = nullptr - Arvore::inserir_no"<<std::endl;
-        return;
+        return 'N';
     }
+
+    char retorno, retorno_filho = 'x';
+
     if(atual == nullptr){
         if(raiz == nullptr){//PRIMEIRO NÓ DA ARVORE
             if(arvore_quantificavel){
@@ -179,10 +182,10 @@ void Arvore::inserir_no(int identificador, Entidade* entidade, No_arvore* avo, N
             }
             raiz->entidade = entidade;
             raiz->id = identificador;
-            return;
+            return 'P';
         }
         std::cout<<"ERRO: ATUAL = nullptr - Arvore::inserir_no"<<std::endl;
-        return;
+        return 'N';
     }
 
     if(identificador < atual->id){
@@ -200,8 +203,9 @@ void Arvore::inserir_no(int identificador, Entidade* entidade, No_arvore* avo, N
             atual->no_esq = buffer;
         }
         else{
-            inserir_no(identificador, entidade, pai, atual, atual->no_esq);
+            retorno_filho = inserir_no(identificador, entidade, pai, atual, atual->no_esq);
         }
+        retorno = 'E';
     }
     else if(identificador > atual->id){
         if(atual->no_dir == nullptr){//TEM ESPAÇO, ESTOU NA FOLHA
@@ -218,12 +222,13 @@ void Arvore::inserir_no(int identificador, Entidade* entidade, No_arvore* avo, N
             atual->no_dir = buffer;
         }
         else{
-            inserir_no(identificador, entidade, pai, atual, atual->no_dir);
+            retorno_filho = inserir_no(identificador, entidade, pai, atual, atual->no_dir);
         }
+        retorno = 'D';
     }
     else{
         std::cout<<"ERRO: IDENTIFICADOR = atual->identificador - Arvore::inserir_no"<<std::endl;
-        return;
+        return  'N';
     }
     
     int pre_balanc = atual->balanc;
@@ -235,28 +240,29 @@ void Arvore::inserir_no(int identificador, Entidade* entidade, No_arvore* avo, N
     }
 
     if((atual->balanc == 0) || (atual->balanc == -1) || (atual->balanc == 1)){
-        return;
+        return retorno;
     }
 
     
     if(atual->balanc == 2){
         No_arvore* filho = atual->no_esq;
-        if(filho->no_esq == nullptr){
+        if(retorno_filho == 'D'){
             rotacionar_esq(atual, filho);
         }
         rotacionar_dir(pai, atual);
     }
     else if(atual->balanc == -2){
         No_arvore* filho = atual->no_dir;
-        if(filho->no_dir == nullptr){
+        if(retorno_filho == 'E'){
             rotacionar_dir(atual, filho);
         }
         rotacionar_esq(pai, atual);
     }
     else{
         std::cout<<"ERRO: BALANCEAMENTO DE UM NÓ ERA EM MÓDULO MAIOR QUE 2 - Arvore::inserir_no"<<std::endl;
-        return;
+        return 'N';
     }
+    return retorno;
 };
 
 void Arvore::remover_no(int identificador, No_arvore* avo, No_arvore* pai, No_arvore* atual){
@@ -761,7 +767,7 @@ char Super_Arvore::inserir_no(No_Super_Arvore* novo_no, No_Super_Arvore* avo, No
         }
         else{
             std::cout<<"ERRO: IDENTIFICADOR = atual->identificador - Super_Arvore::inserir_no"<<std::endl;
-            return;
+            return 'N';
         }
     }
     else{
@@ -778,7 +784,7 @@ char Super_Arvore::inserir_no(No_Super_Arvore* novo_no, No_Super_Arvore* avo, No
     }
 
     if((atual->balanc == 0) || (atual->balanc == -1) || (atual->balanc == 1)){
-        return;
+        return retorno;
     }
 
     
