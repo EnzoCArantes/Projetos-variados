@@ -443,7 +443,7 @@ int main(){
                 }
             }
             if(resultado_busca == nullptr){
-                cout<<"ERRO: RESULTADO DE BUSCA DE USUARIO SEQUER FOI INCIALIZADO - main"<<endl;
+                cout<<"LU VAZIO"<<endl;
                 continue;
             }
             if(resultado_busca->get_raiz() == nullptr){//INTERSECCAO VAZIA
@@ -573,7 +573,7 @@ int main(){
                 }
             }
             if(resultado_busca == nullptr){
-                cout<<"ERRO: RESULTADO DE BUSCA DE USUARIO SEQUER FOI INCIALIZADO - main"<<endl;
+                cout<<"LP VAZIO"<<endl;
                 continue;
             }
             if(resultado_busca->get_raiz() == nullptr){
@@ -683,7 +683,7 @@ int main(){
                 }
             }
             if(resultado_busca == nullptr){
-                cout<<"ERRO: RESULTADO DE BUSCA DE USUARIO SEQUER FOI INCIALIZADO - main"<<endl;
+                cout<<"LC VAZIO"<<endl;
                 continue;
             }
             if(resultado_busca->get_raiz() == nullptr){
@@ -773,7 +773,7 @@ int main(){
                 }
             }
             if(resultado_busca == nullptr){
-                cout<<"ERRO: RESULTADO DE BUSCA DE USUARIO SEQUER FOI INCIALIZADO - main"<<endl;
+                cout<<"LR VAZIO"<<endl;
                 continue;
             }
             if(resultado_busca->get_raiz() == nullptr){
