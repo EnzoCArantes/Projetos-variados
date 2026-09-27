@@ -138,10 +138,12 @@ public:
     int pop_min();
     void inserir(int id, unsigned int distancia);
     void set_distancia(int id, unsigned int distancia);
+
+    void print_heap() const;
 };
 
 min_heap::min_heap():vetor_distancias(nullptr), vetor_indices(nullptr), tamanho_vetor(-1), ocupacao_vetor(-1){};
-min_heap::min_heap(int tamanho_vetor):tamanho_vetor(tamanho_vetor), ocupacao_vetor(tamanho_vetor){
+min_heap::min_heap(int tamanho_vetor):tamanho_vetor(tamanho_vetor), ocupacao_vetor(0){
     vetor_distancias = new tupla_heap[(2*tamanho_vetor)-1];
     vetor_indices = new int[tamanho_vetor];
 }
@@ -149,7 +151,7 @@ min_heap::min_heap(int tamanho_vetor):tamanho_vetor(tamanho_vetor), ocupacao_vet
 int min_heap::pop_min(){
     if(ocupacao_vetor <= 0){
         cout<<"Erro: Tentativa de poppar valor em heap vazio - min_heap::pop_min"<<endl;
-        return -1;
+        return 0;
     }
 
     int retorno = vetor_distancias->id;
@@ -157,7 +159,11 @@ int min_heap::pop_min(){
     vetor_indices[(vetor_distancias->id)-1] = -1; //Inutiliza memoria do indice desse no, uma vez que ele nao vai mais ser usado
 
     vetor_distancias->distancia = vetor_distancias[ocupacao_vetor-1].distancia;
-    vetor_distancias->id = vetor_distancias[ocupacao_vetor-1].id; //Faz o 1o no ser o maior de todos para que o heap possa ser consertado
+    vetor_distancias->id = vetor_distancias[ocupacao_vetor-1].id; //Faz o 1o no ser o mais a esquerda de todos para que o heap possa ser consertado
+
+    vetor_indices[(vetor_distancias[ocupacao_vetor-1].id)-1] = -1;
+    vetor_distancias[ocupacao_vetor-1].distancia = ((((unsigned int)(2e31))-1)<<1)+1;
+    vetor_distancias[ocupacao_vetor-1].id = -1;
 
     int indice = 0;
     while(indice < tamanho_vetor){
@@ -213,7 +219,7 @@ void min_heap::inserir(int id, unsigned int distancia){
         cout<<"Erro: Id < 0 - min_heap::inserir"<<endl;
         return;
     }
-    if(id >= tamanho_vetor){
+    if(id > tamanho_vetor){
         cout<<"Erro: ID > tamanho_vetor - min_heap::inserir"<<endl;
         return;
     }
@@ -227,7 +233,7 @@ void min_heap::inserir(int id, unsigned int distancia){
     
     int indice = ocupacao_vetor;
     while(indice >= 0){
-        if(vetor_distancias[indice/2].distancia < distancia){
+        if(vetor_distancias[indice/2].distancia > distancia){
             //Sou menor que meu pai, vou trocar de lugar com ele
             vetor_distancias[indice].distancia = vetor_distancias[indice/2].distancia;
             vetor_distancias[indice].id = vetor_distancias[indice/2].id;
@@ -257,7 +263,7 @@ void min_heap::set_distancia(int id, unsigned int distancia){
         return;
     }
 
-    int indice = vetor_indices[id];
+    int indice = vetor_indices[id-1];
     vetor_distancias[indice].distancia = distancia;
 
     while(indice < tamanho_vetor){
@@ -321,9 +327,21 @@ void min_heap::set_distancia(int id, unsigned int distancia){
     
 }
 
+void min_heap::print_heap() const{
+    cout<<endl<<"|| ======= ||"<<endl;
+    for(int i=0; i<(tamanho_vetor*2)-1; i++){
+        cout<<vetor_distancias[i].id<<" | ";
+    }
+    cout<<endl<<" === Distancias === "<<endl;
+    for(int i=0; i<(tamanho_vetor*2)-1; i++){
+        cout<<vetor_distancias[i].distancia<<" | ";
+    }
+    cout<<endl<<"|| ======= ||"<<endl;
+}
 
 
-void Dijkstra_espalhado(Vertice* vertices, int quant_vertices, Vertice* vertices_iniciais, int quant_vertices_iniciais){
+
+void Dijkstra_espalhado(min_heap &Heap, unsigned int* &distancias_finais, Vertice* vertices, int quant_vertices, Vertice* vertices_iniciais, int quant_vertices_iniciais){
     if(vertices == nullptr){
         cout<<"Erro: Lista de vertices = nullptr - Dijkstra_espalhado"<<endl;
         return;
@@ -342,14 +360,26 @@ void Dijkstra_espalhado(Vertice* vertices, int quant_vertices, Vertice* vertices
     }
 
     for(int i=0; i<quant_vertices_iniciais; i++){
-        vertices_iniciais[i].set_cor('C');
-        L_E_Vertice* vizinhanca = vertices_iniciais[i].get_vizinhanca();
-        while(vizinhanca != nullptr){
-            if(vizinhanca->vertice->get_cor() == 'B'){
-                vizinhanca->vertice->set_cor('C');
-                vizinhanca = vizinhanca->prox;
-            }
-        }
+        Heap.set_distancia(vertices_iniciais[i].get_id(), 0);
+        distancias_finais[vertices_iniciais[i].get_id()-1] = 0;
     }//Inicializa todos os vertices iniciais como cinza, alem de seus vizinhos.
 
+    int ID_atual = 0;
+    while(ID_atual = Heap.pop_min()){
+        L_E_Vertice* vizinhanca = vertices[ID_atual-1].get_vizinhanca();
+        while(vizinhanca != nullptr){
+            if(distancias_finais[vizinhanca->vertice->get_id()-1] > (distancias_finais[ID_atual-1] + vizinhanca->distancia)){
+                //Na verdade encontrei um caminho mais curto para chegar nesse vertice
+                distancias_finais[vizinhanca->vertice->get_id()-1] = (distancias_finais[ID_atual-1]+vizinhanca->distancia);
+                Heap.set_distancia(vizinhanca->vertice->get_id(), (distancias_finais[ID_atual-1]+vizinhanca->distancia));
+            }
+        }
+    }
+}
+
+int Vertice::num_vertices = 0;
+
+int main(){
+
+    return 0;
 }
