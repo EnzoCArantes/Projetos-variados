@@ -155,6 +155,7 @@ private:
 public:
     min_heap();
     min_heap(int tamanho_vetor);
+    ~min_heap();
 
     int pop_min();
     void inserir(int id, unsigned int distancia);
@@ -168,6 +169,10 @@ min_heap::min_heap():vetor_distancias(nullptr), vetor_indices(nullptr), tamanho_
 min_heap::min_heap(int tamanho_vetor):tamanho_vetor(tamanho_vetor), ocupacao_vetor(0){
     vetor_distancias = new tupla_heap[(2*tamanho_vetor)-1];
     vetor_indices = new int[tamanho_vetor];
+}
+min_heap::~min_heap(){
+    delete[] vetor_distancias;
+    delete[] vetor_indices;
 }
 
 int min_heap::pop_min(){
@@ -232,7 +237,10 @@ int min_heap::pop_min(){
         }
     }
 
-    vetor_indices[(vetor_distancias[indice].id)-1] = indice;
+    if((vetor_distancias[indice].id) != -1){
+        //O elemento mais aa direita do heap, apos o conserto, nao foi apagado
+        vetor_indices[(vetor_distancias[indice].id)-1] = indice;
+    }
     ocupacao_vetor--;
 
     return retorno;
@@ -397,33 +405,25 @@ void Dijkstra_espalhado(min_heap &Heap, unsigned int* distancias_finais, Vertice
 
     int ID_atual = 0;
     while(Heap.get_ocupacao() > 0){
-        Heap.print_heap();
         ID_atual = Heap.pop_min();
-        cout<<endl<<"POPPOU O ID "<<ID_atual<<endl;
         L_E_Vertice* vizinhanca = vertices[ID_atual-1].get_vizinhanca();
         while(vizinhanca != nullptr){
-            cout<<endl<<"VERIFICANDO VIZINHANCA = "<<vizinhanca->vertice->get_id()<<endl;
             if(distancias_finais[vizinhanca->vertice->get_id()-1] > (distancias_finais[ID_atual-1] + vizinhanca->distancia)){
                 //Na verdade encontrei um caminho mais curto para chegar nesse vertice
                 if(vizinhanca->vertice->get_cor() == 'b'){
-                    cout<<endl<<"PRIMEIRA VEZ ENCONTRANDO "<<vizinhanca->vertice->get_id()<<endl;
                     Heap.inserir(vizinhanca->vertice->get_id(), (distancias_finais[ID_atual-1]+vizinhanca->distancia));
                     vizinhanca->vertice->set_cor('c');
                 }
                 else{
-                    cout<<endl<<"NOVO MELHOR CAMINHO ENCONTRADO - "<<vizinhanca->vertice->get_id()<<"   "<<(distancias_finais[ID_atual-1]+vizinhanca->distancia)<<endl;
-                    Heap.print_heap();
                     Heap.set_distancia(vizinhanca->vertice->get_id(), (distancias_finais[ID_atual-1]+vizinhanca->distancia));
                 }
                 distancias_finais[vizinhanca->vertice->get_id()-1] = (distancias_finais[ID_atual-1]+vizinhanca->distancia);
                 vizinhanca->vertice->set_pai(&(vertices[ID_atual-1]));
             }
             else{
-                cout<<endl<<distancias_finais[vizinhanca->vertice->get_id()-1]<<" FOI MENOR OU IGUAL A "<<(distancias_finais[ID_atual-1] + vizinhanca->distancia)<<endl;
             }
             vizinhanca = vizinhanca->prox;
         }
-        cout<<endl<<"TERMINOU DE VERIFICAR A VIZINHANCA DO "<<ID_atual<<endl;
     }
 }
 
@@ -431,7 +431,6 @@ int maior_dif_tempo_chegada(Vertice* atual, unsigned int* tempos_amigos, unsigne
     if(atual == nullptr){
         return 0;
     }
-    cout<<"Chegou ao vertice "<<atual->get_id()<<endl;
     int retorno = maior_dif_tempo_chegada(atual->get_pai(), tempos_amigos, tempos_atleta);
     if(retorno < ((int)tempos_atleta[(atual->get_id()-1)] - (2*(int)tempos_amigos[(atual->get_id()-1)]))){
         //Encontrei uma nova maior diferenca entre o tempo de chegada do atleta e o primeiro de seus amigos
@@ -466,22 +465,13 @@ int main(){
     //Valores todos lidos
     DFS_init(vertices);
 
-
     min_heap heap(total_vertices);
     unsigned int distancias_finais_amigos[total_vertices];
     for(int i=0; i<total_vertices; i++){
         distancias_finais_amigos[i] = ((((unsigned int)(2e31))-1)<<1)+1;
     }
 
-    Dijkstra_espalhado(heap, distancias_finais_amigos, vertices, total_vertices, amigos, total_amigos);
-
-    heap.print_heap();
-    cout<<endl<<endl<<endl<<"===================================================="<<endl<<endl<<endl;
-
-    for(int i=0; i<total_vertices; i++){
-        cout<<"("<<i+1<<","<<distancias_finais_amigos[i]<<")"<<" | ";
-    }
-    cout<<endl;
+    Dijkstra_espalhado(heap, distancias_finais_amigos, vertices, total_vertices, amigos, total_amigos); //Menor distancia a amigos calculada
 
     DFS_init(vertices);
 
@@ -490,13 +480,13 @@ int main(){
         distancias_finais_atleta[i] = ((((unsigned int)(2e31))-1)<<1)+1;
     }
 
-    Dijkstra_espalhado(heap, distancias_finais_atleta, vertices, total_vertices, &vertices, 1);
-
-    for(int i=0; i<total_vertices; i++){
-        cout<<"("<<i+1<<","<<distancias_finais_atleta[i]<<")"<<" | ";
-    }
+    Dijkstra_espalhado(heap, distancias_finais_atleta, vertices, total_vertices, &vertices, 1); //Menor distancia para atleta calculada
 
     int maior_dif_tempo = maior_dif_tempo_chegada(&(vertices[total_vertices-1]), distancias_finais_amigos, distancias_finais_atleta);
-    printf("%i", maior_dif_tempo);
+    printf("%i\n", maior_dif_tempo);
+
+    delete[] vertices;
+    delete[] amigos;
+
     return 0;
 }
