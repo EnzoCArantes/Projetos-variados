@@ -120,25 +120,21 @@ void Vertice::set_pai(Vertice* pai){
     this->pai = pai;
 }
 
-void DFS_init(Vertice* atual){
-    if(atual == nullptr){
-        std::cout<<"Erro: Vertice nullptr - DFS_init"<<std::endl;
+void DFS_init_vetor(Vertice* lista, int tamanho_lista){
+    if(lista == nullptr){
+        cout<<"Erro: Vetor = nullptr - DFS_init_vetor"<<endl;
         return;
     }
-    if(atual->get_cor() == 'M'){
+    if(tamanho_lista < 0){
+        cout<<"Erro: Tamanho de vetor < 0 - DFS_init_vetor"<<endl;
         return;
     }
-    L_E_Vertice* iterador_vizinhanca = atual->get_vizinhanca();
-
-    atual->set_cor('M');
-    while(iterador_vizinhanca != nullptr){
-        DFS_init(iterador_vizinhanca->vertice);
-        iterador_vizinhanca = iterador_vizinhanca->prox;
+    for(int i=0; i<tamanho_lista; i++){
+        lista[i].set_cor('b');
+        lista[i].set_pai(nullptr);
+        lista[i].set_t_abertura(-1);
+        lista[i].set_t_fechamento(-1);
     }
-    atual->set_cor('b');
-    atual->set_pai(nullptr);
-    atual->set_t_abertura(-1);
-    atual->set_t_fechamento(-1); 
 }
 
 
@@ -377,8 +373,6 @@ void min_heap::print_heap() const{
     cout<<endl<<"|| ======= ||"<<endl;
 }
 
-
-
 void Dijkstra_espalhado(min_heap &Heap, unsigned int* distancias_finais, Vertice* vertices, int quant_vertices, Vertice** vertices_iniciais, int quant_vertices_iniciais){
     if(vertices == nullptr){
         cout<<"Erro: Lista de vertices = nullptr - Dijkstra_espalhado"<<endl;
@@ -463,7 +457,7 @@ int main(){
         amigos[i] = &(vertices[id_amigo-1]);
     }
     //Valores todos lidos
-    DFS_init(vertices);
+    DFS_init_vetor(vertices, total_vertices);
 
     min_heap heap(total_vertices);
     unsigned int distancias_finais_amigos[total_vertices];
@@ -473,7 +467,7 @@ int main(){
 
     Dijkstra_espalhado(heap, distancias_finais_amigos, vertices, total_vertices, amigos, total_amigos); //Menor distancia a amigos calculada
 
-    DFS_init(vertices);
+    DFS_init_vetor(vertices, total_vertices);
 
     unsigned int distancias_finais_atleta[total_vertices];
     for(int i=0; i<total_vertices; i++){
