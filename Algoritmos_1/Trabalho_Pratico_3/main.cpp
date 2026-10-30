@@ -124,17 +124,7 @@ int main(){
     scanf("%i %i %i", &num_pedras, &dist_margem, &max_saltos_longos);
 
     int salto_curto = 0, salto_longo = 0;
-    if(num_pedras == 0){ // No rio ha somente suas duas margens
-        scanf("%i %i", &salto_curto, &salto_longo);
-        if(dist_margem <= salto_longo){ //Consigo alcancar a outra margem com um unico salto longo
-            printf("%i", 1);
-        }
-        else{
-            printf("%i", -1);
-        }
-        return 0;
-    }
-
+    
     //Configuracao do vetor de distancias
 
     int apoios[num_pedras+2];
