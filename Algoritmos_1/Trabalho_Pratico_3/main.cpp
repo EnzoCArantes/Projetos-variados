@@ -1,10 +1,16 @@
 #include <iostream>
 
-int calcular_matriz(int** matriz, const int& max_saltos_longos, const int& num_pedras, int* apoios, int indice_atual, int longos_consecutivos, const int& salto_curto, const int& salto_longo){
+int calcular_matriz(int** matriz, const int& max_saltos_longos, const int& num_pedras, int* apoios, int indice_atual, int longos_consecutivos, const int& salto_curto, const int& salto_longo, int saltos_atuais, int& menor_global){
     
+    if((menor_global != -1) && (saltos_atuais >= menor_global)){//Sem chances de melhorar o menor global
+        return -1;
+    }
 
     if(indice_atual == num_pedras){ // Cheguei no outro lado do rio
 
+        if((menor_global == -1) || (menor_global > saltos_atuais)){
+            menor_global = saltos_atuais;
+        }
         matriz[indice_atual][longos_consecutivos] = 0;
 
         return 0;
@@ -39,12 +45,12 @@ int calcular_matriz(int** matriz, const int& max_saltos_longos, const int& num_p
         }
 
         if(indice_adiante != indice_atual){//Consigo fazer algum avanco com um salto curto
-            menor_c_salto_longo = calcular_matriz(matriz, max_saltos_longos, num_pedras, apoios, indice_adiante, longos_consecutivos+1, salto_curto, salto_longo);
+            menor_c_salto_longo = calcular_matriz(matriz, max_saltos_longos, num_pedras, apoios, indice_adiante, longos_consecutivos+1, salto_curto, salto_longo, saltos_atuais+1, menor_global);
         }
         if(indice_adiante > (indice_atual+1)){
             //Pode fazer sentido dar um salto longo para a pedra anterior a mais distante que consigo alcancar: E possivel que, partindo daquela, eu consiga alcancar a proxima com um salto curto,
             //recuperando o meu 'saldo' de saltos longos.
-            int teste_salto_longo_anterior = calcular_matriz(matriz, max_saltos_longos, num_pedras, apoios, indice_adiante-1, longos_consecutivos+1, salto_curto, salto_longo);
+            int teste_salto_longo_anterior = calcular_matriz(matriz, max_saltos_longos, num_pedras, apoios, indice_adiante-1, longos_consecutivos+1, salto_curto, salto_longo, saltos_atuais+1, menor_global);
             if(menor_c_salto_longo == -1){
                 menor_c_salto_longo = teste_salto_longo_anterior;
             }
@@ -86,7 +92,7 @@ int calcular_matriz(int** matriz, const int& max_saltos_longos, const int& num_p
     }
 
     if(indice_adiante != indice_atual){//Consigo fazer algum avanco com um salto curto
-        menor_c_salto_curto = calcular_matriz(matriz, max_saltos_longos, num_pedras, apoios, indice_adiante, 0, salto_curto, salto_longo);
+        menor_c_salto_curto = calcular_matriz(matriz, max_saltos_longos, num_pedras, apoios, indice_adiante, 0, salto_curto, salto_longo, saltos_atuais, menor_global);
     }
 
 
@@ -162,8 +168,8 @@ int main(){
         printf("\n");
     }
 
-
-    int menor_num_saltos = calcular_matriz(matriz, max_saltos_longos, num_pedras+1, apoios, 0, 0, salto_curto, salto_longo);
+    int menor_global = -1;
+    int menor_num_saltos = calcular_matriz(matriz, max_saltos_longos, num_pedras+1, apoios, 0, 0, salto_curto, salto_longo, 0, menor_global);
 
 
     //IMPRESSAO TESTE
