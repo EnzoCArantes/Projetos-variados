@@ -5,82 +5,116 @@ int calcular_matriz(int** matriz, const int& max_saltos_longos, const int& num_p
 
     if(indice_atual == num_pedras){ // Cheguei no outro lado do rio
 
-        //IMPRESSAO TESTE
-        std::cout<<"Verificando apoio em indice "<<indice_atual<<", saltos longos consecutivos "<<longos_consecutivos<<std::endl;
-    
-        std::cout<<"ANTES"<<std::endl;
-        for(int i=0; i<=num_pedras; i++){
-            for(int z=0; z<=max_saltos_longos; z++){
-                std::cout<<matriz[i][z]<<" ; ";
-            }
-            printf("\n");
-        }
-        
         matriz[indice_atual][longos_consecutivos] = 0;
 
-        std::cout<<std::endl<<std::endl<<"DEPOIS"<<std::endl;
-
-        for(int i=0; i<=num_pedras; i++){
-            for(int z=0; z<=max_saltos_longos; z++){
-                std::cout<<matriz[i][z]<<" ; ";
-            }
-            printf("\n");
-        }
-        std::cout<<"~~~~~~~~~~~~~~"<<std::endl;
         return 0;
     }
 
-    int menor_ja_encontrado = -1;
-    for(int i=1; i<=(num_pedras-indice_atual); i++){
-        int menor_iteracao = -1;
+    int menor_c_salto_curto = -1, menor_c_salto_longo = -1;
 
-        if(apoios[indice_atual+i] <= (apoios[indice_atual]+salto_curto)){ // Alcanco com um salto curto
-            menor_iteracao = calcular_matriz(matriz, max_saltos_longos, num_pedras, apoios, indice_atual+i, 0, salto_curto, salto_longo) + 1;
-        }
-        else if((longos_consecutivos < max_saltos_longos) && (apoios[indice_atual+i] <= (apoios[indice_atual]+salto_longo))){ // Consigo e posso alcancar com salto longo
-            menor_iteracao = calcular_matriz(matriz, max_saltos_longos, num_pedras, apoios, indice_atual+i, longos_consecutivos+1, salto_curto, salto_longo) + 1;
-        }
-        else{ // Nao alcanco de forma nenhuma
+
+    //Busca binaria pela pedra mais adiante alcancavel com salto curto
+    int indice_adiante = num_pedras, indice_anterior_menor = indice_atual, indice_anterior_maior = num_pedras;
+    while(indice_anterior_menor != indice_anterior_maior){
+        if(apoios[indice_adiante] == (apoios[indice_atual] + salto_curto)){//Apoio mais distante alcancavel com salto curto
             break;
         }
+        else if(apoios[indice_adiante] < (apoios[indice_atual] + salto_curto)){ //Talvez ainda haja alguem para frente que eu alcanco com salto curto
+            indice_anterior_menor = indice_adiante;
+            indice_adiante = (indice_adiante + indice_anterior_maior)/2;
 
-        if(menor_iteracao == 0){ // Continue. Imagine um cenario em que eu so posso dar mais um salto longo que alcanca diversas pedras, mas um salto curto a partir da primeira nao alcanca outra;
-                                // Nesse cenario, essa pedra retornaria -1 (pois nao consegue alcancar ninguem), mas ainda ha esperanca nas seguintes pedras.
-            continue;
+            if(indice_adiante == indice_anterior_menor){//Apos alteracoes nao sai do lugar, esse e o apoio mais adiante que alcanco com salto curto
+                break;
+            }
         }
-        if(menor_ja_encontrado == -1){ // Primeiro menor numero de saltos ja encontrado
-            menor_ja_encontrado = menor_iteracao;
-            continue;
-        }
-
-        if(menor_iteracao < menor_ja_encontrado){ // Ja havia encontrado um menor numero de saltos, mas essa iteracao retornou um menor ainda
-            menor_ja_encontrado = menor_iteracao;
+        else{//Ja nao alcanco com salto curto, talvez ainda haja alguem para tras que eu alcanco com salto curto.
+            indice_anterior_maior = indice_adiante;
+            indice_adiante = (indice_adiante + indice_anterior_menor)/2;
+            if(indice_adiante == indice_anterior_maior){//Apos alteracoes nao sai do lugar, esse e o apoio mais adiante que alcanco com salto curto
+                break;
+            }
         }
     }
 
-    //IMPRESSAO TESTE
-    std::cout<<"Verificando apoio em indice "<<indice_atual<<", saltos longos consecutivos "<<longos_consecutivos<<std::endl;
-    
-    std::cout<<"ANTES"<<std::endl;
-    for(int i=0; i<=num_pedras; i++){
-        for(int z=0; z<=max_saltos_longos; z++){
-            std::cout<<matriz[i][z]<<" ; ";
-        }
-        printf("\n");
+    if(indice_adiante != indice_atual){//Consigo fazer algum avanco com um salto curto
+        menor_c_salto_curto = calcular_matriz(matriz, max_saltos_longos, num_pedras, apoios, indice_adiante, 0, salto_curto, salto_longo);
     }
 
-    matriz[indice_atual][longos_consecutivos] = menor_ja_encontrado;
 
-    std::cout<<std::endl<<std::endl<<"DEPOIS"<<std::endl;
+    //Busca binaria pela pedra mais adiante alcancavel com salto longo
+    if(longos_consecutivos < max_saltos_longos){
+        //OBS: Eu nao preciso resetar o indice_anterior_menor! Ja que eu sei que esse e o apoio mais adiante que eu alcanco com um salto curto, e que nao faz sentido
+        //dar um salto longo menor que um salto curto, eu posso partir a busca binaria desse apoio.
+        indice_anterior_menor = indice_adiante;
+        indice_adiante = num_pedras;
+        indice_anterior_maior = num_pedras;
 
-    for(int i=0; i<=num_pedras; i++){
-        for(int z=0; z<=max_saltos_longos; z++){
-            std::cout<<matriz[i][z]<<" ; ";
+        while(indice_anterior_menor != indice_anterior_maior){
+            if(apoios[indice_adiante] == (apoios[indice_atual] + salto_longo)){//Apoio mais distante alcancavel com salto curto
+                break;
+            }
+            else if(apoios[indice_adiante] < (apoios[indice_atual] + salto_longo)){ //Talvez ainda haja alguem para frente que eu alcanco com salto curto
+                indice_anterior_menor = indice_adiante;
+                indice_adiante = (indice_adiante + indice_anterior_maior)/2;
+
+                if(indice_adiante == indice_anterior_menor){//Apos alteracoes nao sai do lugar, esse e o apoio mais adiante que alcanco com salto curto
+                    break;
+                }
+            }
+            else{//Ja nao alcanco com salto curto, talvez ainda haja alguem para tras que eu alcanco com salto curto.
+                indice_anterior_maior = indice_adiante;
+                indice_adiante = (indice_adiante + indice_anterior_menor)/2;
+                if(indice_adiante == indice_anterior_maior){//Apos alteracoes nao sai do lugar, esse e o apoio mais adiante que alcanco com salto curto
+                    break;
+                }
+            }
         }
-        printf("\n");
+
+        if(indice_adiante != indice_atual){//Consigo fazer algum avanco com um salto curto
+            menor_c_salto_longo = calcular_matriz(matriz, max_saltos_longos, num_pedras, apoios, indice_adiante, longos_consecutivos+1, salto_curto, salto_longo);
+        }
+        if(indice_adiante > (indice_atual+1)){
+            //Pode fazer sentido dar um salto longo para a pedra anterior a mais distante que consigo alcancar: E possivel que, partindo daquela, eu consiga alcancar a proxima com um salto curto,
+            //recuperando o meu 'saldo' de saltos longos.
+            int teste_salto_longo_anterior = calcular_matriz(matriz, max_saltos_longos, num_pedras, apoios, indice_adiante-1, longos_consecutivos+1, salto_curto, salto_longo);
+            if(menor_c_salto_longo == -1){
+                menor_c_salto_longo = teste_salto_longo_anterior;
+            }
+            else{
+                if((teste_salto_longo_anterior != -1) && (menor_c_salto_longo > teste_salto_longo_anterior)){
+                    menor_c_salto_longo = teste_salto_longo_anterior;
+                }
+            }
+        }
     }
-    std::cout<<"~~~~~~~~~~~~~~"<<std::endl;
-    return menor_ja_encontrado;
+
+    if(menor_c_salto_curto == -1 && menor_c_salto_longo == -1){//Nao alcanco o final de forma nenhuma
+        return -1;
+    } 
+    else if(menor_c_salto_longo == -1){//Nao alcanco o final com um salto longo
+        if((matriz[indice_atual][longos_consecutivos] == -1) || (matriz[indice_atual][longos_consecutivos] < menor_c_salto_curto)){
+            matriz[indice_atual][longos_consecutivos] = menor_c_salto_curto + 1;
+        }
+    }
+    else if(menor_c_salto_curto == -1){//Nao alcanco o final com um salto curto
+        if((matriz[indice_atual][longos_consecutivos] == -1) || (matriz[indice_atual][longos_consecutivos] < menor_c_salto_longo)){
+            matriz[indice_atual][longos_consecutivos] = menor_c_salto_longo + 1;
+        }
+    }
+    else{//Consigo alcancar o final das duas formas
+        if(menor_c_salto_curto < menor_c_salto_longo){//Dando um salto curto o numero minimo de saltos ate o fim foi menor
+            if((matriz[indice_atual][longos_consecutivos] == -1) || (matriz[indice_atual][longos_consecutivos] < menor_c_salto_curto)){
+                matriz[indice_atual][longos_consecutivos] = menor_c_salto_curto + 1;
+            }
+        }
+        else{//Dando um salto longo o numero minimo de saltos ate o fim foi menor
+            if((matriz[indice_atual][longos_consecutivos] == -1) || (matriz[indice_atual][longos_consecutivos] < menor_c_salto_longo)){
+                matriz[indice_atual][longos_consecutivos] = menor_c_salto_longo + 1;
+            }
+        }
+    }
+
+    return matriz[indice_atual][longos_consecutivos];
 }
 
 using namespace std;
@@ -103,11 +137,12 @@ int main(){
 
     //Configuracao do vetor de distancias
 
-    int apoios[num_pedras+1];
-    for(int i=0; i<num_pedras; i++){
+    int apoios[num_pedras+2];
+    for(int i=1; i<=num_pedras; i++){
         scanf("%i", apoios+i);
     }
-    apoios[num_pedras] = dist_margem; 
+    apoios[num_pedras+1] = dist_margem; 
+    apoios[0] = 1;
 
 
     scanf("%i %i", &salto_curto, &salto_longo);
@@ -115,8 +150,8 @@ int main(){
 
     //Configuracao da matriz de numero minimo de saltos ate o fim
 
-    int* matriz[num_pedras+1];
-    for(int i=0; i<=num_pedras; i++){
+    int* matriz[num_pedras+2];
+    for(int i=0; i<=num_pedras+1; i++){
         int* buffer = new int[max_saltos_longos+1];
         for(int z=0; z<=max_saltos_longos; z++){
             buffer[z]=-1;
@@ -126,7 +161,7 @@ int main(){
 
 
     //IMPRESSAO TESTE
-    for(int i=0; i<=num_pedras; i++){
+    for(int i=0; i<=num_pedras+1; i++){
         for(int z=0; z<=max_saltos_longos; z++){
             cout<<matriz[i][z]<<" ; ";
         }
@@ -134,23 +169,13 @@ int main(){
     }
 
 
-    int menor_num_saltos;
+    int menor_num_saltos = calcular_matriz(matriz, max_saltos_longos, num_pedras+1, apoios, 0, 0, salto_curto, salto_longo);
 
-    if(apoios[0] <= salto_curto+1){ //Alcanco a primeira pedra a partir da margem inicial. +1 pois a margem inicial se encontra na posicao 1.
-        menor_num_saltos = calcular_matriz(matriz, max_saltos_longos, num_pedras, apoios, 0, 0, salto_curto, salto_longo);
-    }
-    else if(apoios[0] <= salto_longo+1){ //Alcanco a primeira pedra a partir da margem inicial SOMENTE com um salto longo.
-        menor_num_saltos = calcular_matriz(matriz, max_saltos_longos, num_pedras, apoios, 0, 1, salto_curto, salto_longo);
-    }
-    else{ //Nem sequer consigo alcancar a primeira pedra do rio.
-        printf("%i\n", -1);
-        return 0;
-    }
 
     //IMPRESSAO TESTE
     cout<<"==============="<<endl;
 
-    for(int i=0; i<=num_pedras; i++){
+    for(int i=num_pedras+1; i>=0; i--){
         for(int z=0; z<=max_saltos_longos; z++){
             std::cout<<matriz[i][z]<<" ; ";
         }
@@ -158,12 +183,7 @@ int main(){
     }
     cout<<"~~~~~~~~~~~~~~"<<endl;
 
-    if(menor_num_saltos == -1){
-        printf("%i\n", menor_num_saltos);
-    }
-    else{
-        printf("%i\n", menor_num_saltos+1); //+1 pois e necessario alcancar a primeira pedra do rio.
-    }
-
+    printf("%i\n", menor_num_saltos);
+    
     return 0;
 }
