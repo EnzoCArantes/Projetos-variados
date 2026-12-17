@@ -8,6 +8,8 @@
 
 #define FPS_TARGET 15
 
+#define FIRE_SPREAD_CHANCE 87
+
 uint32_t framebuffer[WIDTH * HEIGHT];
 
 void put_pixel(int x, int y, uint32_t color){
@@ -84,7 +86,7 @@ int main(){
 
     SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST);
 
-    uint32_t Paleta[6] = {0XFFFFFF, 0XFFDDDD, 0XEEAAAA, 0XBB8888, 0X553333, 0x000000};
+    uint32_t Paleta[6] = {0XFFFFFF, 0XEEDDBB, 0XEE7766, 0XDD5544, 0X992222, 0x000000};
 
     uint8_t Fogo[WIDTH * HEIGHT] = {5};
     for(int i=0; i<WIDTH * HEIGHT; i++){
@@ -125,22 +127,248 @@ int main(){
             bool ModificouFogo = false;
 
             for(int x=0; x<WIDTH; x++){
-                if(Fogo[((y+1) * WIDTH) + x] == 6){
-                    //Em baixo ja esta a temperatura minima
-                    continue;
-                }
+                if(x == 0){
+                    //Aresta esquerda
+                    //TODO: Logica na aresta esquerda (2 pixeis inferiores)
+                    if((Fogo[((y+1) * WIDTH) + x] == 6) && (Fogo[((y+1) * WIDTH) + x + 1] == 6)){
+                        //Temperaturas em baixo ja sao minimas
+                        continue;
+                    }
+                    else if(Fogo[((y+1) * WIDTH) + x] == 6){
+                        //Somente temperatura em baixo e minima
+                        if((rand() % 100) < FIRE_SPREAD_CHANCE){
+                        //Copia maior das temperaturas de baixo
+                            Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x + 1];
+                        }else{
+                            //Esfria da maior das temperaturas de baixo
+                            Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x + 1] + 1;
+                        }
+                    }
+                    else if(Fogo[((y+1) * WIDTH) + x + 1] == 6){
+                        //Somente temperatura a direita e minima
+                        if((rand() % 100) < FIRE_SPREAD_CHANCE){
+                        //Copia maior das temperaturas de baixo
+                            Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x];
+                        }else{
+                            //Esfria da maior das temperaturas de baixo
+                            Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x] + 1;
+                        }
+                    }
+                    else{
+                        //Nenhuma das temperaturas e minima
+                        
+                        if((rand() % 100) < FIRE_SPREAD_CHANCE){
+                            //Copia maior das temperaturas de baixo
+                            if(Fogo[((y+1) * WIDTH) + x] >= Fogo[((y+1) * WIDTH) + x + 1]){
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x];
+                            }
+                            else{
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x + 1];
+                            }
+                        }
+                        else{
+                            //Esfria da maior das temperaturas de baixo
+                            if(Fogo[((y+1) * WIDTH) + x] >= Fogo[((y+1) * WIDTH) + x + 1]){
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x] + 1;
+                            }
+                            else{
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x + 1] + 1;
+                            }
+                        }
+                    }
 
-                if((rand() % 10) < 7){
-                    //Copia temperatura de baixo
-                    Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x];
+                    ModificouFogo = true;
+                }
+                else if(x == WIDTH-1){
+                    //Aresta direita
+                    //TODO: Logica na aresta direita (2 pixeis inferiores)
+                    if((Fogo[((y+1) * WIDTH) + x] == 6) && (Fogo[((y+1) * WIDTH) + x - 1] == 6)){
+                        //Temperaturas em baixo ja sao minimas
+                        continue;
+                    }
+                    else if(Fogo[((y+1) * WIDTH) + x] == 6){
+                        //Somente temperatura em baixo e minima
+                        if((rand() % 100) < FIRE_SPREAD_CHANCE){
+                        //Copia maior das temperaturas de baixo
+                            Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x - 1];
+                        }else{
+                            //Esfria da maior das temperaturas de baixo
+                            Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x - 1] + 1;
+                        }
+                    }
+                    else if(Fogo[((y+1) * WIDTH) + x - 1] == 6){
+                        //Somente temperatura a direita e minima
+                        if((rand() % 100) < FIRE_SPREAD_CHANCE){
+                        //Copia maior das temperaturas de baixo
+                            Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x];
+                        }else{
+                            //Esfria da maior das temperaturas de baixo
+                            Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x] + 1;
+                        }
+                    }
+                    else{
+                        //Nenhuma das temperaturas e minima
+                        
+                        if((rand() % 100) < FIRE_SPREAD_CHANCE){
+                            //Copia maior das temperaturas de baixo
+                            if(Fogo[((y+1) * WIDTH) + x] >= Fogo[((y+1) * WIDTH) + x - 1]){
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x];
+                            }
+                            else{
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x - 1];
+                            }
+                        }
+                        else{
+                            //Esfria da maior das temperaturas de baixo
+                            if(Fogo[((y+1) * WIDTH) + x] >= Fogo[((y+1) * WIDTH) + x - 1]){
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x] + 1;
+                            }
+                            else{
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x - 1] + 1;
+                            }
+                        }
+                    }
+
+
+                    ModificouFogo = true;
                 }
                 else{
-                    //Esfria da temperatura de baixo
-                    Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x] + 1;
+                    //Centro da tela
+                    //TODO: Logica no centro da tela (3 pixeis inferiores)
+                    if((Fogo[((y+1) * WIDTH) + x] == 6) && (Fogo[((y+1) * WIDTH) + x + 1] == 6) && (Fogo[((y+1) * WIDTH) + x - 1] == 6)){
+                        //Em baixo ja esta a temperatura minima
+                        continue;
+                    }
+                    else if((Fogo[((y+1) * WIDTH) + x] == 6) && (Fogo[((y+1) * WIDTH) + x + 1] == 6)){
+                        //Temperaturas em baixo e na direita sao minimas
+                        if((rand() % 100) < FIRE_SPREAD_CHANCE){
+                        //Copia maior das temperaturas de baixo
+                            Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x - 1];
+                        }else{
+                            //Esfria da maior das temperaturas de baixo
+                            Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x - 1] + 1;
+                        }
+                    }
+                    else if((Fogo[((y+1) * WIDTH) + x] == 6) && (Fogo[((y+1) * WIDTH) + x - 1] == 6)){
+                        //Temperaturas em baixo e na esquerda sao minimas
+                        if((rand() % 100) < FIRE_SPREAD_CHANCE){
+                        //Copia maior das temperaturas de baixo
+                            Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x + 1];
+                        }else{
+                            //Esfria da maior das temperaturas de baixo
+                            Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x + 1] + 1;
+                        }
+                    }
+                    else if((Fogo[((y+1) * WIDTH) + x + 1] == 6) && (Fogo[((y+1) * WIDTH) + x - 1] == 6)){
+                        //Temperaturas na direita e na esquerda sao minimas
+                        if((rand() % 100) < FIRE_SPREAD_CHANCE){
+                        //Copia maior das temperaturas de baixo
+                            Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x];
+                        }else{
+                            //Esfria da maior das temperaturas de baixo
+                            Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x] + 1;
+                        }
+                    }
+                    else if(Fogo[((y+1) * WIDTH) + x - 1] == 6){
+                        //Somente temperatura na esquerda e minima
+                        if((rand() % 100) < FIRE_SPREAD_CHANCE){
+                            //Copia maior das temperaturas de baixo
+                            if(Fogo[((y+1) * WIDTH) + x] >= Fogo[((y+1) * WIDTH) + x + 1]){
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x];
+                            }
+                            else{
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x + 1];
+                            }
+                        }
+                        else{
+                            //Esfria da maior das temperaturas de baixo
+                            if(Fogo[((y+1) * WIDTH) + x] >= Fogo[((y+1) * WIDTH) + x + 1]){
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x] + 1;
+                            }
+                            else{
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x + 1] + 1;
+                            }
+                        }
+                    }
+                    else if(Fogo[((y+1) * WIDTH) + x] == 6){
+                        //Somente temperatura em baixo e minima
+                        if((rand() % 100) < FIRE_SPREAD_CHANCE){
+                            //Copia maior das temperaturas de baixo
+                            if(Fogo[((y+1) * WIDTH) + x - 1] >= Fogo[((y+1) * WIDTH) + x + 1]){
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x - 1];
+                            }
+                            else{
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x + 1];
+                            }
+                        }
+                        else{
+                            //Esfria da maior das temperaturas de baixo
+                            if(Fogo[((y+1) * WIDTH) + x - 1] >= Fogo[((y+1) * WIDTH) + x + 1]){
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x - 1] + 1;
+                            }
+                            else{
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x + 1] + 1;
+                            }
+                        }
+                    }
+                    else if(Fogo[((y+1) * WIDTH) + x + 1] == 6){
+                        //Somente temperatura na direita e minima
+                        if((rand() % 100) < FIRE_SPREAD_CHANCE){
+                            //Copia maior das temperaturas de baixo
+                            if(Fogo[((y+1) * WIDTH) + x] >= Fogo[((y+1) * WIDTH) + x - 1]){
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x];
+                            }
+                            else{
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x - 1];
+                            }
+                        }
+                        else{
+                            //Esfria da maior das temperaturas de baixo
+                            if(Fogo[((y+1) * WIDTH) + x] >= Fogo[((y+1) * WIDTH) + x - 1]){
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x] + 1;
+                            }
+                            else{
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x - 1] + 1;
+                            }
+                        }
+                    }
+                    else{
+                        //Nenhuma das temperaturas e minima
+
+                        if((rand() % 100) < FIRE_SPREAD_CHANCE){
+                            //Copia maior das temperaturas de baixo
+                            if((Fogo[((y+1) * WIDTH) + x] >= Fogo[((y+1) * WIDTH) + x + 1]) && (Fogo[((y+1) * WIDTH) + x] >= Fogo[((y+1) * WIDTH) + x - 1])){
+                                //Temperatura logo em baixo e a maior
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x];
+                            }
+                            else if(Fogo[((y+1)*WIDTH) + x + 1] >= Fogo[((y+1) * WIDTH) + x - 1]){
+                                //Temperatura logo em baixo nao e maior que as demais, mas a da direita sim
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x + 1];
+                            }
+                            else{
+                                //Temperatura da esquerda e a maior de todas
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x - 1];
+                            }
+                        }
+                        else{
+                            //Esfria da maior das temperaturas de baixo
+                            if((Fogo[((y+1) * WIDTH) + x] >= Fogo[((y+1) * WIDTH) + x + 1]) && (Fogo[((y+1) * WIDTH) + x] >= Fogo[((y+1) * WIDTH) + x - 1])){
+                                //Temperatura logo em baixo e a maior
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x] + 1;
+                            }
+                            else if(Fogo[((y+1)*WIDTH) + x + 1] >= Fogo[((y+1) * WIDTH) + x - 1]){
+                                //Temperatura logo em baixo nao e maior que as demais, mas a da direita sim
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x + 1] + 1;
+                            }
+                            else{
+                                //Temperatura da esquerda e a maior de todas
+                                Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x - 1] + 1;
+                            }
+                        }
+                    }
+                    
+                    ModificouFogo = true;
                 }
-
-                ModificouFogo = true;
-
             }
             if(!ModificouFogo){
                 //Nao foi modificada nenhuma temperatura, nao faz sentido checar mais acima
