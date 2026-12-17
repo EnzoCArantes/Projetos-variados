@@ -1,0 +1,2 @@
+OBS: Commit 5bda83cdb4b4220202bede3f9ac98d01313b91f1 apresenta uma logica de propagação de temperatura que mais se aproxima do desejado, provavelmente basta adicionar lógica de "vento" e mais cores à paleta para atingir o resultado desejado.
+Commit mais recente utiliza lógica de maior temperatura dentre os 3 píxeis disponíveis em baixo do simulado, atingindo formatos mais triangulares e menos caóticos.
